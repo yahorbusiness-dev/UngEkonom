@@ -178,6 +178,10 @@ window.goHome = function () {
 // larare-konto.html but isn't approved yet is "pending" (or "rejected").
 let APP_ROLE = 'student';
 let APP_HOME = 'oversikt.html';
+// Kurssidan (kurser.html) är borttagen för elever men finns kvar: sätt till true för att få
+// tillbaka menyvalet Kurser och länkarna. Lärare har den kvar som "Lektioner".
+const STUDENT_COURSES_PAGE = false;
+const coursesHref = () => (APP_ROLE === 'student' && !STUDENT_COURSES_PAGE ? APP_HOME : 'kurser.html');
 
 function roleOf(user) {
   const app = user?.app_metadata || {};
@@ -219,11 +223,16 @@ function renderAppChrome(role) {
   if (nav) {
     const links = role === 'teacher'
       ? [['larare.html', 'Klassöversikt'], ['planering.html', 'Planering'], ['kurser.html', 'Lektioner']]
-      : [['oversikt.html', 'Översikt'], ['kurser.html', 'Kurser'], ['verktyg.html', 'Verktyg']];
+      : [['oversikt.html', 'Översikt'], ...(STUDENT_COURSES_PAGE ? [['kurser.html', 'Kurser']] : []), ['verktyg.html', 'Verktyg']];
     const page = location.pathname.split('/').pop() || 'oversikt.html';
-    const current = page === 'lektion.html' ? 'kurser.html' : page;
+    const current = page === 'lektion.html' ? coursesHref() : page;
     nav.innerHTML = links.map(([href, label]) => `<a class="font-label-md text-label-md transition-colors ${href === current ? 'text-primary-deep' : 'text-on-surface-variant hover:text-on-surface'}" href="${href}">${label}</a>`).join('');
   }
+  if (role === 'student' && !STUDENT_COURSES_PAGE) document.querySelectorAll('[data-courses-back]').forEach(a => {
+    a.href = APP_HOME;
+    const label = a.querySelector('span:last-child');
+    if (label) label.textContent = 'Översikten';
+  });
   if (isTeacherSide(role)) document.querySelectorAll('[data-student-only]').forEach(el => el.remove());
   if (nav && role !== 'teacher' && role !== 'student') nav.innerHTML = '';
 }
@@ -524,9 +533,9 @@ async function renderDashboard(data) {
     <div class="d-next d-next-done">
       <div class="d-next-text">
         <h2>Alla öppna lektioner är klara</h2>
-        <p class="d-next-meta">Fler lektioner är under utveckling. Du kan göra om en lektion i Kurser</p>
+        <p class="d-next-meta">Fler lektioner är under utveckling${STUDENT_COURSES_PAGE ? '. Du kan göra om en lektion i Kurser' : ''}</p>
       </div>
-      <a class="d-btn d-btn-white" href="kurser.html">Gå till Kurser${icon('arrow_forward')}</a>
+      ${STUDENT_COURSES_PAGE ? `<a class="d-btn d-btn-white" href="kurser.html">Gå till Kurser${icon('arrow_forward')}</a>` : ''}
     </div>`;
 
   // Lektionspaketet: 5 platser, mallen för vardagsbudget sist
@@ -674,7 +683,7 @@ async function renderDashboard(data) {
       </div>
       ${tools}
       <section class="d-sec" aria-labelledby="subj-title">
-        <div class="d-sec-head"><h2 id="subj-title">Lektioner du kan göra</h2><a class="d-link" href="kurser.html">Alla kurser${icon('arrow_forward')}</a></div>
+        <div class="d-sec-head"><h2 id="subj-title">Lektioner du kan göra</h2>${STUDENT_COURSES_PAGE ? `<a class="d-link" href="kurser.html">Alla kurser${icon('arrow_forward')}</a>` : ''}</div>
         <div class="d-grid d-grid-3">${subjects}</div>
       </section>
     </div>`;
@@ -729,7 +738,7 @@ async function initLessonPage(ctx) {
   const root = document.getElementById('lesson-root');
   const lessonId = new URLSearchParams(location.search).get('id');
   if (!lessonId) {
-    root.innerHTML = '<p class="font-body-regular text-body-regular text-text-secondary">Ingen lektion vald. <a class="text-primary " href="kurser.html">Gå till kurser →</a></p>';
+    root.innerHTML = '<p class="font-body-regular text-body-regular text-text-secondary">Ingen lektion vald. <a class="text-primary " href="' + coursesHref() + '">' + (coursesHref() === 'kurser.html' ? 'Gå till kurser' : 'Gå till översikten') + '</a></p>';
     return;
   }
 
@@ -751,7 +760,7 @@ async function initLessonPage(ctx) {
         </div>
         <h1 class="font-headline-1 text-headline-1 text-text-primary mb-2">Under utveckling</h1>
         <p class="font-body-regular text-body-regular text-text-secondary mb-6">Den här lektionen är inte klar än. Börja med första lektionen i ett ämne så länge.</p>
-        <a href="kurser.html" class="inline-flex px-6 py-3 rounded-xl bg-primary-container hover:bg-primary-deep text-on-primary font-label-md text-label-md transition-all shadow-sm">Till kurser</a>
+        <a href="${coursesHref()}" class="inline-flex px-6 py-3 rounded-xl bg-primary-container hover:bg-primary-deep text-on-primary font-label-md text-label-md transition-all shadow-sm">${coursesHref() === 'kurser.html' ? 'Till kurser' : 'Till översikten'}</a>
       </div>`;
     return;
   }
@@ -2736,6 +2745,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Each role has its own dashboard; send people to theirs
   if (APP_ROLE === 'teacher' && document.getElementById('dashboard-root')) { location.replace('larare.html'); return; }
   if (APP_ROLE === 'student' && isTeacherPage) { location.replace('oversikt.html'); return; }
+  if (APP_ROLE === 'student' && !STUDENT_COURSES_PAGE && document.getElementById('courses-root')) { location.replace('oversikt.html'); return; }
   // Unapproved teachers only see the waiting screen on larare.html
   if ((APP_ROLE === 'pending' || APP_ROLE === 'rejected') && !document.getElementById('teacher-root')) { location.replace('larare.html'); return; }
   renderAppChrome(APP_ROLE);
