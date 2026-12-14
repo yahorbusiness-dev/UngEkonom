@@ -219,7 +219,7 @@ function renderAppChrome(role) {
   if (nav) {
     const links = role === 'teacher'
       ? [['larare.html', 'Klassöversikt'], ['planering.html', 'Planering'], ['kurser.html', 'Lektioner']]
-      : [['oversikt.html', 'Översikt'], ['kurser.html', 'Kurser']];
+      : [['oversikt.html', 'Översikt'], ['kurser.html', 'Kurser'], ['verktyg.html', 'Verktyg']];
     const page = location.pathname.split('/').pop() || 'oversikt.html';
     const current = page === 'lektion.html' ? 'kurser.html' : page;
     nav.innerHTML = links.map(([href, label]) => `<a class="font-label-md text-label-md transition-colors ${href === current ? 'text-primary-deep' : 'text-on-surface-variant hover:text-on-surface'}" href="${href}">${label}</a>`).join('');
@@ -452,204 +452,233 @@ function renderSidebarChrome(profile) {
 // ---------------------------------------------------------------------
 // Hem/dashboard page rendering (only runs if the page has #subjects-grid)
 // ---------------------------------------------------------------------
+// Elevens översikt (oversikt.html): hälsning och siffror, nästa lektion, klassens
+// lektionspaket (5 lektioner och mallen för vardagsbudget), topplistan i klassen,
+// verktyg och lektionerna i ämnena. Stilen ligger i stitch-assets/dash.css.
+const PACKAGE_SLOTS = 5; // lektionspaketet har 5 lektioner, de som saknas visas som "Under utveckling"
+const fmtNum = n => Number(n || 0).toLocaleString('sv-SE');
+
 async function renderDashboard(data) {
   const { profile, lessons, progress } = data;
   const root = document.getElementById('dashboard-root');
   const progressByLesson = new Map(progress.map(p => [p.lesson_id, p]));
   const statusOf = l => progressByLesson.get(l.id)?.status;
+  const cls = (data.classes || [])[0] || null;
 
-  // MVP: all progress numbers are relative to the open lessons only
+  const [{ data: packages }, board] = await Promise.all([
+    sb.from('lesson_packages').select('id, title'),
+    cls ? sb.rpc('class_leaderboard') : Promise.resolve({ data: [] }),
+  ]);
+  const pkgId = cls?.package_id || 'test-lektion';
+  const pkgTitle = (packages || []).find(p => p.id === pkgId)?.title || 'Lektionspaketet';
+  const pkgLessons = (data.packageLessons || []).filter(l => l.package_id === pkgId).sort((a, b) => a.order_index - b.order_index);
+  const pkgDone = cls ? pkgLessons.filter(l => statusOf(l) === 'completed').length : 0;
+
   const openLessons = lessons.filter(l => isLessonOpen(l, lessons));
-  const openCompleted = openLessons.filter(l => statusOf(l) === 'completed').length;
-  const pct = openLessons.length ? Math.round((openCompleted / openLessons.length) * 100) : 0;
-  const { level, title: levelTitle, xpToNext, next: nextLevel } = levelFromXp(profile.xp);
-  const scored = progress.filter(p => p.quiz_score !== null && p.quiz_score !== undefined && openLessons.some(l => l.id === p.lesson_id));
-  const avgQuiz = scored.length ? Math.round(scored.reduce((s, p) => s + p.quiz_score, 0) / scored.length) : null;
+  const doable = cls ? [...pkgLessons, ...openLessons] : openLessons;
+  const doneCount = doable.filter(l => statusOf(l) === 'completed').length;
+  const lv = levelFromXp(profile.xp);
 
   const hour = new Date().getHours();
   const greeting = hour < 10 ? 'God morgon' : hour < 18 ? 'Hej' : 'God kväll';
+  const firstName = escapeHtml((profile.display_name || '').trim().split(/\s+/)[0] || 'du');
 
-  // Continue card: latest in-progress open lesson, else first open lesson not yet completed
-  const inProgress = openLessons
-    .filter(l => statusOf(l) === 'in_progress')
-    .sort((a, b) => new Date(progressByLesson.get(b.id).updated_at) - new Date(progressByLesson.get(a.id).updated_at))[0];
-  const nextUp = inProgress || openLessons.find(l => statusOf(l) !== 'completed');
+  // Nästa lektion: påbörjad först, sedan klassens paket, sedan ämnena
+  const byRecent = (a, b) => new Date(progressByLesson.get(b.id).updated_at) - new Date(progressByLesson.get(a.id).updated_at);
+  const inProgress = doable.filter(l => statusOf(l) === 'in_progress').sort(byRecent)[0];
+  const nextUp = inProgress || doable.find(l => statusOf(l) !== 'completed');
+  const metaLabel = l => l.package_id ? pkgTitle : (CATEGORY_META[l.category]?.label || '');
 
-  let continueCard;
-  if (nextUp) {
-    const meta = CATEGORY_META[nextUp.category] || CATEGORY_META.aktier;
-    continueCard = `
-      <div class="relative overflow-hidden bg-primary-container rounded-3xl p-space-xl md:p-12 flex flex-col md:flex-row md:items-center justify-between gap-space-lg">
-        <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-white/10 pointer-events-none"></div>
-        <div class="relative flex flex-col gap-2 max-w-xl">
-          <span class="font-label-md text-label-md text-primary-fixed">${inProgress ? 'Fortsätt där du slutade' : 'Nästa lektion'} · ${meta.label}</span>
-          <h2 class="font-headline-1 text-headline-1 text-on-primary tracking-tight">${nextUp.title}</h2>
-          <p class="font-body-regular text-body-regular text-primary-fixed">${nextUp.description || ''}</p>
-          <span class="inline-flex items-center gap-1 font-caption-micro text-caption-micro text-primary-fixed"><span class="material-symbols-outlined text-[15px]">schedule</span>~${nextUp.estimated_minutes} min · ${nextUp.xp_reward} XP</span>
-        </div>
-        <a href="lektion.html?id=${encodeURIComponent(nextUp.id)}" class="relative inline-flex items-center justify-center gap-1.5 shrink-0 bg-surface-card hover:bg-primary-tint text-primary-deep font-label-md text-label-md px-space-lg py-3 rounded-xl transition-all shadow-sm">${inProgress ? 'Fortsätt' : 'Starta lektion'}<span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
-      </div>`;
-  } else {
-    continueCard = `
-      <div class="bg-positive-wash rounded-3xl p-space-xl md:p-12 flex items-center gap-space-md">
-        <span class="material-symbols-outlined text-[36px] text-positive-spruce">celebration</span>
-        <div>
-          <h2 class="font-headline-2 text-headline-2 text-text-primary">Alla öppna lektioner klara – grymt jobbat!</h2>
-          <p class="font-body-regular text-body-regular text-text-secondary mt-1">Fler lektioner är under utveckling. Du kan alltid göra om en lektion i Kurser.</p>
-        </div>
-      </div>`;
-  }
-
-  const circumference = 251.2;
-  const stat = (icon, value, label, sub) => `
-      <div class="bg-surface-card rounded-2xl p-space-lg shadow-sm flex flex-col gap-1">
-        <span class="material-symbols-outlined text-[22px] text-primary-container">${icon}</span>
-        <span class="font-headline-1 text-headline-1 text-text-primary mt-1">${value}</span>
-        <span class="font-label-md text-label-md text-text-primary">${label}</span>
-        <span class="font-caption-micro text-caption-micro text-text-tertiary">${sub}</span>
-      </div>`;
+  const icon = (name, cls2 = '') => `<span class="material-symbols-outlined ${cls2}" aria-hidden="true">${name}</span>`;
 
   const stats = `
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="bg-surface-card rounded-2xl p-space-lg shadow-sm flex items-center gap-space-md">
-        <svg class="w-20 h-20 shrink-0 -rotate-90" viewBox="0 0 100 100">
-          <circle cx="50" cy="50" r="40" fill="none" stroke="#E2E8F0" stroke-width="10"></circle>
-          <circle cx="50" cy="50" r="40" fill="none" stroke="#2563EB" stroke-width="10" stroke-linecap="round" stroke-dasharray="${circumference}" stroke-dashoffset="${circumference * (1 - pct / 100)}"></circle>
-        </svg>
-        <div class="flex flex-col">
-          <span class="font-headline-1 text-headline-1 text-text-primary">${pct}%</span>
-          <span class="font-label-md text-label-md text-text-primary">${openCompleted} av ${openLessons.length} lektioner</span>
-          <span class="font-caption-micro text-caption-micro text-text-tertiary">av de öppna lektionerna</span>
-        </div>
+    <div class="d-stats">
+      <div class="d-stat">
+        <div class="d-stat-top">${icon('bolt', 'd-ic d-ic-blue')}<span class="d-stat-label">Nivå ${lv.level} · ${escapeHtml(lv.title)}</span></div>
+        <p class="d-stat-num">${fmtNum(profile.xp)} <span>XP</span></p>
+        <div class="d-bar"><i style="width:${lv.next ? lv.levelProgressPct : 100}%"></i></div>
+        <p class="d-stat-sub">${lv.next ? `${fmtNum(lv.xpToNext)} XP till ${escapeHtml(lv.next.title)}` : 'Högsta nivån'}</p>
       </div>
-      ${stat('bolt', profile.xp.toLocaleString('sv-SE'), `XP · Nivå ${level}`, nextLevel ? `${xpToNext} XP till ${nextLevel.title}` : levelTitle)}
-      ${stat('local_fire_department', profile.streak_days, profile.streak_days === 1 ? 'dag i rad' : 'dagar i rad', `Bästa: ${profile.best_streak_days || 0}`)}
-      ${stat('quiz', avgQuiz === null ? '–' : `${avgQuiz}%`, 'Quizsnitt', avgQuiz === null ? 'Gör ett quiz för att se resultat' : (avgQuiz >= 80 ? 'Hög precision' : 'Fortsätt öva'))}
+      <div class="d-stat">
+        <div class="d-stat-top">${icon('local_fire_department', 'd-ic d-ic-amber')}<span class="d-stat-label">Streak</span></div>
+        <p class="d-stat-num">${fmtNum(profile.streak_days)} <span>${profile.streak_days === 1 ? 'dag i rad' : 'dagar i rad'}</span></p>
+        <p class="d-stat-sub">Bästa: ${fmtNum(profile.best_streak_days || 0)} dagar</p>
+      </div>
+      <div class="d-stat">
+        <div class="d-stat-top">${icon('task_alt', 'd-ic d-ic-green')}<span class="d-stat-label">Klara lektioner</span></div>
+        <p class="d-stat-num">${doneCount} <span>av ${doable.length}</span></p>
+        <div class="d-bar d-bar-green"><i style="width:${doable.length ? Math.round(doneCount / doable.length * 100) : 0}%"></i></div>
+        <p class="d-stat-sub">${cls ? 'Klassens paket och ämnena' : 'Av de öppna lektionerna'}</p>
+      </div>
     </div>`;
 
+  const next = nextUp ? `
+    <a class="d-next" href="lektion.html?id=${encodeURIComponent(nextUp.id)}">
+      <div class="d-next-text">
+        <p class="d-next-kicker">${inProgress ? 'Fortsätt där du slutade' : 'Nästa lektion'} · ${escapeHtml(metaLabel(nextUp))}</p>
+        <h2>${escapeHtml(nextUp.title)}</h2>
+        <p class="d-next-meta">${icon('schedule')}${nextUp.estimated_minutes} min · ${nextUp.xp_reward} XP</p>
+      </div>
+      <span class="d-btn d-btn-white">${inProgress ? 'Fortsätt' : 'Starta lektionen'}${icon('arrow_forward')}</span>
+    </a>` : `
+    <div class="d-next d-next-done">
+      <div class="d-next-text">
+        <h2>Alla öppna lektioner är klara</h2>
+        <p class="d-next-meta">Fler lektioner är under utveckling. Du kan göra om en lektion i Kurser</p>
+      </div>
+      <a class="d-btn d-btn-white" href="kurser.html">Gå till Kurser${icon('arrow_forward')}</a>
+    </div>`;
+
+  // Lektionspaketet: 5 platser, mallen för vardagsbudget sist
+  const slots = Array.from({ length: Math.max(PACKAGE_SLOTS, pkgLessons.length) }, (_, i) => pkgLessons[i] || null);
+  const pkgRows = slots.map((l, i) => {
+    if (!l) return `
+      <li class="d-row d-row-soon">
+        <span class="d-row-num">${i + 1}</span>
+        <span class="d-row-main"><span class="d-row-title">Lektion ${i + 1}</span><span class="d-row-sub">Under utveckling</span></span>
+        <span class="d-pill d-pill-soon">Under utveckling</span>
+      </li>`;
+    const st = statusOf(l);
+    const pill = !cls ? `<span class="d-pill d-pill-lock">${icon('lock')}Låst</span>`
+      : st === 'completed' ? `<span class="d-pill d-pill-done">${icon('check')}Klar</span>`
+      : st === 'in_progress' ? '<span class="d-pill d-pill-blue">Påbörjad</span>'
+      : `<span class="d-pill">${l.estimated_minutes} min</span>`;
+    const inner = `
+        <span class="d-row-num ${st === 'completed' && cls ? 'is-done' : ''}">${st === 'completed' && cls ? icon('check') : i + 1}</span>
+        <span class="d-row-main"><span class="d-row-title">${escapeHtml(l.title)}</span><span class="d-row-sub">${l.xp_reward} XP</span></span>
+        ${pill}`;
+    return cls
+      ? `<li><a class="d-row" href="lektion.html?id=${encodeURIComponent(l.id)}">${inner}${icon('chevron_right', 'd-row-go')}</a></li>`
+      : `<li class="d-row d-row-locked">${inner}</li>`;
+  }).join('');
+
+  const joinBox = cls ? '' : `
+      <div class="d-join">
+        <div class="d-join-text">
+          <h3>Gå med i din klass</h3>
+          <p>Skriv in klasskoden från din lärare så öppnas lektionerna och topplistan</p>
+        </div>
+        <form data-join-class class="d-join-form" novalidate>
+          <label class="sr-only" for="join-code">Klasskod</label>
+          <input id="join-code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="Till exempel KLASS-7K2M"/>
+          <button type="submit" class="d-btn d-btn-primary">Gå med${icon('arrow_forward')}</button>
+        </form>
+        <p data-join-msg class="hidden" role="status"></p>
+      </div>`;
+
+  const pkgCard = `
+    <section class="d-card d-pkg" aria-labelledby="pkg-title">
+      <div class="d-card-head">
+        <div>
+          <h2 id="pkg-title">${escapeHtml(pkgTitle)}</h2>
+          <p class="d-lead">5 korta digitala lektioner och en mall för vardagsbudget</p>
+        </div>
+        ${cls ? `<div class="d-pkg-prog"><div class="d-bar"><i style="width:${pkgLessons.length ? Math.round(pkgDone / PACKAGE_SLOTS * 100) : 0}%"></i></div><span>${pkgDone} av ${PACKAGE_SLOTS} klara</span></div>` : ''}
+      </div>
+      ${joinBox}
+      <ol class="d-rows">${pkgRows}
+        <li><a class="d-row d-row-tool" href="verktyg.html#vardagsbudget">
+          <span class="d-row-num d-num-amber">${icon('account_balance_wallet')}</span>
+          <span class="d-row-main"><span class="d-row-title">Mall för vardagsbudget</span><span class="d-row-sub">Fyll i dina egna siffror</span></span>
+          <span class="d-pill d-pill-amber">Verktyg</span>${icon('chevron_right', 'd-row-go')}
+        </a></li>
+      </ol>
+    </section>`;
+
+  // Topplistan i klassen
+  const list = board?.data || [];
+  let boardBody;
+  if (!cls) {
+    boardBody = `<div class="d-empty">${icon('leaderboard')}<p>Gå med i din klass för att se hur du ligger till</p></div>`;
+  } else if (board?.error || !list.length) {
+    boardBody = `<div class="d-empty">${icon('leaderboard')}<p>Topplistan visas när klassen har kommit igång</p></div>`;
+  } else {
+    const meIdx = list.findIndex(r => r.is_me);
+    const top = list.slice(0, 5);
+    const rows = top.map(r => boardRow(r)).join('') + (meIdx >= 5 ? `<li class="d-lb-gap" aria-hidden="true">…</li>${boardRow(list[meIdx])}` : '');
+    const me = list[meIdx];
+    boardBody = `
+      ${me ? `<p class="d-lb-me">Du ligger på plats <b>${me.rank}</b> av ${list.length}</p>` : ''}
+      <ol class="d-lb">${rows}</ol>`;
+  }
+  function boardRow(r) {
+    return `<li class="d-lb-row ${r.is_me ? 'is-me' : ''}"><span class="d-lb-rank r${r.rank}">${r.rank}</span><span class="d-lb-name">${escapeHtml(r.name)}${r.is_me ? ' <em>Du</em>' : ''}</span><span class="d-lb-xp">${fmtNum(r.xp)} XP</span></li>`;
+  }
+  const boardCard = `
+    <section class="d-card d-board" aria-labelledby="board-title">
+      <div class="d-card-head">
+        <div class="d-board-title">
+          ${cls ? classLogoSvg(cls.logo, 40) : ''}
+          <div><h2 id="board-title">Topplistan i klassen</h2>${cls ? `<p class="d-lead">${escapeHtml(cls.name)}${cls.school ? ` · ${escapeHtml(cls.school)}` : ''}</p>` : ''}</div>
+        </div>
+      </div>
+      ${boardBody}
+    </section>`;
+
+  // Verktyg
+  const tools = `
+    <section class="d-sec" aria-labelledby="tools-title">
+      <div class="d-sec-head"><h2 id="tools-title">Verktyg</h2></div>
+      <div class="d-grid">
+        <a class="d-tool" href="verktyg.html#vardagsbudget">
+          <span class="d-tile d-tile-amber">${icon('account_balance_wallet')}</span>
+          <h3>Vardagsbudget</h3>
+          <p>Fyll i dina inkomster och utgifter och se vad du har kvar varje månad</p>
+          <span class="d-link">Öppna mallen${icon('arrow_forward')}</span>
+        </a>
+        <div class="d-tool d-tool-soon">
+          <span class="d-tile d-tile-grey">${icon('construction')}</span>
+          <h3>Fler verktyg</h3>
+          <p>Vi utvecklar fler verktyg som hjälper dig att planera dina pengar</p>
+          <span class="d-pill d-pill-soon">Under utveckling</span>
+        </div>
+      </div>
+    </section>`;
+
+  // Lektioner i ämnena
   const byCategory = {};
   for (const l of lessons) (byCategory[l.category] ||= []).push(l);
   for (const cat in byCategory) byCategory[cat].sort((a, b) => a.order_index - b.order_index);
   const categoryKeys = Object.keys(CATEGORY_META).filter(k => (byCategory[k] || []).length)
     .sort((a, b) => PAUSED_CATEGORIES.has(a) - PAUSED_CATEGORIES.has(b));
-
   const subjects = categoryKeys.map(key => {
     const meta = CATEGORY_META[key];
     const first = byCategory[key].find(l => isLessonOpen(l, lessons));
-    if (!first) {
-      return `
-        <div class="bg-surface-card rounded-2xl p-space-lg flex flex-col gap-space-md opacity-60">
-          <div class="flex items-center justify-between">
-            <div class="w-11 h-11 rounded-xl ${meta.iconBg} ${meta.iconColor} flex items-center justify-center"><span class="material-symbols-outlined text-[24px]">${meta.icon}</span></div>
-            <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-subdued text-text-tertiary text-[11px] font-semibold uppercase tracking-wide">Under utveckling</span>
-          </div>
-          <h3 class="font-headline-3 text-headline-3 text-text-secondary">${meta.label}</h3>
-        </div>`;
-    }
-    const done = statusOf(first) === 'completed';
+    if (!first) return `
+      <div class="d-subj d-subj-soon">
+        <div class="d-subj-top"><span class="d-tile d-tile-grey">${icon(meta.icon)}</span><span class="d-pill d-pill-soon">Under utveckling</span></div>
+        <h3>${meta.label}</h3>
+      </div>`;
+    const st = statusOf(first);
     return `
-      <a href="lektion.html?id=${encodeURIComponent(first.id)}" class="bg-surface-card rounded-2xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col gap-space-md group">
-        <div class="flex items-center justify-between">
-          <div class="w-11 h-11 rounded-xl ${meta.iconBg} ${meta.iconColor} flex items-center justify-center"><span class="material-symbols-outlined text-[24px]">${meta.icon}</span></div>
-          <span class="px-2.5 py-0.5 rounded-full ${done ? 'bg-positive-wash text-secondary' : 'bg-primary-tint text-primary-deep'} font-caption-micro text-caption-micro flex items-center gap-1">${done ? '<span class="material-symbols-outlined text-[14px]">check</span> Klar' : 'Lektion 1'}</span>
-        </div>
-        <div class="flex flex-col gap-1">
-          <h3 class="font-headline-3 text-headline-3 text-text-primary group-hover:text-primary-deep transition-colors">${meta.label}</h3>
-          <p class="font-body-regular text-[14px] leading-relaxed text-text-secondary">${first.title}</p>
-        </div>
+      <a class="d-subj" href="lektion.html?id=${encodeURIComponent(first.id)}">
+        <div class="d-subj-top"><span class="d-tile ${key === 'fonder' || key === 'ranta' ? 'd-tile-green' : 'd-tile-blue'}">${icon(meta.icon)}</span>${st === 'completed' ? `<span class="d-pill d-pill-done">${icon('check')}Klar</span>` : st === 'in_progress' ? '<span class="d-pill d-pill-blue">Påbörjad</span>' : `<span class="d-pill">${first.estimated_minutes} min</span>`}</div>
+        <h3>${meta.label}</h3>
+        <p>${escapeHtml(first.title)}</p>
       </a>`;
   }).join('');
 
   root.innerHTML = `
-    <div class="mb-space-xl">
-      <h1 class="font-display-xl text-display-xl text-text-primary tracking-tight">${greeting}, ${profile.display_name}</h1>
-      <p class="font-body-medium text-body-medium text-text-secondary mt-1">${escapeHtml(greetingLine('elev', profile.streak_days))}</p>
-    </div>
-    ${classSectionHtml(data, statusOf)}
-    ${continueCard}
-    <div class="mt-12">
-      <h2 class="font-headline-2 text-headline-2 text-text-primary mb-space-md">Din resa</h2>
+    <div class="d-wrap">
+      <header class="d-hero">
+        <div>
+          <h1>${greeting}, ${firstName}</h1>
+          <p class="d-lead">${escapeHtml(greetingLine('elev', profile.streak_days))}</p>
+        </div>
+      </header>
       ${stats}
-    </div>
-    <div class="mt-12">
-      <div class="flex items-end justify-between mb-space-md">
-        <h2 class="font-headline-2 text-headline-2 text-text-primary">Ämnen</h2>
-        <a href="kurser.html" class="inline-flex items-center gap-1 font-label-md text-label-md text-primary-container">Alla kurser<span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
+      ${next}
+      <div class="d-two">
+        ${pkgCard}
+        ${boardCard}
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${subjects}</div>
+      ${tools}
+      <section class="d-sec" aria-labelledby="subj-title">
+        <div class="d-sec-head"><h2 id="subj-title">Lektioner du kan göra</h2><a class="d-link" href="kurser.html">Alla kurser${icon('arrow_forward')}</a></div>
+        <div class="d-grid d-grid-3">${subjects}</div>
+      </section>
     </div>`;
   bindJoinClass(root);
-}
-
-// Student side of a class: "Gå med i klass" with the teacher's code, then the
-// class's package lessons with status.
-function classSectionHtml(data, statusOf) {
-  const classes = data.classes || [];
-  // A student can be in one class only, so the form is shown only before joining
-  const joinForm = () => `
-    <form data-join-class class="flex flex-col sm:flex-row gap-2" novalidate>
-      <label class="sr-only" for="join-code">Klasskod</label>
-      <input id="join-code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="T.ex. KLASS-7K2M" class="flex-1 min-w-0 px-4 py-3 rounded-xl border border-border-subtle bg-surface-card font-body-regular text-body-regular uppercase tracking-wider placeholder:normal-case placeholder:tracking-normal focus:outline-none focus:border-primary-container"/>
-      <button type="submit" class="inline-flex items-center justify-center gap-1.5 px-6 py-3 rounded-xl bg-primary-container hover:bg-primary-deep text-on-primary font-label-md text-label-md transition-all shadow-sm">Gå med<span class="material-symbols-outlined text-[18px]">arrow_forward</span></button>
-    </form>
-    <p data-join-msg class="font-body-regular text-[14px] mt-2 hidden" role="status"></p>`;
-
-  if (!classes.length) {
-    return `
-      <div class="bg-surface-card rounded-3xl p-space-lg md:p-space-xl shadow-sm mb-space-xl flex flex-col md:flex-row md:items-center gap-space-md md:gap-space-xl">
-        <div class="flex items-start gap-space-md md:w-1/2">
-          <div class="w-11 h-11 shrink-0 rounded-xl bg-primary-tint text-primary-deep flex items-center justify-center"><span class="material-symbols-outlined text-[24px]">groups</span></div>
-          <div>
-            <h2 class="font-headline-3 text-headline-3 text-text-primary">Gå med i din klass</h2>
-            <p class="font-body-regular text-[14px] text-text-secondary mt-1">Har du fått en klasskod av din lärare? Skriv in den här så får du klassens lektioner.</p>
-          </div>
-        </div>
-        <div class="md:flex-1">${joinForm()}</div>
-      </div>`;
-  }
-
-  const cards = classes.map(c => {
-    const pl = (data.packageLessons || []).filter(l => l.package_id === c.package_id).sort((a, b) => a.order_index - b.order_index);
-    const done = pl.filter(l => statusOf(l) === 'completed').length;
-    const rows = pl.map((l, i) => {
-      const st = statusOf(l);
-      const icon = st === 'completed' ? 'check_circle' : st === 'in_progress' ? 'pending' : 'radio_button_unchecked';
-      const color = st === 'completed' ? 'text-positive-spruce' : st === 'in_progress' ? 'text-primary-container' : 'text-text-tertiary';
-      return `
-        <a href="lektion.html?id=${encodeURIComponent(l.id)}" class="flex items-center gap-space-md px-space-md py-3 rounded-xl hover:bg-surface-subdued transition-colors group">
-          <span class="material-symbols-outlined text-[22px] ${color}">${icon}</span>
-          <span class="flex-1 min-w-0">
-            <span class="block font-caption-micro text-caption-micro text-text-tertiary">Lektion ${i + 1}</span>
-            <span class="block font-label-md text-[14px] text-text-primary truncate group-hover:text-primary-deep">${escapeHtml(l.title)}</span>
-          </span>
-          <span class="font-caption-micro text-caption-micro text-text-tertiary whitespace-nowrap">${st === 'completed' ? 'Klar' : st === 'in_progress' ? 'Påbörjad' : `~${l.estimated_minutes} min`}</span>
-          <span class="material-symbols-outlined text-[18px] text-text-tertiary">chevron_right</span>
-        </a>`;
-    }).join('');
-    const pct = pl.length ? Math.round(done / pl.length * 100) : 0;
-    return `
-      <div class="bg-surface-card rounded-3xl p-space-lg md:p-space-xl shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md mb-space-md">
-          <div class="flex items-center gap-space-md min-w-0">
-            ${classLogoSvg(c.logo, 44)}
-            <div class="min-w-0">
-              <p class="font-caption-micro text-caption-micro text-text-tertiary">Din klass${c.school ? ` · ${escapeHtml(c.school)}` : ''}</p>
-              <h2 class="font-headline-3 text-headline-3 text-text-primary truncate">${escapeHtml(c.name)}</h2>
-            </div>
-          </div>
-          <div class="flex items-center gap-3 sm:w-48">
-            <div class="flex-1 h-2 bg-border-subtle rounded-full overflow-hidden"><div class="h-full bg-primary-container rounded-full" style="width:${pct}%"></div></div>
-            <span class="font-label-md text-[13px] text-text-secondary whitespace-nowrap">${done}/${pl.length} klara</span>
-          </div>
-        </div>
-        <div class="flex flex-col -mx-space-md">${rows || '<p class="px-space-md font-body-regular text-[14px] text-text-tertiary">Lektionerna kommer snart.</p>'}</div>
-      </div>`;
-  }).join('');
-
-  return `
-    <div class="flex flex-col gap-4 mb-space-xl">
-      ${cards}
-    </div>`;
 }
 
 function escapeHtml(v) {
@@ -2579,6 +2608,119 @@ function initPlanningPage() {
   renderCalendar();
 }
 
+
+// ---------------------------------------------------------------------
+// Verktyg (verktyg.html): mall för vardagsbudget. Siffrorna sparas bara i
+// elevens webbläsare (localStorage), inget skickas till oss.
+// ---------------------------------------------------------------------
+const BUDGET_TEMPLATE = {
+  in: ['Studiebidrag eller CSN', 'Lön från extrajobb', 'Övrigt'],
+  out: ['Mat och snacks', 'Transport', 'Mobil och abonnemang', 'Kläder', 'Nöje och fritid', 'Sparande', 'Övrigt'],
+};
+function initToolsPage(ctx) {
+  const root = document.getElementById('tools-root');
+  const key = `ue-budget-${ctx.user.id}`;
+  const fresh = () => ({ in: BUDGET_TEMPLATE.in.map(n => ({ n, v: 0 })), out: BUDGET_TEMPLATE.out.map(n => ({ n, v: 0 })) });
+  let state;
+  try { state = JSON.parse(localStorage.getItem(key)) || fresh(); } catch (e) { state = fresh(); }
+  if (!Array.isArray(state.in) || !Array.isArray(state.out)) state = fresh();
+  const save = () => { try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) { /* privat läge */ } };
+  const kr = n => `${n < 0 ? '−' : ''}${Math.abs(Math.round(n)).toLocaleString('sv-SE')} kr`;
+  const parse = v => { const n = Number(String(v).replace(/[\s  ]/g, '').replace(',', '.').replace('−', '-')); return Number.isFinite(n) ? Math.max(0, Math.round(n)) : 0; };
+  const icon = n => `<span class="material-symbols-outlined" aria-hidden="true">${n}</span>`;
+
+  const rowsHtml = side => state[side].map((r, i) => `
+      <div class="b-row">
+        <label class="sr-only" for="b-${side}-n-${i}">Namn på raden</label>
+        <input class="b-name" id="b-${side}-n-${i}" data-side="${side}" data-i="${i}" data-f="n" value="${escapeHtml(r.n)}" maxlength="40"/>
+        <div class="b-amount">
+          <label class="sr-only" for="b-${side}-v-${i}">Belopp för ${escapeHtml(r.n)}</label>
+          <input id="b-${side}-v-${i}" data-side="${side}" data-i="${i}" data-f="v" inputmode="numeric" value="${r.v ? r.v.toLocaleString('sv-SE') : ''}" placeholder="0"/>
+          <span>kr</span>
+        </div>
+        <button type="button" class="b-del" data-del="${side}" data-i="${i}" aria-label="Ta bort ${escapeHtml(r.n)}">${icon('close')}</button>
+      </div>`).join('');
+
+  function render() {
+    root.innerHTML = `
+      <div class="d-wrap">
+        <header class="d-hero"><div>
+          <h1>Verktyg</h1>
+          <p class="d-lead">Praktiska verktyg som hjälper dig att planera dina pengar</p>
+        </div></header>
+        <section class="d-card b-card" id="vardagsbudget" aria-labelledby="b-title">
+          <div class="d-card-head">
+            <div class="d-board-title">
+              <span class="d-tile d-tile-amber">${icon('account_balance_wallet')}</span>
+              <div><h2 id="b-title">Vardagsbudget</h2><p class="d-lead">Fyll i dina inkomster och utgifter för en vanlig månad och se vad du har kvar</p></div>
+            </div>
+          </div>
+          <div class="b-grid">
+            <div class="b-col">
+              <h3>Inkomster</h3>
+              <div data-rows="in">${rowsHtml('in')}</div>
+              <button type="button" class="b-add" data-add="in">${icon('add')}Lägg till inkomst</button>
+              <h3 class="b-h-out">Utgifter</h3>
+              <div data-rows="out">${rowsHtml('out')}</div>
+              <button type="button" class="b-add" data-add="out">${icon('add')}Lägg till utgift</button>
+            </div>
+            <aside class="b-sum" aria-live="polite">
+              <h3>Din månad</h3>
+              <dl>
+                <div><dt>Inkomster</dt><dd data-sum="in"></dd></div>
+                <div><dt>Utgifter</dt><dd data-sum="out"></dd></div>
+              </dl>
+              <div class="b-left"><span>Kvar varje månad</span><strong data-sum="left"></strong></div>
+              <div class="b-meter" aria-hidden="true"><i data-meter></i></div>
+              <p class="b-note" data-note></p>
+              <button type="button" class="b-reset" data-reset>${icon('restart_alt')}Börja om</button>
+              <p class="b-privacy">${icon('lock')}Budgeten sparas bara i den här webbläsaren</p>
+            </aside>
+          </div>
+        </section>
+      </div>`;
+    bind();
+    totals();
+  }
+  function totals() {
+    const tin = state.in.reduce((s, r) => s + r.v, 0), tout = state.out.reduce((s, r) => s + r.v, 0), left = tin - tout;
+    root.querySelector('[data-sum="in"]').textContent = kr(tin);
+    root.querySelector('[data-sum="out"]').textContent = kr(tout);
+    const l = root.querySelector('[data-sum="left"]');
+    l.textContent = kr(left);
+    l.className = left < 0 ? 'is-neg' : left > 0 ? 'is-pos' : '';
+    const pct = tin ? Math.min(100, Math.round(tout / tin * 100)) : (tout ? 100 : 0);
+    const m = root.querySelector('[data-meter]');
+    m.style.width = pct + '%';
+    m.className = left < 0 ? 'is-neg' : '';
+    root.querySelector('[data-note]').textContent = !tin && !tout ? 'Börja med det du får in varje månad'
+      : left < 0 ? 'Utgifterna är större än inkomsterna. Se om någon utgift kan bli mindre'
+      : `Utgifterna tar ${pct} % av inkomsterna`;
+  }
+  function bind() {
+    root.querySelectorAll('input[data-side]').forEach(inp => {
+      inp.addEventListener('input', () => {
+        const r = state[inp.dataset.side][Number(inp.dataset.i)];
+        if (inp.dataset.f === 'n') r.n = inp.value.slice(0, 40);
+        else r.v = parse(inp.value);
+        save(); totals();
+      });
+      if (inp.dataset.f === 'v') inp.addEventListener('blur', () => { const v = state[inp.dataset.side][Number(inp.dataset.i)].v; inp.value = v ? v.toLocaleString('sv-SE') : ''; });
+    });
+    root.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => { state[b.dataset.del].splice(Number(b.dataset.i), 1); save(); render(); }));
+    root.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => {
+      const side = b.dataset.add;
+      state[side].push({ n: side === 'in' ? 'Ny inkomst' : 'Ny utgift', v: 0 });
+      save(); render();
+      const last = root.querySelector(`[data-rows="${side}"] .b-row:last-child .b-name`);
+      if (last) { last.focus(); last.select(); }
+    }));
+    root.querySelector('[data-reset]').addEventListener('click', () => { if (confirm('Vill du tömma budgeten och börja om?')) { state = fresh(); save(); render(); } });
+  }
+  render();
+  if (location.hash === '#vardagsbudget') document.getElementById('vardagsbudget')?.scrollIntoView();
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
   const isTeacherPage = !!document.querySelector('#teacher-root, #planning-root');
   const { data: { session } } = await sb.auth.getSession();
@@ -2641,4 +2783,5 @@ document.addEventListener('DOMContentLoaded', async () => {
   else if (document.getElementById('article-root')) initArticleReaderPage(ctx);
   else if (document.getElementById('teacher-root')) initTeacherPage(ctx);
   else if (document.getElementById('planning-root')) initPlanningPage(ctx);
+  else if (document.getElementById('tools-root')) initToolsPage(ctx);
 });
