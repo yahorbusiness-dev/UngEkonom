@@ -35,7 +35,8 @@ så de byter inte namn: Supabase och mejllänkar pekar på dem.
 
 | Fil | Sida |
 |---|---|
-| `oversikt.html` | Översikt: klassen, lektionspaketet, XP och svit |
+| `oversikt.html` | Elevens översikt: siffror, nästa lektion, lektionspaketet (5 platser + budgetmallen), topplistan i klassen, verktyg och ämnen (`stitch-assets/dash.css`) |
+| `verktyg.html` | Verktyg för elever: mall för vardagsbudget (sparas bara i webbläsaren) |
 | `kurser.html` | Kurser och lektioner (lärare ser dem som Lektioner) |
 | `lektion.html` | En lektion med steg och quiz |
 

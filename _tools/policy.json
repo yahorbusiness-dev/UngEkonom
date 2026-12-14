@@ -3,7 +3,7 @@
   [
    "kort",
    "Kort sammanfattat",
-   "<ul><li>Vi sparar bara det som behövs för att du ska kunna logga in och se hur det går: din e-post, ditt namn och din progress i lektionerna.</li><li>Vi säljer aldrig dina uppgifter, visar ingen reklam och använder inga verktyg som spårar dig.</li><li>Går du med i en klass ser din lärare ditt namn och hur långt du har kommit i klassens lektioner – inte din e-post.</li><li>Du kan själv radera ditt konto under <strong>Inställningar</strong>. Efter 30 dagar tas allt om dig bort – fram till dess kan du ångra dig.</li></ul>"
+   "<ul><li>Vi sparar bara det som behövs för att du ska kunna logga in och se hur det går: din e-post, ditt namn och din progress i lektionerna.</li><li>Vi säljer aldrig dina uppgifter, visar ingen reklam och använder inga verktyg som spårar dig.</li><li>Går du med i en klass ser din lärare ditt namn och hur långt du har kommit i klassens lektioner – inte din e-post. Dina klasskamrater ser ditt förnamn, första bokstaven i ditt efternamn och din XP i klassens topplista.</li><li>Du kan själv radera ditt konto under <strong>Inställningar</strong>. Efter 30 dagar tas allt om dig bort – fram till dess kan du ångra dig.</li></ul>"
   ],
   [
    "ansvarig",
@@ -13,7 +13,7 @@
   [
    "vilka",
    "Vilka uppgifter sparar vi?",
-   "<ul><li><strong>Konto:</strong> e-postadress, lösenord (sparat krypterat – ingen, inte heller vi, kan läsa det) och det namn du anger.</li><li><strong>Lärarkonton:</strong> dessutom vilken skola du har angett och om kontot är godkänt som lärarkonto.</li><li><strong>Lärande:</strong> vilka lektioner du har påbörjat och klarat, quizresultat, XP, streak, minuter idag, när du senast var aktiv samt artiklar du har läst eller sparat.</li><li><strong>Klasser:</strong> vilken klass du har gått med i och när. För lärare: vilka klasser du har skapat.</li><li><strong>Tekniskt:</strong> när du loggar in sparas inloggningen i din webbläsare så att du slipper logga in på varje sida. Våra leverantörer loggar tekniska uppgifter som IP-adress kortvarigt av säkerhetsskäl.</li></ul><p>Vi frågar inte efter personnummer, adress eller telefonnummer, och vi använder inga cookies för reklam eller statistik.</p>"
+   "<ul><li><strong>Konto:</strong> e-postadress, lösenord (sparat krypterat – ingen, inte heller vi, kan läsa det) och det namn du anger.</li><li><strong>Lärarkonton:</strong> dessutom vilken skola du har angett och om kontot är godkänt som lärarkonto.</li><li><strong>Lärande:</strong> vilka lektioner du har påbörjat och klarat, quizresultat, XP, streak, minuter idag, när du senast var aktiv samt artiklar du har läst eller sparat.</li><li><strong>Klasser:</strong> vilken klass du har gått med i och när. För lärare: vilka klasser du har skapat.</li><li><strong>Vardagsbudget:</strong> siffrorna du skriver in i budgetmallen under Verktyg sparas bara i din egen webbläsare. De skickas aldrig till oss.</li><li><strong>Tekniskt:</strong> när du loggar in sparas inloggningen i din webbläsare så att du slipper logga in på varje sida. Våra leverantörer loggar tekniska uppgifter som IP-adress kortvarigt av säkerhetsskäl.</li></ul><p>Vi frågar inte efter personnummer, adress eller telefonnummer, och vi använder inga cookies för reklam eller statistik.</p>"
   ],
   [
    "varfor",
@@ -23,7 +23,7 @@
   [
    "vem",
    "Vem kan se dina uppgifter?",
-   "<ul><li><strong>Du själv.</strong></li><li><strong>Din lärare</strong> – om du har gått med i en klass: ditt namn, när du gick med, när du senast var aktiv, din XP och streak samt din progress i klassens lektioner. Läraren ser inte din e-post eller vilka andra kurser du läser.</li><li><strong>UngEkonom</strong> – ett fåtal administratörer, för att godkänna lärare, koppla dem till skolor och hjälpa till med konton.</li><li><strong>Våra leverantörer</strong> som driver tjänsten åt oss: Supabase (databas, inloggning och e-post, med servrar i EU – Irland) och GitHub Pages (som visar själva webbsidorna). De får bara använda uppgifterna för att driva tjänsten.</li></ul><p>Vi säljer eller lämnar aldrig ut dina uppgifter för reklam eller marknadsföring.</p>"
+   "<ul><li><strong>Du själv.</strong></li><li><strong>Din lärare</strong> – om du har gått med i en klass: ditt namn, när du gick med, när du senast var aktiv, din XP och streak samt din progress i klassens lektioner. Läraren ser inte din e-post eller vilka andra kurser du läser.</li><li><strong>Dina klasskamrater</strong> – om du har gått med i en klass: ditt förnamn, första bokstaven i ditt efternamn och din XP i klassens topplista. De ser inget annat om dig.</li><li><strong>UngEkonom</strong> – ett fåtal administratörer, för att godkänna lärare, koppla dem till skolor och hjälpa till med konton.</li><li><strong>Våra leverantörer</strong> som driver tjänsten åt oss: Supabase (databas, inloggning och e-post, med servrar i EU – Irland) och GitHub Pages (som visar själva webbsidorna). De får bara använda uppgifterna för att driva tjänsten.</li></ul><p>Vi säljer eller lämnar aldrig ut dina uppgifter för reklam eller marknadsföring.</p>"
   ],
   [
    "hur-lange",
@@ -61,5 +61,5 @@
    "<p>Om vi ändrar något viktigt i den här policyn skriver vi det här och, om det påverkar dig, meddelar vi det när du loggar in eller via e-post.</p>"
   ]
  ],
- "upd": "Senast uppdaterad 7 december 2026"
+ "upd": "Senast uppdaterad 14 december 2026"
 }
