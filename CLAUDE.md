@@ -82,6 +82,9 @@ deletes rows older than 12 months (`integritetspolicy.html#engagera`).
   the class leaderboard (RPC `class_leaderboard()`: classmates' first name + last initial and XP, own class only;
   stated in the privacy policy), tools and subjects. `verktyg.html` (`initToolsPage`) holds the "Vardagsbudget"
   template, saved only in the browser's localStorage (`ue-budget-<user id>`).
+- Kurser is removed for students but kept: `kurser.html` and `initCoursesPage` are unchanged, students are sent to
+  `oversikt.html` and every student link to it is hidden while `STUDENT_COURSES_PAGE = false` (`stitch-assets/app.js`);
+  set it to `true` to bring it back. Teachers still have it as "Lektioner".
 - Students join on `oversikt.html` ("Gå med i din klass") and then see the package's
   lessons there. Lessons with a `package_id` are left out of Kurser and open only to
   class members and teachers (`CLASS_PACKAGES` in `stitch-assets/app.js`). Lessons with
