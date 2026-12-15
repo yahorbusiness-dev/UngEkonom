@@ -477,6 +477,7 @@ body[data-theme="ungekonom"] .card-cta{color:#004AC6}
 .pilot-facts{margin:0;padding:24px 0 0;border-top:1px solid var(--line);justify-content:space-around;gap:20px 40px}
 @media(min-width:900px){.pilot-facts{padding:0 0 0 40px;border-top:0;border-left:1px solid var(--line);align-self:stretch;align-items:center}}
 .advisor-c{padding:16px 16px 22px}
+@media(min-width:1024px){.cards.advisors{grid-template-columns:repeat(4,1fr)}}
 .advisor-img{display:block;width:100%;height:auto;aspect-ratio:900/891;object-fit:cover;border-radius:14px}
 .advisor-c .card-role,.advisor-c h3,.advisor-c p,.advisor-c .card-cta{margin-left:10px;margin-right:10px}
 .advisor-ph{display:grid;place-items:center;width:100%;aspect-ratio:900/891;border-radius:14px;background:linear-gradient(160deg,#EFF6FF,#DBE1FF);color:#2563EB}

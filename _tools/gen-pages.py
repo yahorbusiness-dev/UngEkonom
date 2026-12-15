@@ -29,7 +29,7 @@ def page(file, title, desc, main):
 <meta name="description" content="{desc}"/>
 <link rel="icon" href="stitch-assets/app-icon.svg" type="image/svg+xml"/>
 <link rel="stylesheet" href="stitch-assets/fonts.css"/>
-<link rel="stylesheet" href="stitch-assets/landing/landing.css?v=40"/>
+<link rel="stylesheet" href="stitch-assets/landing/landing.css?v=41"/>
 <link rel="stylesheet" href="stitch-assets/landing/pages.css?v=19"/>
 <script src="stitch-assets/vendor/lenis.min.js"></script>
 <script defer src="stitch-assets/landing/pages.js?v=10"></script>
@@ -215,6 +215,19 @@ page('samarbete.html', 'Samarbete – UngEkonom',
           <p>Oliver Lindh började engagera sig i UngEkonom i november 2026 som rådgivare och diskussionspartner. I UngEkonom bidrar Oliver med perspektiv och råd kring både praktiska och strategiska frågor i organisationens utveckling.</p>
           <p>Oliver arbetar idag som privatrådgivare på Swedbank. Han har tidigare varit aktiv i flera olika organisationer och har även grundat en ideell förening.</p>
           <p>Oliver har en kandidatexamen i ekonomi från Södertörns högskola.</p>
+        </div>
+      </div>
+      <div class="advisor advisor-2" id="ian">
+        <figure class="advisor-card" data-reveal><img src="stitch-assets/radgivare/ian-machnev.jpg?v=1" alt="Ian Machnev, Junior B2B Representative i UngEkonom" width="900" height="891" loading="lazy" decoding="async"/></figure>
+        <div class="advisor-text" data-reveal>
+          <div class="advisor-head">
+            <div>
+              <h3>Ian Machnev</h3>
+              <p class="advisor-role">Junior B2B Representative</p>
+            </div>
+          </div>
+          <p>Ian Machnev började engagera sig i UngEkonom som Junior B2B Representative, där han bidrar till organisationens försäljningsarbete och affärsutveckling. I UngEkonom arbetar Ian med att utveckla företagets B2B-försäljning, etablera nya kundkontakter och bygga långsiktiga relationer.</p>
+          <p>Ian studerar idag till Account Manager på Stockholm School of Business.</p>
         </div>
       </div>
     </div>
