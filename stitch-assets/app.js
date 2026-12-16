@@ -51,24 +51,10 @@ const classLogoSvg = (key, size = 44, extra = '') => `<svg viewBox="0 0 36 36" w
 const PACKAGE_META = { label: 'Klasslektion', icon: 'groups', iconBg: 'bg-primary-tint', iconColor: 'text-primary-deep' };
 const metaOf = l => CATEGORY_META[l?.category] || (l?.package_id ? PACKAGE_META : CATEGORY_META.aktier);
 
-// Prototype test round: feedback button (Google Form) and a one-time welcome
-// guide. Clicking the "Prototyp" badge in the header reopens the guide.
-const FEEDBACK_URL = 'https://forms.gle/nERKE46Ng4DuKrsGA'; // Google Forms; the button stays hidden while empty
-
+// Prototype test round: a one-time welcome guide. Clicking the "Prototyp" badge in
+// the header reopens it. (The feedback button and Google Form are removed; feedback
+// now comes directly from the schools.)
 function renderPrototypeChrome(user) {
-  // Feedback button sits right next to the "Prototyp" badge, top left
-  const badge = document.querySelector('header [data-prototype-guide]');
-  if (FEEDBACK_URL && badge && !document.querySelector('[data-feedback]')) {
-    const a = document.createElement('a');
-    a.href = FEEDBACK_URL;
-    a.target = '_blank';
-    a.rel = 'noopener';
-    a.dataset.feedback = '';
-    a.className = 'inline-flex items-center gap-1 bg-primary-container hover:bg-primary-deep text-on-primary px-2.5 py-1 rounded-full font-label-md text-[12px] transition-all';
-    a.innerHTML = '<span class="material-symbols-outlined text-[15px]">rate_review</span><span class="hidden sm:inline">Ge feedback</span>';
-    a.title = 'Ge feedback (öppnas i ny flik)';
-    badge.insertAdjacentElement('afterend', a);
-  }
   document.querySelectorAll('[data-prototype-guide]').forEach(b => b.addEventListener('click', showPrototypeGuide));
 
   const key = `ue-guide-seen-${user.id}`;
@@ -101,12 +87,10 @@ function showPrototypeGuide() {
       <ol class="flex flex-col gap-4 mt-space-lg">
         ${item(1, 'Gör de 5 lektionerna', 'En per ämne. Du behöver nästan alla rätt på quizet för att klara en lektion.')}
         ${item(2, 'Testa aktiesimulatorn', 'Den finns i sista steget av lektionen om aktier – köp en aktie med låtsaspengar.')}
-        ${item(3, 'Säg vad du tycker', FEEDBACK_URL ? 'Klicka på "Ge feedback" uppe i menyn när du vill – allt hjälper, även små saker.' : 'Berätta för oss vad som var bra, krångligt eller otydligt – allt hjälper, även små saker.')}
       </ol>
       <p class="font-caption-micro text-caption-micro text-text-tertiary mt-space-lg">Det här är en tidig version, så saker kan ändras eller strula. Klicka på "Prototyp" i menyn för att se den här rutan igen.</p>
       <div class="flex flex-wrap gap-3 mt-space-lg">
         <button type="button" data-guide-close class="px-6 py-3 rounded-xl bg-primary-container hover:bg-primary-deep text-on-primary font-label-md text-label-md transition-all shadow-sm">Kom igång</button>
-        ${FEEDBACK_URL ? `<a href="${FEEDBACK_URL}" target="_blank" rel="noopener" class="px-6 py-3 rounded-xl bg-surface-subdued hover:bg-surface-container text-text-primary font-label-md text-label-md transition-all">Öppna feedbackformuläret</a>` : ''}
       </div>
     </div>`;
   const close = () => { overlay.remove(); document.removeEventListener('keydown', onEsc); };
