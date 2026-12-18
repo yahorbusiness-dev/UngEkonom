@@ -34,7 +34,7 @@
     // Efter sista steget svänger linjen nedåt och lämnar banan mitt i bild, där den
     // fortsätter ner till nästa sektion (.sb-link)
     const lastStep = steps[steps.length - 1], last = xs[xs.length - 1];
-    const xEnd = last - 60 + lastStep.offsetWidth + 80, W = xEnd + vw * .5;
+    const xEnd = last - 60 + lastStep.offsetWidth + 90, W = xEnd + vw * .5;
     track.style.width = W + 'px';
     // Vågen: noderna ligger på mittlinjen, pucklarna växlar upp och ner mellan dem
     const A = Math.min(90, h * .14);
@@ -44,10 +44,15 @@
       d += ` C ${a + k} ${mid + A * sgn}, ${b - k} ${mid + A * sgn}, ${b} ${mid}`;
     }
     const sgn = (xs.length - 1) % 2 ? -1 : 1;
-    d += ` C ${last + (xEnd - last) * .55} ${mid + A * .9 * sgn}, ${xEnd} ${mid + (h - mid) * .25}, ${xEnd} ${h - mid > 0 ? mid + (h - mid) * .6 : h}`;
+    // Sista bågen går över eller under kortet och svänger ner först när den har passerat
+    // kortets högra kant, så att den aldrig skär kortet
+    const side = lastStep.classList.contains('down') || (steps.length - 1) % 2 ? -1 : 1;
+    const tail = side < 0
+      ? ` C ${last + (xEnd - last) * .5} ${mid - A}, ${xEnd} ${mid - A}, ${xEnd} ${mid}`
+      : ` C ${last + (xEnd - last) * .5} ${mid + A}, ${xEnd} ${mid + A * .6}, ${xEnd} ${mid + A * 2}`;
+    d += tail;
     // Sista svängen ritas ovanpå korten, i en egen svg
-    const sgn2 = sgn;
-    let d2 = `M ${last} ${mid} C ${last + (xEnd - last) * .55} ${mid + A * .9 * sgn2}, ${xEnd} ${mid + (h - mid) * .25}, ${xEnd} ${mid + (h - mid) * .6} L ${xEnd} ${h + 40}`;
+    let d2 = `M ${last} ${mid}${tail} L ${xEnd} ${h + 40}`;
     d += ` L ${xEnd} ${h + 40}`;
     sb.querySelectorAll('.sb-wave').forEach(e => e.remove());
     const svg = document.createElementNS(svgNS, 'svg');
@@ -86,7 +91,7 @@
     // Linjen ner till nästa sektion ritas när man scrollar vidare
     if (link) {
       const r = link.getBoundingClientRect();
-      const f = p < 1 ? 0 : Math.min(1, Math.max(0, (innerHeight * .8 - r.top) / Math.max(1, r.height)));
+      const f = p < 1 ? 0 : Math.min(1, Math.max(0, (innerHeight - r.top) / Math.max(1, r.height)));
       link.style.setProperty('--f', f.toFixed(3));
       link.classList.toggle('is-done', f >= 1);
     }
