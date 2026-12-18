@@ -67,7 +67,7 @@
 .jr-q .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
 .jr-q.open .more{grid-template-rows:1fr}
 .jr-q .more>div{overflow:hidden}
-.jr-q blockquote{margin:0;padding:0 26px 26px 82px;font-size:17px;line-height:1.65;color:var(--text-2)}
+.jr-q blockquote{margin:0;padding:0 26px 26px 82px;font-size:19px;line-height:1.6;font-weight:500;letter-spacing:-.01em;color:var(--text)}
 .jr-q.todo .qi{background:#FEF3C7;color:#B45309}
 .jr-q.todo .qt b,.jr-q.todo blockquote{color:#92400E}
 .jr-ph{display:inline;background:#FEF3C7;color:#92400E;border-radius:6px;padding:1px 6px}
