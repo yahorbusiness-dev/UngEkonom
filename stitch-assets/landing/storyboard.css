@@ -50,8 +50,8 @@
   .sb-on .sb-wave{display:block;position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
   .sb-on .sb-wave .base{fill:none;stroke:#DBE1FF;stroke-width:3;stroke-dasharray:2 10;stroke-linecap:round}
   .sb-on .sb-wave .ink{fill:none;stroke:#2563EB;stroke-width:3.5;stroke-linecap:round}
-  .sb-on .sb-step{position:absolute;margin:0;width:380px;transform:translate(-50%,0)}
-  .sb-on .sb-step::before{left:50%;margin-left:-9px;width:18px;height:18px;border-width:4px;transition:transform .4s var(--ease),background .3s}
+  .sb-on .sb-step{position:absolute;margin:0;width:380px;transform:translate(-60px,0)}
+  .sb-on .sb-step::before{left:60px;margin-left:-9px;width:18px;height:18px;border-width:4px;transition:transform .4s var(--ease),background .3s}
   .sb-on .sb-step.up::before{top:auto;bottom:-37px}
   .sb-on .sb-step.down::before{top:-37px}
   .sb-on .sb-step.is-on::before{background:#2563EB;transform:scale(1.15)}
@@ -89,3 +89,4 @@
   .sb-pinned .sb-link.is-done .sb-link-dot{transform:none;opacity:1;background:#2563EB}
   .sb-pinned #plattformen{padding-top:132px}
 }
+.sb-on .sb-wave-top{z-index:2}
