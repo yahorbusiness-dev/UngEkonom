@@ -1,0 +1,81 @@
+/* Dagens utmaning som storyboard (utkast): en vågig linje som ritas när man scrollar och
+   för besökaren från lärarens citat, via elevens citat och siffrorna, till UngEkonoms lösning.
+   Bred skärm: sektionen fästs och linjen löper i sidled. Smal skärm och minskad rörelse:
+   samma steg under varandra. */
+.sb-sec{padding:40px 0 0}
+.sb{position:relative}
+.sb-sticky{position:relative}
+.sb-head{max-width:var(--wrap);margin:0 auto;padding:0 24px;text-align:center}
+.sb-head .lead{margin-left:auto;margin-right:auto}
+
+/* Gemensamt för stegen */
+.sb-card{position:relative;margin:0;background:var(--surface);border-radius:20px;padding:24px 26px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 22px 48px -28px rgba(15,23,42,.32)}
+.sb-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--accent-soft);color:#004AC6;font-size:12px;font-weight:600}
+.sb-chip .icon{font-size:16px}
+.sb-chip.elev{background:#ECFDF5;color:#006C4A}
+.sb-quote{margin:14px 0 0;font-size:16px;line-height:1.55;font-weight:500;color:var(--text);letter-spacing:-.005em}
+.sb-cite{display:block;margin-top:14px;font-size:12px;line-height:1.45;font-weight:500;font-style:normal;color:var(--muted)}
+.sb-num{display:block;font-size:clamp(40px,4.4vw,56px);line-height:1.02;font-weight:700;letter-spacing:-.04em;color:var(--text)}
+.sb-num small{display:block;font-size:15px;font-weight:600;letter-spacing:0;color:var(--text-2);margin-bottom:4px}
+.sb-stat p{margin:10px 0 0;font-size:16px;line-height:1.5;color:var(--text-2)}
+.sb-sol{background:linear-gradient(135deg,#1E40AF 0%,#004AC6 50%,#2563EB 100%);color:#fff;overflow:hidden;isolation:isolate}
+.sb-sol::after{content:"";position:absolute;z-index:-1;right:-70px;top:-90px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.2),transparent 70%)}
+.sb-sol h3{margin:0;font-size:22px;line-height:1.25;font-weight:600;letter-spacing:-.02em;color:#fff}
+.sb-sol ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.sb-sol li{display:flex;gap:12px;align-items:flex-start}
+.sb-sol li .ic{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.16)}
+.sb-sol li .ic .icon{font-size:20px;color:#fff}
+.sb-sol li b{display:block;font-size:16px;font-weight:600;color:#fff}
+.sb-sol li span.t{display:block;margin-top:2px;font-size:14px;line-height:1.45;color:#DBE1FF}
+.sb-arrow{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#2563EB;color:#fff;box-shadow:0 0 0 8px rgba(37,99,235,.14)}
+.sb-arrow .icon{font-size:28px}
+
+/* Smal skärm: steg under varandra längs en linje till vänster */
+.sb-track{position:relative;list-style:none;max-width:560px;margin:40px auto 0;padding:0 24px 0 64px}
+.sb-track::before{content:"";position:absolute;left:39px;top:8px;bottom:8px;width:2px;border-radius:2px;background:linear-gradient(#DBE1FF,#DBE1FF) no-repeat;}
+.sb-wave{display:none}
+.sb-step{position:relative;margin-bottom:28px}
+.sb-step::before{content:"";position:absolute;left:-31px;top:26px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #2563EB}
+.sb-step.is-arrow{margin:0 0 28px -44px}
+.sb-step.is-arrow::before{display:none}
+.sb-step.is-arrow .sb-arrow{transform:rotate(90deg)}
+.sb-dots{display:none}
+
+/* Bred skärm med rörelse: fäst sektion, linjen löper i sidled */
+@media (min-width:900px) and (min-height:620px) and (prefers-reduced-motion:no-preference){
+  .sb-on .sb-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;padding-top:calc(var(--hdr) + 12px)}
+  .sb-on .sb-stage{position:relative;flex:1;min-height:0}
+  .sb-on .sb-track{position:absolute;left:0;top:0;bottom:0;margin:0;padding:0;max-width:none;will-change:transform}
+  .sb-on .sb-track::before{display:none}
+  .sb-on .sb-wave{display:block;position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+  .sb-on .sb-wave .base{fill:none;stroke:#DBE1FF;stroke-width:3;stroke-dasharray:2 10;stroke-linecap:round}
+  .sb-on .sb-wave .ink{fill:none;stroke:#2563EB;stroke-width:3.5;stroke-linecap:round}
+  .sb-on .sb-step{position:absolute;margin:0;width:380px;transform:translate(-50%,0)}
+  .sb-on .sb-step::before{left:50%;margin-left:-9px;width:18px;height:18px;border-width:4px;transition:transform .4s var(--ease),background .3s}
+  .sb-on .sb-step.up::before{top:auto;bottom:-37px}
+  .sb-on .sb-step.down::before{top:-37px}
+  .sb-on .sb-step.is-on::before{background:#2563EB;transform:scale(1.15)}
+  .sb-on .sb-step .sb-card{opacity:.18;transform:translateY(var(--dy,16px)) scale(.97);filter:blur(2px);transition:opacity .6s var(--ease),transform .7s var(--ease),filter .6s var(--ease)}
+  .sb-on .sb-step.up .sb-card{--dy:16px}
+  .sb-on .sb-step.down .sb-card{--dy:-16px}
+  .sb-on .sb-step.is-on .sb-card{opacity:1;transform:none;filter:none}
+  .sb-on .sb-step.is-quote{width:470px}
+  .sb-on .sb-quote{font-size:15px}
+  .sb-on .sb-card{padding:22px 24px}
+  .sb-on .sb-step.is-sol{width:440px}
+  .sb-on .sb-head .lead{margin-top:8px}
+  .sb-on .sb-step.is-arrow{width:auto;margin:0;transform:translate(-50%,-50%)}
+  .sb-on .sb-step.is-arrow .sb-arrow{transform:scale(.6);opacity:.25;transition:transform .5s var(--ease),opacity .4s}
+  .sb-on .sb-step.is-arrow.is-on .sb-arrow{transform:none;opacity:1}
+  .sb-on .sb-dots{display:flex;justify-content:center;gap:8px;padding:0 0 28px}
+  .sb-on .sb-dots i{width:8px;height:8px;border-radius:999px;background:#DBE1FF;transition:width .4s var(--ease),background .3s}
+  .sb-on .sb-dots i.is-on{width:24px;background:#2563EB}
+}
+@media (max-width:899px){.sb-card{padding:20px 20px}.sb-quote{font-size:15px}}
+/* Smal skärm: stegen glider in en i taget */
+@media (prefers-reduced-motion:no-preference){
+  .sb-js:not(.sb-on) .sb-step .sb-card,.sb-js:not(.sb-on) .sb-step .sb-arrow{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .7s var(--ease)}
+  .sb-js:not(.sb-on) .sb-step.is-arrow .sb-arrow{transform:rotate(90deg) translateX(-12px)}
+  .sb-js:not(.sb-on) .sb-step.is-on .sb-card{opacity:1;transform:none}
+  .sb-js:not(.sb-on) .sb-step.is-on .sb-arrow{opacity:1;transform:rotate(90deg)}
+}
