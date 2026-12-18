@@ -79,3 +79,13 @@
   .sb-js:not(.sb-on) .sb-step.is-on .sb-card{opacity:1;transform:none}
   .sb-js:not(.sb-on) .sb-step.is-on .sb-arrow{opacity:1;transform:rotate(90deg)}
 }
+
+/* Linjen fortsätter från storyboarden ner till rubriken i nästa sektion (bara när banan är fäst) */
+.sb-link{display:none}
+@media (min-width:900px) and (min-height:620px) and (prefers-reduced-motion:no-preference){
+  .sb-pinned .sb-link{display:block;position:absolute;left:50%;top:0;width:18px;height:96px;margin-left:-9px;pointer-events:none}
+  .sb-pinned .sb-link-line{position:absolute;left:50%;top:0;width:3.5px;height:calc(100% - 18px);margin-left:-1.75px;border-radius:2px;background:#2563EB;transform-origin:top;transform:scaleY(var(--f,0))}
+  .sb-pinned .sb-link-dot{position:absolute;left:0;bottom:0;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid #2563EB;transform:scale(.6);opacity:.4;transition:transform .4s var(--ease),opacity .3s,background .3s}
+  .sb-pinned .sb-link.is-done .sb-link-dot{transform:none;opacity:1;background:#2563EB}
+  .sb-pinned #plattformen{padding-top:132px}
+}
