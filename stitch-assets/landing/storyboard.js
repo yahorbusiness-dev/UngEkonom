@@ -34,7 +34,9 @@
     // Efter sista steget svänger linjen nedåt och lämnar banan mitt i bild, där den
     // fortsätter ner till nästa sektion (.sb-link)
     const lastStep = steps[steps.length - 1], last = xs[xs.length - 1];
-    const xEnd = last - 60 + lastStep.offsetWidth + 90, W = xEnd + vw * .5;
+    // xEnd: där linjen lämnar banan (mitt i bild när banan är slut). Heltal så att den lodräta
+    // linjen hamnar på hela pixlar och blir skarp
+    const sway = 90, xEnd = Math.round(last - 60 + lastStep.offsetWidth + 70), W = xEnd + sway + Math.ceil(vw * .5);
     track.style.width = W + 'px';
     // Vågen: noderna ligger på mittlinjen, pucklarna växlar upp och ner mellan dem
     const A = Math.min(90, h * .14);
@@ -47,9 +49,13 @@
     // Sista bågen går över eller under kortet och svänger ner först när den har passerat
     // kortets högra kant, så att den aldrig skär kortet
     const side = lastStep.classList.contains('down') || (steps.length - 1) % 2 ? -1 : 1;
-    const tail = side < 0
-      ? ` C ${last + (xEnd - last) * .5} ${mid - A}, ${xEnd} ${mid - A}, ${xEnd} ${mid}`
-      : ` C ${last + (xEnd - last) * .5} ${mid + A}, ${xEnd} ${mid + A * .6}, ${xEnd} ${mid + A * 2}`;
+    // En mjuk S-kurva: över kortet, ut till höger om det och sedan tillbaka in mot mitten,
+    // där den går lodrätt ner till nästa sektion
+    const xo = xEnd + sway, yTurn = mid + (h - mid) * .3;
+    const tail = (side < 0
+      ? ` C ${last + (xo - last) * .42} ${mid - A * 1.15}, ${xo} ${mid - A * 1.15}, ${xo} ${yTurn}`
+      : ` C ${last + (xo - last) * .42} ${mid + A * .6}, ${xo} ${mid + A * .3}, ${xo} ${yTurn}`)
+      + ` C ${xo} ${yTurn + (h - yTurn) * .5}, ${xEnd} ${yTurn + (h - yTurn) * .5}, ${xEnd} ${h}`;
     d += tail;
     // Sista svängen ritas ovanpå korten, i en egen svg
     let d2 = `M ${last} ${mid}${tail} L ${xEnd} ${h + 40}`;
@@ -73,7 +79,8 @@
       if (up) { if (ch > mid - 30) { s.style.top = '0px'; s.style.bottom = ''; } else { s.style.bottom = (h - mid + 30) + 'px'; s.style.top = ''; } }
       else if (mid + 30 + ch > h) { s.style.bottom = '0px'; s.style.top = ''; } else { s.style.top = (mid + 30) + 'px'; s.style.bottom = ''; }
     });
-    const travel = Math.max(0, xEnd - vw * .5);
+    const cx = Math.round(vw / 2), travel = Math.max(0, xEnd - cx);
+    if (link) { link.style.left = cx + 'px'; link.style.marginLeft = '-9px'; }
     sb.style.height = (travel + innerHeight) + 'px';
     geo = { xs, travel, vw, xEnd, clips: [svg.querySelector('rect'), top.querySelector('rect')] };
     tick();
@@ -84,7 +91,7 @@
     if (!geo) return;
     const top = sb.getBoundingClientRect().top;
     const p = geo.travel ? Math.min(1, Math.max(0, -top / geo.travel)) : 0;
-    const tx = -p * geo.travel;
+    const tx = -Math.round(p * geo.travel);
     track.style.transform = `translate3d(${tx}px,0,0)`;
     const pen = -tx + geo.vw * .62;
     geo.clips.forEach(r => r.setAttribute('width', Math.max(0, pen)));
