@@ -10,16 +10,17 @@
 .vs-line .ink{fill:none;stroke:#2563EB;stroke-width:4;stroke-linecap:round}
 .vs-steps{position:relative;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:56px}
 .vs-step{position:relative;padding-left:56px}
-.vs-dot{position:absolute;top:30px;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--bg);border:4px solid #DBE1FF;box-sizing:border-box;transition:border-color .3s,background .3s,transform .4s var(--ease);z-index:1}
+.vs-dot{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--bg);border:4px solid #DBE1FF;box-sizing:border-box;transition:border-color .3s,background .3s,transform .4s var(--ease);z-index:1}
 .vs-step.is-on .vs-dot{border-color:#2563EB;background:#2563EB;transform:scale(1.15)}
 
 .vs-card{position:relative;background:var(--surface);border-radius:24px;padding:28px 30px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 24px 48px -32px rgba(15,23,42,.32)}
-.vs-who{display:inline-flex;align-items:center;gap:7px;padding:6px 14px 6px 10px;border-radius:999px;font-size:13px;font-weight:600;background:#EFF6FF;color:#004AC6}
+.vs-who{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;background:#EFF6FF;color:#004AC6}
 .vs-who .icon{font-size:18px}
 .vs-who.elev{background:#ECFDF5;color:#006C4A}
-.vs-q{margin:18px 0 0}
-.vs-q blockquote{margin:0;font-size:clamp(22px,2.3vw,28px);line-height:1.35;font-weight:600;letter-spacing:-.02em;color:var(--text);text-wrap:pretty}
-.vs-q blockquote::before{content:"”";display:block;height:34px;margin-bottom:6px;font-size:64px;line-height:1;font-weight:700;color:#DBE1FF}
+.vs-card.vs-q{margin:0}
+.vs-q .vs-who{display:flex;width:max-content;margin-bottom:18px}
+.vs-q blockquote{margin:0;font-size:clamp(22px,2.3vw,28px);line-height:1.35;font-weight:700;font-style:italic;letter-spacing:-.02em;color:var(--text);text-wrap:pretty}
+.vs-q blockquote::before{content:"”";font-style:normal;display:block;height:34px;margin-bottom:6px;font-size:64px;line-height:1;font-weight:700;color:#DBE1FF}
 .vs-q.elev blockquote::before{color:#A7F3D0}
 .vs-q .w{display:inline-block;opacity:.12;transition:opacity .5s var(--ease)}
 .vs-q .w.in{opacity:1}
