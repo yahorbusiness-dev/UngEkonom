@@ -45,7 +45,6 @@
       const a = xs[i], b = xs[i + 1], k = (b - a) * .5, sgn = i % 2 ? -1 : 1;
       d += ` C ${a + k} ${mid + A * sgn}, ${b - k} ${mid + A * sgn}, ${b} ${mid}`;
     }
-    const sgn = (xs.length - 1) % 2 ? -1 : 1;
     // Sista bågen går över eller under kortet och svänger ner först när den har passerat
     // kortets högra kant, så att den aldrig skär kortet
     const side = lastStep.classList.contains('down') || (steps.length - 1) % 2 ? -1 : 1;
@@ -56,19 +55,23 @@
       ? ` C ${last + (xo - last) * .42} ${mid - A * 1.15}, ${xo} ${mid - A * 1.15}, ${xo} ${yTurn}`
       : ` C ${last + (xo - last) * .42} ${mid + A * .6}, ${xo} ${mid + A * .3}, ${xo} ${yTurn}`)
       + ` C ${xo} ${yTurn + (h - yTurn) * .5}, ${xEnd} ${yTurn + (h - yTurn) * .5}, ${xEnd} ${h}`;
-    d += tail;
-    // Sista svängen ritas ovanpå korten, i en egen svg
-    let d2 = `M ${last} ${mid}${tail} L ${xEnd} ${h + 40}`;
-    d += ` L ${xEnd} ${h + 40}`;
+    // Vågen fram till sista steget ritas från vänster (klipps i sidled). Sista svängen ritas
+    // längs linjen, uppifrån och ner, ovanpå korten i en egen svg
+    const dMain = d;
+    const d2 = `M ${last} ${mid}${tail} L ${xEnd} ${h + 40}`;
+    d += tail + ` L ${xEnd} ${h + 40}`;
     sb.querySelectorAll('.sb-wave').forEach(e => e.remove());
     const svg = document.createElementNS(svgNS, 'svg');
     svg.setAttribute('class', 'sb-wave'); svg.setAttribute('width', W); svg.setAttribute('height', h); svg.setAttribute('aria-hidden', 'true');
-    svg.innerHTML = `<defs><clipPath id="sb-clip"><rect x="0" y="0" width="0" height="${h}"/></clipPath></defs><path class="base" d="${d}"/><path class="ink" d="${d}" clip-path="url(#sb-clip)"/>`;
+    svg.innerHTML = `<defs><clipPath id="sb-clip"><rect x="0" y="0" width="0" height="${h}"/></clipPath></defs><path class="base" d="${d}"/><path class="ink" d="${dMain}" clip-path="url(#sb-clip)"/>`;
     track.prepend(svg);
     const top = document.createElementNS(svgNS, 'svg');
     top.setAttribute('class', 'sb-wave sb-wave-top'); top.setAttribute('width', W); top.setAttribute('height', h); top.setAttribute('aria-hidden', 'true');
-    top.innerHTML = `<defs><clipPath id="sb-clip2"><rect x="0" y="0" width="0" height="${h}"/></clipPath></defs><path class="ink" d="${d2}" clip-path="url(#sb-clip2)"/>`;
+    top.innerHTML = `<path class="ink" d="${d2}"/>`;
     track.append(top);
+    const tailPath = top.querySelector('path'), tailLen = Math.ceil(tailPath.getTotalLength()) + 2;
+    tailPath.style.strokeDasharray = `${tailLen} ${tailLen}`;
+    tailPath.style.strokeDashoffset = tailLen;
     steps.forEach((s, i) => {
       s.style.left = xs[i] + 'px';
       s.classList.remove('up', 'down');
@@ -82,7 +85,7 @@
     const cx = Math.round(vw / 2), travel = Math.max(0, xEnd - cx);
     if (link) { link.style.left = cx + 'px'; link.style.marginLeft = '-9px'; }
     sb.style.height = (travel + innerHeight) + 'px';
-    geo = { xs, travel, vw, xEnd, clips: [svg.querySelector('rect'), top.querySelector('rect')] };
+    geo = { xs, travel, vw, xEnd, last, clip: svg.querySelector('rect'), tailPath, tailLen, penEnd: travel + vw * .62 };
     tick();
   };
 
@@ -94,7 +97,10 @@
     const tx = -Math.round(p * geo.travel);
     track.style.transform = `translate3d(${tx}px,0,0)`;
     const pen = -tx + geo.vw * .62;
-    geo.clips.forEach(r => r.setAttribute('width', Math.max(0, pen)));
+    geo.clip.setAttribute('width', Math.max(0, Math.min(pen, geo.last)));
+    // Sista svängen: andelen följer scrollen från sista steget till slutet av banan
+    const tp = Math.min(1, Math.max(0, (pen - geo.last) / Math.max(1, geo.penEnd - geo.last)));
+    geo.tailPath.style.strokeDashoffset = (geo.tailLen * (1 - tp)).toFixed(1);
     // Linjen ner till nästa sektion ritas när man scrollar vidare
     if (link) {
       const r = link.getBoundingClientRect();
