@@ -8,7 +8,7 @@
   const wide = matchMedia('(min-width: 900px) and (min-height: 620px)');
   const stage = sb.querySelector('.sb-stage'), track = sb.querySelector('.sb-track');
   const steps = [...sb.querySelectorAll('.sb-step')];
-  const dots = sb.querySelector('.sb-dots');
+  const link = document.querySelector('.sb-link');
   const svgNS = 'http://www.w3.org/2000/svg';
   sb.classList.add('sb-js');
 
@@ -30,11 +30,10 @@
     const vw = innerWidth, h = stage.clientHeight, mid = Math.round(h * .5);
     const gap = Math.max(360, Math.min(520, vw * .3));
     const xs = []; let x = vw * .5;
-    steps.forEach((s, i) => {
-      if (i) x += s.classList.contains('is-arrow') || steps[i - 1].classList.contains('is-arrow') ? gap * .62 : gap;
-      xs.push(x);
-    });
-    const last = xs[xs.length - 1], W = last + vw * .5;
+    steps.forEach((s, i) => { if (i) x += gap; xs.push(x); });
+    // Efter sista steget svänger linjen nedåt och lämnar banan mitt i bild, där den
+    // fortsätter ner till nästa sektion (.sb-link)
+    const last = xs[xs.length - 1], xEnd = last + gap * .55, W = xEnd + vw * .5;
     track.style.width = W + 'px';
     // Vågen: noderna ligger på mittlinjen, pucklarna växlar upp och ner mellan dem
     const A = Math.min(90, h * .14);
@@ -43,7 +42,9 @@
       const a = xs[i], b = xs[i + 1], k = (b - a) * .5, sgn = i % 2 ? -1 : 1;
       d += ` C ${a + k} ${mid + A * sgn}, ${b - k} ${mid + A * sgn}, ${b} ${mid}`;
     }
-    d += ` L ${W} ${mid}`;
+    const sgn = (xs.length - 1) % 2 ? -1 : 1;
+    d += ` C ${last + (xEnd - last) * .55} ${mid + A * .9 * sgn}, ${xEnd} ${mid + (h - mid) * .25}, ${xEnd} ${h - mid > 0 ? mid + (h - mid) * .6 : h}`;
+    d += ` L ${xEnd} ${h + 4}`;
     sb.querySelector('.sb-wave')?.remove();
     const svg = document.createElementNS(svgNS, 'svg');
     svg.setAttribute('class', 'sb-wave'); svg.setAttribute('width', W); svg.setAttribute('height', h); svg.setAttribute('aria-hidden', 'true');
@@ -59,9 +60,9 @@
       if (up) { if (ch > mid - 30) { s.style.top = '0px'; s.style.bottom = ''; } else { s.style.bottom = (h - mid + 30) + 'px'; s.style.top = ''; } }
       else if (mid + 30 + ch > h) { s.style.bottom = '0px'; s.style.top = ''; } else { s.style.top = (mid + 30) + 'px'; s.style.bottom = ''; }
     });
-    const travel = Math.max(0, W - vw);
+    const travel = Math.max(0, xEnd - vw * .5);
     sb.style.height = (travel + innerHeight) + 'px';
-    geo = { xs, travel, vw, clip: svg.querySelector('rect') };
+    geo = { xs, travel, vw, xEnd, clip: svg.querySelector('rect') };
     tick();
   };
 
@@ -74,27 +75,25 @@
     track.style.transform = `translate3d(${tx}px,0,0)`;
     const pen = -tx + geo.vw * .62;
     geo.clip.setAttribute('width', Math.max(0, pen));
-    let on = 0;
-    steps.forEach((s, i) => { const lit = geo.xs[i] <= pen; s.classList.toggle('is-on', lit); if (lit) on = i; });
-    if (dots) [...dots.children].forEach((d, i) => d.classList.toggle('is-on', i === dots.__map[on]));
+    // Linjen ner till nästa sektion ritas när man scrollar vidare
+    if (link) {
+      const r = link.getBoundingClientRect();
+      const f = p < 1 ? 0 : Math.min(1, Math.max(0, (innerHeight * .8 - r.top) / Math.max(1, r.height)));
+      link.style.setProperty('--f', f.toFixed(3));
+      link.classList.toggle('is-done', f >= 1);
+    }
+    steps.forEach((s, i) => s.classList.toggle('is-on', geo.xs[i] <= pen));
   };
   const onScroll = () => { if (!raf) raf = requestAnimationFrame(tick); };
-
-  // Prickarna under banan: en per steg som inte är pilen
-  if (dots) {
-    const real = steps.map((s, i) => s.classList.contains('is-arrow') ? null : i).filter(i => i !== null);
-    dots.innerHTML = real.map(() => '<i></i>').join('');
-    dots.__map = steps.map((s, i) => { let n = 0; for (let j = 0; j <= i; j++) if (!steps[j].classList.contains('is-arrow')) n++; return Math.max(0, n - 1); });
-  }
 
   const apply = () => {
     if (io) { io.disconnect(); io = null; }
     if (wide.matches && !reduce) {
-      sb.classList.add('sb-on');
+      sb.classList.add('sb-on'); document.documentElement.classList.add('sb-pinned');
       layout();
       addEventListener('scroll', onScroll, { passive: true });
     } else {
-      removeEventListener('scroll', onScroll);
+      removeEventListener('scroll', onScroll); document.documentElement.classList.remove('sb-pinned');
       geo = null;
       narrow();
     }
