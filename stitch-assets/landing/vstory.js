@@ -17,7 +17,7 @@
     const box = root.getBoundingClientRect(), W = root.clientWidth, H = root.offsetHeight;
     const cx = Math.round(W / 2);
     const pts = steps.map(s => { const r = s.querySelector('.vs-dot').getBoundingClientRect(); return [Math.round(r.left + r.width / 2 - box.left), Math.round(r.top + r.height / 2 - box.top)]; });
-    const wide = innerWidth >= 900, A = wide ? 70 : 0;
+    const wide = innerWidth >= 900, A = wide ? 46 : 0;
     // Start ovanför första punkten, vågor mellan punkterna, sist en båge in mot mitten och ner
     let d = `M ${pts[0][0]} 0 L ${pts[0][0]} ${pts[0][1]}`;
     for (let i = 0; i < pts.length - 1; i++) {
