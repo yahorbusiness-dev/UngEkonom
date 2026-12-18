@@ -1,0 +1,81 @@
+<!-- Den vertikala resan i 4 kapitel (Verkligheten, Klassrummet, Individen, Förändringen), sparad
+     18 december 2026 när den lodräta storyboarden tog över. För att gå tillbaka: klistra in sektionen
+     i index.html i stället för id="caset", ta bort raden .vs-link först i #plattformen och byt
+     vstory.css/vstory.js mot journey.css/journey.js i <head>. -->
+  <section class="jr-sec" id="caset" aria-labelledby="case-title" data-journey>
+    <div class="jr-head">
+      <h2 class="h2 split" id="case-title">Dagens utmaning</h2>
+      <p class="lead" data-reveal>Scrolla vidare och följ vägen från problemet till lösningen</p>
+    </div>
+    <div class="jr-grid">
+      <nav class="jr-rail" aria-label="Kapitel i Dagens utmaning">
+        <div class="jr-rail-in"><i class="jr-fill" aria-hidden="true"></i>
+        <ol>
+          <li><a href="#kap-verkligheten">Verkligheten<small>Statistiken</small></a></li>
+          <li><a href="#kap-klassrummet">Klassrummet<small>Lärarna</small></a></li>
+          <li><a href="#kap-individen">Individen<small>Eleverna</small></a></li>
+          <li><a href="#kap-forandringen">Förändringen<small>UngEkonom</small></a></li>
+        </ol></div>
+      </nav>
+      <div class="jr-body">
+        <article class="jr-ch" id="kap-verkligheten" aria-labelledby="kap1-t">
+          <h3 class="jr-title" id="kap1-t"><span class="n" aria-hidden="true">1</span>Problemet syns i statistiken</h3>
+          <div class="jr-stats">
+            <div class="jr-stat">
+              <b class="jr-num"><small>Närmare</small><span data-jcount="24000">24&nbsp;000</span></b>
+              <p>unga vuxna är skuldsatta hos Kronofogden</p>
+              <div class="jr-bar" aria-hidden="true"><i></i></div>
+            </div>
+            <div class="jr-stat">
+              <b class="jr-num">3 av 4</b>
+              <p>gymnasielärare upplever arbetet som påfrestande</p>
+              <div class="jr-people" aria-hidden="true"><span class="icon" data-on>person</span><span class="icon" data-on>person</span><span class="icon" data-on>person</span><span class="icon">person</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="jr-ch" id="kap-klassrummet" aria-labelledby="kap2-t">
+          <h3 class="jr-title" id="kap2-t"><span class="n" aria-hidden="true">2</span>Det här säger lärarna</h3>
+          <p class="jr-lead">Klicka på ett ämne för att läsa vad läraren säger</p>
+          <div class="jr-quotes">
+            <div class="jr-q">
+              <button type="button" aria-expanded="false" aria-controls="q1">
+                <span class="qi"><span class="icon" aria-hidden="true">co_present</span></span>
+                <span class="qt"><b>Tidsbrist och planering</b><span>Gymnasielärare · Joakim Strålin</span></span>
+                <span class="icon chev" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="more" id="q1"><div><blockquote>”Det kan ta allt från en timme till flera timmar att skapa presentationer och uppgifter för ett nytt tema.”</blockquote></div></div>
+            </div>
+            <div class="jr-q">
+              <button type="button" aria-expanded="false" aria-controls="q2">
+                <span class="qi"><span class="icon" aria-hidden="true">co_present</span></span>
+                <span class="qt"><b>Administration och uppföljning</b><span>Gymnasielärare · Anonym</span></span>
+                <span class="icon chev" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="more" id="q2"><div><blockquote>”Mycket tid går åt till att följa upp elever som har varit frånvarande, planera kompletteringar och omprov.”</blockquote></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="jr-ch" id="kap-individen" aria-labelledby="kap3-t">
+          <h3 class="jr-title" id="kap3-t"><span class="n" aria-hidden="true">3</span>Det här säger eleverna</h3>
+          <figure class="jr-big">
+            <span class="mark" aria-hidden="true">”</span>
+            <blockquote>Ja, ibland blir jag osäker om pengarna räcker till. Och sedan har man ju också andra kostnader som man glömmer bort eller inte visste om.</blockquote>
+            <figcaption>Intern undersökning bland unga, 14 svar</figcaption>
+          </figure>
+          <p class="jr-ask"><b>Frågan:</b> Hur upplevde du situationen? Kände du någon oro för att inte kunna betala i tid? Uppstod det oväntade kostnader under månaden som gjorde dig osäker på om pengarna skulle räcka till alla betalningar?</p>
+        </article>
+
+        <article class="jr-ch jr-change" id="kap-forandringen" aria-labelledby="kap4-t">
+          <h3 class="jr-title" id="kap4-t"><span class="n" aria-hidden="true">4</span>UngEkonoms lösning</h3>
+          <p class="jr-lead">En plattform med två vyer. Eleven lär sig i sin egen takt, och läraren ser hela klassen utan att rätta en enda uppgift</p>
+          <div class="jr-sol">
+            <div><span class="icon" aria-hidden="true">touch_app</span><b>Interaktivt för eleven</b><span class="t">Korta lektioner med quiz om budget och sparande</span></div>
+            <div><span class="icon" aria-hidden="true">schedule</span><b>Tidsbesparande och enkelt för läraren</b><span class="t">Färdigt lektionspaket och klassöversikt som minskar planeringstiden</span></div>
+          </div>
+          <a class="jr-go" href="#plattformen">Se plattformen<span class="icon" aria-hidden="true">arrow_downward</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
