@@ -19,7 +19,7 @@
     sb.classList.remove('sb-on');
     sb.style.height = ''; track.style.transform = ''; track.style.width = '';
     steps.forEach(s => { s.style.left = s.style.top = s.style.bottom = ''; s.classList.remove('up', 'down'); });
-    sb.querySelector('.sb-wave')?.remove();
+    sb.querySelectorAll('.sb-wave').forEach(e => e.remove());
     if (reduce) { steps.forEach(s => s.classList.add('is-on')); return; }
     io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-on'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
     steps.forEach(s => io.observe(s));
@@ -27,13 +27,14 @@
 
   // Bred skärm: räkna ut banan, vågen och stegens platser
   const layout = () => {
-    const vw = innerWidth, h = stage.clientHeight, mid = Math.round(h * .5);
+    const vw = document.documentElement.clientWidth, h = stage.clientHeight, mid = Math.round(h * .5);
     const gap = Math.max(360, Math.min(520, vw * .3));
     const xs = []; let x = vw * .5;
     steps.forEach((s, i) => { if (i) x += gap; xs.push(x); });
     // Efter sista steget svänger linjen nedåt och lämnar banan mitt i bild, där den
     // fortsätter ner till nästa sektion (.sb-link)
-    const last = xs[xs.length - 1], xEnd = last + gap * .55, W = xEnd + vw * .5;
+    const lastStep = steps[steps.length - 1], last = xs[xs.length - 1];
+    const xEnd = last - 60 + lastStep.offsetWidth + 80, W = xEnd + vw * .5;
     track.style.width = W + 'px';
     // Vågen: noderna ligger på mittlinjen, pucklarna växlar upp och ner mellan dem
     const A = Math.min(90, h * .14);
@@ -44,12 +45,19 @@
     }
     const sgn = (xs.length - 1) % 2 ? -1 : 1;
     d += ` C ${last + (xEnd - last) * .55} ${mid + A * .9 * sgn}, ${xEnd} ${mid + (h - mid) * .25}, ${xEnd} ${h - mid > 0 ? mid + (h - mid) * .6 : h}`;
-    d += ` L ${xEnd} ${h + 4}`;
-    sb.querySelector('.sb-wave')?.remove();
+    // Sista svängen ritas ovanpå korten, i en egen svg
+    const sgn2 = sgn;
+    let d2 = `M ${last} ${mid} C ${last + (xEnd - last) * .55} ${mid + A * .9 * sgn2}, ${xEnd} ${mid + (h - mid) * .25}, ${xEnd} ${mid + (h - mid) * .6} L ${xEnd} ${h + 40}`;
+    d += ` L ${xEnd} ${h + 40}`;
+    sb.querySelectorAll('.sb-wave').forEach(e => e.remove());
     const svg = document.createElementNS(svgNS, 'svg');
     svg.setAttribute('class', 'sb-wave'); svg.setAttribute('width', W); svg.setAttribute('height', h); svg.setAttribute('aria-hidden', 'true');
     svg.innerHTML = `<defs><clipPath id="sb-clip"><rect x="0" y="0" width="0" height="${h}"/></clipPath></defs><path class="base" d="${d}"/><path class="ink" d="${d}" clip-path="url(#sb-clip)"/>`;
     track.prepend(svg);
+    const top = document.createElementNS(svgNS, 'svg');
+    top.setAttribute('class', 'sb-wave sb-wave-top'); top.setAttribute('width', W); top.setAttribute('height', h); top.setAttribute('aria-hidden', 'true');
+    top.innerHTML = `<defs><clipPath id="sb-clip2"><rect x="0" y="0" width="0" height="${h}"/></clipPath></defs><path class="ink" d="${d2}" clip-path="url(#sb-clip2)"/>`;
+    track.append(top);
     steps.forEach((s, i) => {
       s.style.left = xs[i] + 'px';
       s.classList.remove('up', 'down');
@@ -62,7 +70,7 @@
     });
     const travel = Math.max(0, xEnd - vw * .5);
     sb.style.height = (travel + innerHeight) + 'px';
-    geo = { xs, travel, vw, xEnd, clip: svg.querySelector('rect') };
+    geo = { xs, travel, vw, xEnd, clips: [svg.querySelector('rect'), top.querySelector('rect')] };
     tick();
   };
 
@@ -74,7 +82,7 @@
     const tx = -p * geo.travel;
     track.style.transform = `translate3d(${tx}px,0,0)`;
     const pen = -tx + geo.vw * .62;
-    geo.clip.setAttribute('width', Math.max(0, pen));
+    geo.clips.forEach(r => r.setAttribute('width', Math.max(0, pen)));
     // Linjen ner till nästa sektion ritas när man scrollar vidare
     if (link) {
       const r = link.getBoundingClientRect();
