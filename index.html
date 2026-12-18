@@ -8,8 +8,10 @@
 <link rel="icon" href="stitch-assets/app-icon.svg" type="image/svg+xml"/>
 <link rel="stylesheet" href="stitch-assets/fonts.css"/>
 <link rel="stylesheet" href="stitch-assets/landing/landing.css?v=41"/>
+<link rel="stylesheet" href="stitch-assets/landing/storyboard.css?v=4"/>
 <script src="stitch-assets/vendor/lenis.min.js"></script>
 <script defer src="stitch-assets/landing/landing.js?v=18"></script>
+<script defer src="stitch-assets/landing/storyboard.js?v=3"></script>
 <script>
 // Återställningslänkar som landar på sajtens rot skickas vidare till nytt-losenord.html
 if (/type=recovery|error_code=otp_expired/.test(location.hash)) location.replace('nytt-losenord.html' + location.hash);
@@ -57,40 +59,54 @@ if (/type=recovery|error_code=otp_expired/.test(location.hash)) location.replace
 
   <!-- Caset: problemet i ett räkneexempel -->
   <span id="ranta-pa-ranta" class="alias" aria-hidden="true"></span>
-  <section class="section" id="caset" aria-labelledby="case-title" style="padding-top:40px">
-    <div class="wrap">
-      <div class="sec-head center">
-        <h2 class="h2 split" id="case-title">Dagens utmaning</h2>
-        <p class="lead" data-reveal>Dra reglaget åt höger och se hur UngEkonom löser problemet</p>
-      </div>
-      <div class="ba" data-ba data-reveal style="--pos:0%">
-        <div class="ba-stage">
-          <div class="ba-layer ba-before">
-            <div class="ba-in"><div class="ba-col">
-              <div class="ba-stats">
-                <div class="ba-stat"><b><span class="pre">Närmare</span>24&nbsp;000</b><span>unga vuxna är skuldsatta hos Kronofogden</span></div>
-                <div class="ba-stat"><b>3 av 4</b><span>gymnasielärare upplever arbetet som påfrestande</span></div>
+  <section class="section sb-sec" id="caset" aria-labelledby="case-title">
+    <div class="sb" data-storyboard>
+      <div class="sb-sticky">
+        <div class="sb-head">
+          <h2 class="h2 split" id="case-title">Dagens utmaning</h2>
+          <p class="lead" data-reveal>Scrolla vidare och följ vägen från problemet till lösningen</p>
+        </div>
+        <div class="sb-stage">
+          <ol class="sb-track" role="list">
+            <li class="sb-step is-quote">
+              <figure class="sb-card">
+                <span class="sb-chip"><span class="icon" aria-hidden="true">co_present</span>Lärare</span>
+                <blockquote class="sb-quote">”Mycket tid går åt till att följa upp elever som har varit frånvarande, planera kompletteringar, omprov och se till att eleverna har tillräckligt med bedömningsunderlag. Det blir ganska svårt att hålla koll på allt när man undervisar många elever i flera olika ämnen.”</blockquote>
+                <figcaption class="sb-cite">Anonym lärare om vad som framför allt skulle underlätta arbetet</figcaption>
+              </figure>
+            </li>
+            <li class="sb-step is-quote">
+              <figure class="sb-card">
+                <span class="sb-chip elev"><span class="icon" aria-hidden="true">school</span>Elev</span>
+                <blockquote class="sb-quote">”Ja, ibland blir jag osäker om pengarna räcker till. Och sedan har man ju också andra kostnader som man glömmer bort eller inte visste om.”</blockquote>
+                <figcaption class="sb-cite">Intern undersökning bland unga, 14 svar</figcaption>
+              </figure>
+            </li>
+            <li class="sb-step">
+              <div class="sb-card sb-stat">
+                <b class="sb-num"><small>Närmare</small>24&nbsp;000</b>
+                <p>unga vuxna är skuldsatta hos Kronofogden</p>
               </div>
-            </div></div>
-          </div>
-          <div class="ba-layer ba-after" aria-hidden="true">
-            <div class="ba-in"><div class="ba-col">
-              <h3 class="ba-title">UngEkonoms lösning</h3>
-              <ul class="ba-list ok">
-                <li><span class="ba-ic"><span class="icon" aria-hidden="true">inventory_2</span></span><span>Färdigt lektionspaket som minskar planeringstiden</span></li>
-                <li><span class="ba-ic"><span class="icon" aria-hidden="true">verified</span></span><span>Neutralt innehåll som utgår från läroplanen</span></li>
-                <li><span class="ba-ic"><span class="icon" aria-hidden="true">school</span></span><span>Korta interaktiva lektioner med quiz om budget och sparande</span></li>
-                <li><span class="ba-ic"><span class="icon" aria-hidden="true">monitoring</span></span><span>Klassöversikt där du ser hur långt varje elev har kommit</span></li>
-              </ul>
-            </div></div>
-          </div>
-          <div class="ba-handle" aria-hidden="true"><span class="ba-knob"><span class="icon">chevron_left</span><span class="icon">chevron_right</span></span></div>
-          <input class="ba-range" type="range" min="0" max="100" step="1" value="0" aria-label="Dra åt höger för att visa UngEkonoms lösning" aria-valuetext="Problemet visas"/>
+            </li>
+            <li class="sb-step">
+              <div class="sb-card sb-stat">
+                <b class="sb-num">3 av 4</b>
+                <p>gymnasielärare upplever arbetet som påfrestande</p>
+              </div>
+            </li>
+            <li class="sb-step is-arrow" aria-hidden="true"><span class="sb-arrow"><span class="icon">arrow_forward</span></span></li>
+            <li class="sb-step is-sol">
+              <div class="sb-card sb-sol">
+                <h3>UngEkonoms lösning</h3>
+                <ul>
+                  <li><span class="ic"><span class="icon" aria-hidden="true">touch_app</span></span><span><b>Interaktivt för eleven</b><span class="t">Korta lektioner med quiz om budget och sparande</span></span></li>
+                  <li><span class="ic"><span class="icon" aria-hidden="true">schedule</span></span><span><b>Tidsbesparande och enkelt för läraren</b><span class="t">Färdigt lektionspaket och klassöversikt som minskar planeringstiden</span></span></li>
+                </ul>
+              </div>
+            </li>
+          </ol>
         </div>
-        <div class="ba-sr" aria-live="polite">
-          <p>Dagens utmaning: närmare 24 000 unga vuxna är skuldsatta hos Kronofogden, och 3 av 4 gymnasielärare upplever arbetet som påfrestande.</p>
-          <p>UngEkonoms lösning: Färdigt lektionspaket som minskar planeringstiden. Neutralt innehåll som utgår från läroplanen. Korta interaktiva lektioner med quiz om budget och sparande. Klassöversikt där du ser hur långt varje elev har kommit.</p>
-        </div>
+        <div class="sb-dots" aria-hidden="true"></div>
       </div>
     </div>
   </section>

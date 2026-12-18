@@ -1,0 +1,41 @@
+<!-- Den tidigare versionen av Dagens utmaning på startsidan (kortet med reglage), sparad
+     18 december 2026 när storyboarden tog över. Klistra tillbaka den i index.html i stället
+     för sektionen id="caset" för att gå tillbaka. CSS (.ba*) och JS ([data-ba]) finns kvar
+     i landing.css och landing.js. -->
+  <section class="section" id="caset" aria-labelledby="case-title" style="padding-top:40px">
+    <div class="wrap">
+      <div class="sec-head center">
+        <h2 class="h2 split" id="case-title">Dagens utmaning</h2>
+        <p class="lead" data-reveal>Dra reglaget åt höger och se hur UngEkonom löser problemet</p>
+      </div>
+      <div class="ba" data-ba data-reveal style="--pos:0%">
+        <div class="ba-stage">
+          <div class="ba-layer ba-before">
+            <div class="ba-in"><div class="ba-col">
+              <div class="ba-stats">
+                <div class="ba-stat"><b><span class="pre">Närmare</span>24&nbsp;000</b><span>unga vuxna är skuldsatta hos Kronofogden</span></div>
+                <div class="ba-stat"><b>3 av 4</b><span>gymnasielärare upplever arbetet som påfrestande</span></div>
+              </div>
+            </div></div>
+          </div>
+          <div class="ba-layer ba-after" aria-hidden="true">
+            <div class="ba-in"><div class="ba-col">
+              <h3 class="ba-title">UngEkonoms lösning</h3>
+              <ul class="ba-list ok">
+                <li><span class="ba-ic"><span class="icon" aria-hidden="true">inventory_2</span></span><span>Färdigt lektionspaket som minskar planeringstiden</span></li>
+                <li><span class="ba-ic"><span class="icon" aria-hidden="true">verified</span></span><span>Neutralt innehåll som utgår från läroplanen</span></li>
+                <li><span class="ba-ic"><span class="icon" aria-hidden="true">school</span></span><span>Korta interaktiva lektioner med quiz om budget och sparande</span></li>
+                <li><span class="ba-ic"><span class="icon" aria-hidden="true">monitoring</span></span><span>Klassöversikt där du ser hur långt varje elev har kommit</span></li>
+              </ul>
+            </div></div>
+          </div>
+          <div class="ba-handle" aria-hidden="true"><span class="ba-knob"><span class="icon">chevron_left</span><span class="icon">chevron_right</span></span></div>
+          <input class="ba-range" type="range" min="0" max="100" step="1" value="0" aria-label="Dra åt höger för att visa UngEkonoms lösning" aria-valuetext="Problemet visas"/>
+        </div>
+        <div class="ba-sr" aria-live="polite">
+          <p>Dagens utmaning: närmare 24 000 unga vuxna är skuldsatta hos Kronofogden, och 3 av 4 gymnasielärare upplever arbetet som påfrestande.</p>
+          <p>UngEkonoms lösning: Färdigt lektionspaket som minskar planeringstiden. Neutralt innehåll som utgår från läroplanen. Korta interaktiva lektioner med quiz om budget och sparande. Klassöversikt där du ser hur långt varje elev har kommit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
