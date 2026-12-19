@@ -7,7 +7,7 @@
 <meta name="description" content="Korta lektioner i privatekonomi för gymnasieelever och en bekväm plattform för lärare."/>
 <link rel="icon" href="stitch-assets/app-icon.svg" type="image/svg+xml"/>
 <link rel="stylesheet" href="stitch-assets/fonts.css"/>
-<link rel="stylesheet" href="stitch-assets/landing/landing.css?v=41"/>
+<link rel="stylesheet" href="stitch-assets/landing/landing.css?v=42"/>
 <link rel="stylesheet" href="stitch-assets/landing/vstory.css?v=7"/>
 <script src="stitch-assets/vendor/lenis.min.js"></script>
 <script defer src="stitch-assets/landing/landing.js?v=18"></script>
@@ -108,8 +108,8 @@ if (/type=recovery|error_code=otp_expired/.test(location.hash)) location.replace
     <div class="vs-link" aria-hidden="true"><i class="vs-link-line"></i><i class="vs-link-dot"></i></div>
     <div class="wrap">
       <div class="sec-head center">
-        <h2 class="h2 split" id="plat-title">Interaktivt för eleven, tidsbesparande och enkelt för läraren</h2>
-        <p class="lead" data-reveal>En plattform med två vyer. Eleven lär sig i sin egen takt, och läraren ser hela klassen utan att rätta en enda uppgift</p>
+        <h2 class="h2 split" id="plat-title">Gör undervisningen roligare för eleverna och mindre tidskrävande för lärarna med hjälp av våra verktyg</h2>
+        <p class="lead" data-reveal>En tvåsidig gymnasieplattform för privatekonomi i klassrummet. Eleverna lär sig i sin egen takt medan läraren får en tydlig överblick över hela klassen, kan följa upp och planera undervisningen på ett enkelt sätt</p>
         <div class="switch" role="tablist" aria-label="Visa plattformen för" data-reveal>
           <span class="pill" aria-hidden="true"></span>
           <button type="button" role="tab" id="tab-elev" data-tab="elev" aria-selected="true" aria-controls="p-elev"><span class="icon" aria-hidden="true">school</span>För elever</button>
@@ -120,10 +120,10 @@ if (/type=recovery|error_code=otp_expired/.test(location.hash)) location.replace
       <div class="panels">
         <div class="panel" id="p-elev" role="tabpanel" aria-labelledby="tab-elev">
           <div>
-            <ul class="feat" data-stagger>
-              <li><span class="ic"><span class="icon" aria-hidden="true">schedule</span></span><div><b>5 minuter per lektion</b><span>Korta steg som passar bussen hem eller en håltimme</span></div></li>
-              <li><span class="ic"><span class="icon" aria-hidden="true">quiz</span></span><div><b>Quiz efter varje lektion</b><span>Du ser direkt vad du har förstått och vad du ska repetera</span></div></li>
-              <li><span class="ic"><span class="icon" aria-hidden="true">emoji_events</span></span><div><b>XP, topplista och tävlingar</b><span>Varje rätt svar ger XP, och med dem deltar du automatiskt i våra tävlingar</span></div></li>
+            <ul class="feat feat-ok" data-stagger>
+              <li><span class="ic"><span class="icon" aria-hidden="true">check_circle</span></span><div><b>Interaktiva lektioner</b></div></li>
+              <li><span class="ic"><span class="icon" aria-hidden="true">check_circle</span></span><div><b>Färdiga mallar och praktiska verktyg</b></div></li>
+              <li><span class="ic"><span class="icon" aria-hidden="true">check_circle</span></span><div><b>XP, topplista och tävlingar</b></div></li>
             </ul>
           </div>
           <div class="demo" data-quiz data-reveal>
@@ -153,12 +153,12 @@ if (/type=recovery|error_code=otp_expired/.test(location.hash)) location.replace
 
         <div class="panel" id="p-larare" role="tabpanel" aria-labelledby="tab-larare" hidden>
           <div>
-            <ul class="feat">
-              <li><span class="ic"><span class="icon" aria-hidden="true">download</span></span><div><b>Färdig lektion att ladda ner</b><span>Lektioner, quiz och lärarfil, klart att använda i morgon</span></div></li>
-              <li><span class="ic"><span class="icon" aria-hidden="true">notifications_active</span></span><div><b>Push till den som halkar efter</b><span>Se vem som behöver hjälp och skicka en påminnelse med ett klick</span></div></li>
-              <li><span class="ic"><span class="icon" aria-hidden="true">grading</span></span><div><b>Betygsätt i samma vy</b><span>Quizen rättas automatiskt, du sätter betyget direkt i listan</span></div></li>
+            <ul class="feat feat-ok">
+              <li><span class="ic"><span class="icon" aria-hidden="true">check_circle</span></span><div><b>Färdiga lektioner, klara att ladda ner</b></div></li>
+              <li><span class="ic"><span class="icon" aria-hidden="true">check_circle</span></span><div><b>Påminn elever så att de ligger i fas med ett klick</b></div></li>
+              <li><span class="ic"><span class="icon" aria-hidden="true">check_circle</span></span><div><b>Samla quiz- och provresultat och betygsätt på samma plats</b></div></li>
+              <li><span class="ic"><span class="icon" aria-hidden="true">check_circle</span></span><div><b>Kortare rättning – mer tid för undervisning och stöd</b></div></li>
             </ul>
-            <span class="time-badge"><span class="icon" aria-hidden="true">timer</span>Ingen rättning – mer tid för undervisningen</span>
           </div>
           <div class="demo-wrap">
           <div class="demo" data-teacher>

@@ -176,6 +176,8 @@ body[data-theme="ungekonom"] .feat li{box-shadow:0 1px 2px rgba(0,0,0,.05)}
 body[data-theme="ungekonom"] .feat .ic{color:#004AC6}
 .feat li>div>b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em}
 .feat li>div>span{display:block;font-size:14px;color:var(--text-2);margin-top:2px}
+.feat-ok li{align-items:center}
+.feat-ok .ic,body[data-theme="ungekonom"] .feat-ok .ic{background:#ECFDF5;color:#006C4A}
 .time-badge{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:10px 16px;border-radius:999px;background:var(--ok-soft);color:var(--ok);font-size:13px;font-weight:600}
 .time-badge .icon{font-size:18px}
 
