@@ -10,13 +10,15 @@
   const NS = 'http://www.w3.org/2000/svg';
   root.classList.add('vs-js');
   document.documentElement.classList.add('vs-on');
-  let geo = null, raf = 0;
+  let geo = null, raf = 0, dots = [];
 
   const layout = () => {
     root.querySelector('.vs-line')?.remove();
     const box = root.getBoundingClientRect(), W = root.clientWidth, H = root.offsetHeight;
-    const cx = Math.round(W / 2);
-    const pts = steps.map(s => { const r = s.querySelector('.vs-dot').getBoundingClientRect(); return [Math.round(r.left + r.width / 2 - box.left), Math.round(r.top + r.height / 2 - box.top)]; });
+    // Mitten räknas så att den hamnar på en hel pixel på skärmen, även när innehållet ligger
+    // en halv pixel snett (centrerat med udda bredd). Då möter linjen .vs-link exakt.
+    const cx = Math.round(box.left + W / 2) - box.left;
+    const pts = steps.map(s => { const r = s.querySelector('.vs-dot').getBoundingClientRect(); return [Math.round(r.left + r.width / 2) - box.left, Math.round(r.top + r.height / 2 - box.top)]; });
     const wide = innerWidth >= 900, A = wide ? 46 : 0;
     // Start ovanför första punkten, vågor mellan punkterna, sist en båge in mot mitten och ner
     let d = `M ${pts[0][0]} 0 L ${pts[0][0]} ${pts[0][1]}`;
@@ -25,13 +27,17 @@
       d += ` C ${x0 + A * s} ${y0 + k}, ${x1 + A * s} ${y1 - k}, ${x1} ${y1}`;
     }
     // Sist: rakt ner förbi det sista kortet och sedan en mjuk båge in till mitten
-    const [xl] = pts[pts.length - 1];
+    // Ligger sista punkten i mitten (bred skärm) går linjen rakt ner utan knyck
+    const xl = Math.abs(pts[pts.length - 1][0] - cx) < 2 ? cx : pts[pts.length - 1][0];
     const lb = Math.round(steps[steps.length - 1].getBoundingClientRect().bottom - box.top) + 16;
     const k = (H - lb) * .5;
     d += ` L ${xl} ${lb} C ${xl} ${lb + k}, ${cx} ${H - k}, ${cx} ${H}`;
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('class', 'vs-line'); svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('aria-hidden', 'true');
-    svg.innerHTML = `<path class="base" d="${d}"/><path class="ink" d="${d}"/>`;
+    // Själva svg-ytan läggs på en hel pixel så att linjen inte ritas suddigt eller förskjuten
+    const sx = Math.round(box.left) - box.left;
+    svg.style.left = sx + 'px';
+    svg.innerHTML = `<g transform="translate(${-sx} 0)"><path class="base" d="${d}"/><path class="ink" d="${d}"/></g>`;
     root.prepend(svg);
     const ink = svg.querySelector('.ink'), L = ink.getTotalLength();
     ink.style.strokeDasharray = `${L} ${L}`;
@@ -40,6 +46,7 @@
     for (let i = 0; i <= n; i++) { const l = L * i / n, p = ink.getPointAtLength(l); table.push([p.y, l]); }
     const lenAt = y => { if (y <= 0) return 0; for (let i = 1; i < table.length; i++) if (table[i][0] >= y) { const [ya, la] = table[i - 1], [yb, lb] = table[i]; return la + (lb - la) * ((y - ya) / Math.max(1e-6, yb - ya)); } return L; };
     if (link) { const sec = link.offsetParent?.getBoundingClientRect(); link.style.left = Math.round(box.left + cx - (sec ? sec.left : 0)) + 'px'; }
+    dots = steps.map(s => s.querySelector('.vs-dot'));
     geo = { ink, L, lenAt, ys: pts.map(p => p[1]) };
     tick();
   };
@@ -51,10 +58,14 @@
     const pen = reduce ? 1e9 : innerHeight * .62 - top;
     geo.ink.style.strokeDashoffset = (geo.L - geo.lenAt(pen)).toFixed(1);
     steps.forEach((s, i) => { if (geo.ys[i] <= pen + 40 && !s.classList.contains('is-on')) light(s); });
+    // Punkterna fylls uppifrån och ner i takt med att linjen passerar dem
+    dots.forEach((d, i) => d.style.setProperty('--fill', Math.min(1, Math.max(0, (pen - (geo.ys[i] - 9)) / 18)).toFixed(3)));
     if (link) {
       const r = link.getBoundingClientRect();
       const f = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * .62 - r.top) / Math.max(1, r.height - 18)));
       link.style.setProperty('--f', f.toFixed(3));
+      const dotTop = r.top + r.height - 18;
+      link.style.setProperty('--fill', (reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * .62 - dotTop) / 18))).toFixed(3));
       link.classList.toggle('is-done', f >= 1);
     }
   };
