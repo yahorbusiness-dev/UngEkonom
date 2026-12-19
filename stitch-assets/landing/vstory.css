@@ -7,13 +7,13 @@
 .vs{position:relative;max-width:1080px;margin:0 auto;padding:0 24px 72px}
 @media(min-width:900px){.vs{padding-bottom:40px}}
 .vs-line{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
-.vs-line .base{fill:none;stroke:#DBE1FF;stroke-width:3;stroke-dasharray:2 10;stroke-linecap:round}
+.vs-line .base{fill:none;stroke:#DBE1FF;stroke-width:4;stroke-linecap:round}
 .vs-line .ink{fill:none;stroke:#2563EB;stroke-width:4;stroke-linecap:round}
 .vs-steps{position:relative;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:56px}
 .vs-step{position:relative;padding-left:72px}
-/* Punkterna: först en ljus ring (donut). När linjen passerar fylls de uppifrån och ner,
-   helt i blått. Den sista punkten (.vs-link-dot) fylls bara som en ring. */
-.vs-dot{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--bg);border:4px solid #DBE1FF;box-sizing:border-box;z-index:1}
+/* Punkterna vid korten: först en ljus hel cirkel som fylls blå uppifrån och ner när linjen
+   passerar. Den sista punkten (.vs-link-dot) är en ring som fylls som en ring. */
+.vs-dot{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#DBE1FF;border:4px solid #DBE1FF;box-sizing:border-box;z-index:1}
 .vs-dot::after,.vs-link-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:#2563EB;clip-path:inset(0 0 calc(100% - var(--fill,0) * 100%) 0)}
 
 .vs-card{position:relative;background:var(--surface);border-radius:24px;padding:28px 30px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 24px 48px -32px rgba(15,23,42,.32)}
@@ -52,7 +52,11 @@
 
 /* Linjen ner till nästa sektion */
 .vs-link{position:absolute;top:0;width:18px;height:64px;margin-left:-9px;pointer-events:none}
-.vs-link-line{position:absolute;left:7px;top:0;width:4px;height:calc(100% - 18px);border-radius:2px;background:#2563EB;transform-origin:top;transform:scaleY(var(--f,0))}
+/* Linjen börjar 2 px upp, under slutet av linjen ovanför, och har raka hörn upptill så att
+   skarven inte syns. Under den ligger samma ljusa spår som resten av linjen. */
+.vs-link::before,.vs-link-line{content:"";position:absolute;left:7px;top:-2px;width:4px;height:calc(100% - 16px);border-radius:0 0 2px 2px}
+.vs-link::before{background:#DBE1FF}
+.vs-link-line{background:#2563EB;transform-origin:top;transform:scaleY(var(--f,0))}
 /* Sist en punkt ovanför nästa rubrik */
 .vs-link-dot{position:absolute;left:0;bottom:0;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid #DBE1FF;box-sizing:border-box}
 .vs-link-dot::after{background:transparent;border:4px solid #2563EB;box-sizing:border-box}
