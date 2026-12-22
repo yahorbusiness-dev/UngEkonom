@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="stitch-assets/landing/landing.css?v=42"/>
 <link rel="stylesheet" href="stitch-assets/landing/vstory.css?v=7"/>
 <script src="stitch-assets/vendor/lenis.min.js"></script>
-<script defer src="stitch-assets/landing/landing.js?v=18"></script>
+<script defer src="stitch-assets/landing/landing.js?v=19"></script>
 <script defer src="stitch-assets/landing/vstory.js?v=6"></script>
 <script>
 // Återställningslänkar som landar på sajtens rot skickas vidare till nytt-losenord.html
@@ -42,7 +42,7 @@ if (/type=recovery|error_code=otp_expired/.test(location.hash)) location.replace
     <canvas class="hero-bg" aria-hidden="true"></canvas>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <h1 class="h1 split" id="hero-title">Lär dig privatekonomi och sparande <span class="brush"><span class="grad-text">på ett ställe</span><svg class="brush-stroke" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 19.5C48 10.5 120 5.2 205 5.6c33 .2 63 1.6 92 4.1 2.6.3 2.6 3.2 0 3.4-64-1.9-150 .6-226 9.4-22 2.6-44 6.3-63 10.2C2.6 33.3.2 21 3 19.5Z"/><path class="b2" d="M40 24.5c60-7.4 140-11 230-9.6 1.6 0 1.6 1.9 0 2-86 .4-160 4.6-228 10.8-2.4.2-3-2.9-2-3.2Z"/></svg></span></h1>
+        <h1 class="h1 split" id="hero-title">Lär dig privatekonomi och sparande <span class="brush"><span class="grad-text">i korta lektioner</span><svg class="brush-stroke" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 19.5C48 10.5 120 5.2 205 5.6c33 .2 63 1.6 92 4.1 2.6.3 2.6 3.2 0 3.4-64-1.9-150 .6-226 9.4-22 2.6-44 6.3-63 10.2C2.6 33.3.2 21 3 19.5Z"/><path class="b2" d="M40 24.5c60-7.4 140-11 230-9.6 1.6 0 1.6 1.9 0 2-86 .4-160 4.6-228 10.8-2.4.2-3-2.9-2-3.2Z"/></svg></span></h1>
         <div class="hero-actions" data-reveal style="--i:4">
           <a class="btn btn-primary" href="auth.html?mode=register">Skapa konto som elev<span class="icon" aria-hidden="true">arrow_forward</span></a>
           <a class="btn btn-ghost" href="#plattformen" data-tab-go="larare"><span class="icon" aria-hidden="true">co_present</span>Jag är lärare</a>
@@ -123,7 +123,7 @@ if (/type=recovery|error_code=otp_expired/.test(location.hash)) location.replace
             <ul class="feat feat-ok" data-stagger>
               <li><span class="ic"><span class="icon" aria-hidden="true">check_circle</span></span><div><b>Interaktiva lektioner</b></div></li>
               <li><span class="ic"><span class="icon" aria-hidden="true">check_circle</span></span><div><b>Färdiga mallar och praktiska verktyg</b></div></li>
-              <li><span class="ic"><span class="icon" aria-hidden="true">check_circle</span></span><div><b>XP, topplista och tävlingar</b></div></li>
+              <li><span class="ic"><span class="icon" aria-hidden="true">check_circle</span></span><div><b>XP-poäng och topplista i klassen</b></div></li>
             </ul>
           </div>
           <div class="demo" data-quiz data-reveal>
@@ -140,11 +140,11 @@ if (/type=recovery|error_code=otp_expired/.test(location.hash)) location.replace
               </div>
               <div class="view" data-view="lb" hidden>
                 <div class="lb-head">
-                  <div><b>Topplistan på din skola</b><small>Den här veckan</small></div>
+                  <div><b>Topplistan i din klass</b><small>Den här veckan</small></div>
                   <span class="lb-gain" data-lb-gain>+90 XP</span>
                 </div>
                 <ol class="lb" data-lb aria-live="polite"></ol>
-                <p class="lb-note"><span class="icon" aria-hidden="true">emoji_events</span><span>Med varje rätt svar får du XP – och med den deltar du automatiskt i våra tävlingar.</span></p>
+                <p class="lb-note"><span class="icon" aria-hidden="true">emoji_events</span><span>Varje rätt svar ger XP, poäng som syns i klassens topplista.</span></p>
                 <button type="button" class="q-reset" data-qrestart><span class="icon" aria-hidden="true">replay</span>Gör om quizet</button>
               </div>
             </div>
@@ -155,9 +155,9 @@ if (/type=recovery|error_code=otp_expired/.test(location.hash)) location.replace
           <div>
             <ul class="feat feat-ok">
               <li><span class="ic"><span class="icon" aria-hidden="true">check_circle</span></span><div><b>Färdiga lektioner, klara att ladda ner</b></div></li>
-              <li><span class="ic"><span class="icon" aria-hidden="true">check_circle</span></span><div><b>Påminn elever så att de ligger i fas med ett klick</b></div></li>
-              <li><span class="ic"><span class="icon" aria-hidden="true">check_circle</span></span><div><b>Samla quiz- och provresultat och betygsätt på samma plats</b></div></li>
-              <li><span class="ic"><span class="icon" aria-hidden="true">check_circle</span></span><div><b>Kortare rättning – mer tid för undervisning och stöd</b></div></li>
+              <li><span class="ic"><span class="icon" aria-hidden="true">check_circle</span></span><div><b>Se vilka elever som behöver komma ikapp</b></div></li>
+              <li><span class="ic"><span class="icon" aria-hidden="true">check_circle</span></span><div><b>Se klassens quizresultat och framsteg</b></div></li>
+              <li><span class="ic"><span class="icon" aria-hidden="true">check_circle</span></span><div><b>Quizen rättas automatiskt, så du får mer tid för undervisning och stöd</b></div></li>
             </ul>
           </div>
           <div class="demo-wrap">
@@ -171,15 +171,15 @@ if (/type=recovery|error_code=otp_expired/.test(location.hash)) location.replace
                 <div class="code"><span data-code>EK2B-4KQ9TZ</span><button type="button" data-newcode><span class="icon" aria-hidden="true">autorenew</span>Ny kod</button></div>
               </div>
               <div class="t-tools">
-                <button type="button" class="tool" data-pushall><span class="icon" aria-hidden="true">notifications_active</span><span data-pushall-label>Pusha 2 som behöver hjälp</span></button>
+                <button type="button" class="tool" data-pushall><span class="icon" aria-hidden="true">notifications_active</span><span data-pushall-label>Påminn 2 som behöver komma ikapp</span></button>
               </div>
               <div class="t-headrow" aria-hidden="true"><span></span><span>Elev</span><span>Framsteg</span><span></span><span>Betyg</span></div>
               <div class="t-rows">
                 <div class="t-row" data-name="Alva L."><span class="t-av">AL</span><span class="t-name">Alva L.</span><span class="t-p"><span class="t-prog"><i data-w="100%"></i></span><span class="t-ok">5/5</span></span><span class="t-act"></span><select class="t-grade" aria-label="Betyg för Alva L."><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
                 <div class="t-row" data-name="Noah K."><span class="t-av">NK</span><span class="t-name">Noah K.</span><span class="t-p"><span class="t-prog"><i data-w="80%"></i></span><span class="t-num">4/5</span></span><span class="t-act"></span><select class="t-grade" aria-label="Betyg för Noah K."><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
-                <div class="t-row help" data-name="Elsa M."><span class="t-av">EM</span><span class="t-name">Elsa M.<small class="flag">Behöver hjälp</small></span><span class="t-p"><span class="t-prog"><i data-w="40%"></i></span><span class="t-num">2/5</span></span><span class="t-act"><button type="button" class="push" aria-label="Skicka påminnelse till Elsa M."><span class="icon" aria-hidden="true">notifications</span></button></span><select class="t-grade" aria-label="Betyg för Elsa M."><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
+                <div class="t-row help" data-name="Elsa M."><span class="t-av">EM</span><span class="t-name">Elsa M.<small class="flag">Behöver komma ikapp</small></span><span class="t-p"><span class="t-prog"><i data-w="40%"></i></span><span class="t-num">2/5</span></span><span class="t-act"><button type="button" class="push" aria-label="Skicka påminnelse till Elsa M."><span class="icon" aria-hidden="true">notifications</span></button></span><select class="t-grade" aria-label="Betyg för Elsa M."><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
                 <div class="t-row" data-name="Liam S."><span class="t-av">LS</span><span class="t-name">Liam S.</span><span class="t-p"><span class="t-prog"><i data-w="100%"></i></span><span class="t-ok">5/5</span></span><span class="t-act"></span><select class="t-grade" aria-label="Betyg för Liam S."><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
-                <div class="t-row help" data-name="Maja H."><span class="t-av">MH</span><span class="t-name">Maja H.<small class="flag">Behöver hjälp</small></span><span class="t-p"><span class="t-prog"><i data-w="20%"></i></span><span class="t-num">1/5</span></span><span class="t-act"><button type="button" class="push" aria-label="Skicka påminnelse till Maja H."><span class="icon" aria-hidden="true">notifications</span></button></span><select class="t-grade" aria-label="Betyg för Maja H."><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
+                <div class="t-row help" data-name="Maja H."><span class="t-av">MH</span><span class="t-name">Maja H.<small class="flag">Behöver komma ikapp</small></span><span class="t-p"><span class="t-prog"><i data-w="20%"></i></span><span class="t-num">1/5</span></span><span class="t-act"><button type="button" class="push" aria-label="Skicka påminnelse till Maja H."><span class="icon" aria-hidden="true">notifications</span></button></span><select class="t-grade" aria-label="Betyg för Maja H."><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
               </div>
               <p class="t-foot" data-tfoot><span class="icon" aria-hidden="true">insights</span><span>Quizen är redan rättade · <b data-graded>0 av 5</b> betygsatta</span></p>
              </div>
@@ -239,7 +239,7 @@ if (/type=recovery|error_code=otp_expired/.test(location.hash)) location.replace
           <a class="card advisor-c" href="samarbete.html#yahor"><img class="advisor-img" src="stitch-assets/radgivare/yahor-melchanka.jpg?v=2" alt="Yahor Melchanka, grundare av UngEkonom" width="900" height="891" loading="lazy" decoding="async"/><span class="card-role">Grundare</span><h3>Yahor Melchanka</h3><p>Grundade UngEkonom för att integrera privatekonomin mer i gymnasieutbildningen.</p><span class="card-cta">Läs mer<span class="icon" aria-hidden="true">arrow_forward</span></span></a>
           <a class="card advisor-c" href="samarbete.html#morgan"><img class="advisor-img" src="stitch-assets/radgivare/morgan-lindstrom.jpg?v=3" alt="Morgan Lindström, rådgivare i UngEkonom" width="900" height="891" loading="lazy" decoding="async"/><span class="card-role">Rådgivare</span><h3>Morgan Lindström</h3><p>Bidrar med erfarenhet när vi tar praktiska och strategiska beslut.</p><span class="card-cta">Läs mer<span class="icon" aria-hidden="true">arrow_forward</span></span></a>
           <a class="card advisor-c" href="samarbete.html#oliver"><img class="advisor-img" src="stitch-assets/radgivare/oliver-lindh.jpg?v=2" alt="Oliver Lindh, rådgivare i UngEkonom" width="900" height="891" loading="lazy" decoding="async"/><span class="card-role">Rådgivare</span><h3>Oliver Lindh</h3><p>Bidrar med perspektiv och råd kring både praktiska och strategiska frågor.</p><span class="card-cta">Läs mer<span class="icon" aria-hidden="true">arrow_forward</span></span></a>
-          <a class="card advisor-c" href="samarbete.html#ian"><img class="advisor-img" src="stitch-assets/radgivare/ian-machnev.jpg?v=1" alt="Ian Machnev, Junior B2B Representative i UngEkonom" width="900" height="891" loading="lazy" decoding="async"/><span class="card-role">Junior B2B Representative</span><h3>Ian Machnev</h3><p>Bidrar till organisationens försäljningsarbete och affärsutveckling.</p><span class="card-cta">Läs mer<span class="icon" aria-hidden="true">arrow_forward</span></span></a>
+          <a class="card advisor-c" href="samarbete.html#ian"><img class="advisor-img" src="stitch-assets/radgivare/ian-machnev.jpg?v=1" alt="Ian Machnev, junior säljansvarig i UngEkonom" width="900" height="891" loading="lazy" decoding="async"/><span class="card-role">Junior säljansvarig</span><h3>Ian Machnev</h3><p>Bidrar till organisationens försäljningsarbete och affärsutveckling.</p><span class="card-cta">Läs mer<span class="icon" aria-hidden="true">arrow_forward</span></span></a>
         </div>
         <a class="card join join-wide" href="engagera-dig.html" data-reveal><span class="arrow"><span class="icon" aria-hidden="true">arrow_forward</span></span><h3>Vill du stå bakom UngEkonom?</h3><p>Engagera dig och hjälp fler gymnasieelever att lära sig om privatekonomi</p></a>
       </div>
@@ -251,10 +251,10 @@ if (/type=recovery|error_code=otp_expired/.test(location.hash)) location.replace
   <section class="wrap" aria-labelledby="cta-title">
     <div class="cta" data-reveal>
       <canvas aria-hidden="true"></canvas>
-      <h2 class="h2 split" id="cta-title">Din första lektion tar 5 minuter</h2>
+      <h2 class="h2 split" id="cta-title">Din första lektion tar cirka 5 minuter</h2>
       <div class="cta-paths">
         <div class="cta-path">
-          <p>Vill du lära dig om aktier, sparande och privatekonomi?</p>
+          <p>Vill du lära dig mer om privatekonomi, sparande och investeringar?</p>
           <a class="btn btn-primary" href="auth.html?mode=register"><span class="icon" aria-hidden="true">school</span>Skapa konto som elev<span class="icon" aria-hidden="true">arrow_forward</span></a>
         </div>
         <div class="cta-path">
@@ -275,7 +275,6 @@ if (/type=recovery|error_code=otp_expired/.test(location.hash)) location.replace
         <p>UngEkonom gör privatekonomisk kunskap lätt och tillgänglig för fler, med en plattform som är enkel att använda för både elever och lärare.</p>
       </div>
       <nav aria-label="Lektioner"><h4>Lektioner</h4><ul>
-        <li><a href="kurser.html">Alla kurser</a></li>
         <li><a href="kurser.html">Budget</a></li>
         <li><a href="kurser.html">Sparande</a></li>
         <li><a href="kurser.html">Aktier och fonder</a></li>
