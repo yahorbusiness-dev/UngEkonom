@@ -451,6 +451,19 @@ function renderSidebarChrome(profile) {
 const PACKAGE_SLOTS = 5; // lektionspaketet har 5 lektioner, de som saknas visas som "Under utveckling"
 const fmtNum = n => Number(n || 0).toLocaleString('sv-SE');
 
+// Dagens första besök på översikten: skelettet ligger kvar en halv sekund extra.
+// Datumet sparas bara i elevens egen webbläsare. Utan localStorage: ingen extra väntan.
+const SKELETON_EXTRA_MS = 500;
+function firstVisitToday(userId) {
+  const key = `ue-besok-${userId}`;
+  const today = new Date().toLocaleDateString('sv-SE');
+  try {
+    if (localStorage.getItem(key) === today) return false;
+    localStorage.setItem(key, today);
+    return localStorage.getItem(key) === today;
+  } catch (e) { return false; }
+}
+
 async function renderDashboard(data) {
   const { profile, lessons, progress } = data;
   const root = document.getElementById('dashboard-root');
@@ -651,6 +664,7 @@ async function renderDashboard(data) {
       </a>`;
   }).join('');
 
+  if (firstVisitToday(data.user.id)) await new Promise(r => setTimeout(r, SKELETON_EXTRA_MS));
   root.innerHTML = `
     <div class="d-wrap">
       <header class="d-hero">
