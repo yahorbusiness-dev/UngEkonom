@@ -260,7 +260,15 @@
   const replace = () => { place($('[role="tab"][aria-selected="true"]')); fit(); };
   new ResizeObserver(replace).observe(panelsWrap.parentElement); new ResizeObserver(replace).observe($('.switch'));
   if (document.fonts) document.fonts.ready.then(replace);
-  $$('[data-tab-go]').forEach(a => a.addEventListener('click', () => select($(`[data-tab="${a.dataset.tabGo}"]`))));
+  // "Jag är lärare" i heron: byt flik och glid lugnt ner till rubriken, förbi linjen ovanför
+  $$('[data-tab-go]').forEach(a => a.addEventListener('click', e => {
+    select($(`[data-tab="${a.dataset.tabGo}"]`));
+    const target = $('#plat-title'); if (!target) return;
+    e.preventDefault(); e.stopPropagation();
+    const top = target.getBoundingClientRect().top + window.scrollY - 28;
+    if (lenis) lenis.scrollTo(top, { duration: 2.2, easing: t => 1 - Math.pow(1 - t, 3) });
+    else window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+  }));
 
   $$('.panel').forEach(p => new ResizeObserver(fit).observe(p));
 
