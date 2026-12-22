@@ -82,6 +82,8 @@ deletes rows older than 12 months (`integritetspolicy.html#engagera`).
   the class leaderboard (RPC `class_leaderboard()`: classmates' first name + last initial and XP, own class only;
   stated in the privacy policy), tools and subjects. `verktyg.html` (`initToolsPage`) holds the "Vardagsbudget"
   template, saved only in the browser's localStorage (`ue-budget-<user id>`).
+- While `oversikt.html` loads it shows a skeleton (`.d-sk`/`.sk`, grey fields in the real cards and grid), written straight into
+  the HTML and replaced by `renderDashboard`. Change it together with the dashboard's layout so nothing jumps when data arrives.
 - Kurser is removed for students but kept: `kurser.html` and `initCoursesPage` are unchanged, students are sent to
   `oversikt.html` and every student link to it is hidden while `STUDENT_COURSES_PAGE = false` (`stitch-assets/app.js`);
   set it to `true` to bring it back. Teachers still have it as "Lektioner".

@@ -199,3 +199,35 @@ a.d-tool:hover,a.d-subj:hover{transform:translateY(-3px);box-shadow:var(--d-shad
   .d-wrap>*:nth-child(2){animation-delay:.06s}.d-wrap>*:nth-child(3){animation-delay:.12s}.d-wrap>*:nth-child(4){animation-delay:.18s}.d-wrap>*:nth-child(n+5){animation-delay:.24s}
   @keyframes dIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 }
+
+/* Skelettladdning på översikten: samma kort och rutnät som den färdiga sidan, med grå fält
+   där text och ikoner kommer. Ligger direkt i oversikt.html och ersätts av renderDashboard. */
+.sk{display:inline-block;max-width:100%;height:.72em;border-radius:6px;vertical-align:baseline;background:#E2E8F0 linear-gradient(100deg,#E2E8F0 35%,#F1F5F9 50%,#E2E8F0 65%) 0 0/200vw 100% fixed}
+.sk-ic{width:32px;height:32px;border-radius:10px}
+.sk-num{width:36px;height:36px;border-radius:10px;flex:none}
+.sk-rank{width:30px;height:30px;border-radius:50%;flex:none}
+.sk-tile{width:44px;height:44px;border-radius:12px;flex:none}
+.sk-logo{width:40px;height:40px;border-radius:12px;flex:none}
+.sk-pill{width:60px;height:26px;border-radius:999px;flex:none}
+.sk-btn{width:176px;height:48px;border-radius:12px;flex:none}
+@media(max-width:767px){.d-next .sk-btn{width:100%}}
+@media(max-width:479px){.d-row .sk-pill{display:none}}
+.d-sk{pointer-events:none;user-select:none}
+.d-sk>*{animation:none!important}
+.d-sk .d-next-meta{min-height:20px}
+.d-sk .d-link{min-height:27px}
+@media(max-width:559px){.d-sk .sk-two{min-height:3.07em}}
+.d-sk .d-next{background:#fff;box-shadow:var(--d-shadow)}
+.d-sk .d-next::before,.d-sk .d-next::after{display:none}
+/* Sidhuvudets siffror är grå tills de riktiga finns */
+body:has(.d-sk) #hdr-actions>*{color:transparent!important;background:#E2E8F0!important}
+body:has(.d-sk) #hdr-actions>* *{color:transparent!important}
+body:has(.d-sk) [data-app-nav] a[href="kurser.html"]{display:none}
+/* Innehållet tonar in på plats i stället för att glida in */
+#dashboard-root>.d-wrap:not(.d-sk)>*{animation:none}
+@media(prefers-reduced-motion:no-preference){
+  .sk{animation:skShine 1.6s linear infinite}
+  #dashboard-root>.d-wrap:not(.d-sk)>*{animation:skSwap .35s ease-out both}
+  @keyframes skShine{from{background-position:200vw 0}to{background-position:0 0}}
+  @keyframes skSwap{from{opacity:.4}to{opacity:1}}
+}
