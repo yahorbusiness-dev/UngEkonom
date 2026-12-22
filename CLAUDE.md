@@ -58,6 +58,8 @@ deletes rows older than 12 months (`integritetspolicy.html#engagera`).
   only lets in its own kind of account; admin accounts can't log in on either.
 - Teacher access is `app_metadata.role = 'teacher'`, set only by an admin.
   A teacher sign-up just sets `user_metadata.requested_role = 'teacher'`.
+  Teacher sign-up is closed for now (`REGISTRATION_OPEN = false` in `larare-konto.html`, the user's choice): public
+  pages offer only "Begär demo" / "Kontakta oss" for teachers and "Boka demo för gymnasiet" for schools.
 
 ## Skolor, klasser och lektionspaket
 

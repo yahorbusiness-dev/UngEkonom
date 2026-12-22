@@ -425,11 +425,10 @@ page('for-elever.html', 'För elever – UngEkonom',
 ''')
 
 # ---------------- För lärare ----------------
-TREG = 'larare-konto.html?mode=register'
 page('for-larare.html', 'För lärare – UngEkonom',
  'Ett färdigt lektionspaket, en klasskod och hela klassens framsteg i en lärarvy.', f'''
 {hero('För lärare', 'Gör privatekonomi till en del av din undervisning', 'Ett färdigt lektionspaket och en egen lärarvy som kompletterar din undervisning. Byggt tillsammans med lärare, för klassrummet',
-  btn(TREG, 'Skapa lärarkonto', 'co_present') + NL + '  ' + btn(DEMO, 'Begär demo', 'calendar_month', 'ghost', False),
+  btn(DEMO, 'Begär demo', 'co_present') + NL + '  ' + btn('kontakt.html', 'Kontakta oss', 'mail', 'ghost', False),
   checks(['Klart att använda', 'Anpassat efter klassen']))}
 
   <section class="section tight" id="erbjudande" aria-labelledby="erb-title">
@@ -454,10 +453,9 @@ page('for-larare.html', 'För lärare – UngEkonom',
           <li><span class="icon" aria-hidden="true">check_circle</span>Lektionspaketet att ladda ner som PDF</li>
         </ul>
         <div class="hero-actions" data-reveal>
-          {btn(TREG, 'Skapa lärarkonto', 'co_present')}
-          <a class="btn btn-ghost" href="larare-konto.html">Logga in</a>
+          {btn(DEMO, 'Begär demo', 'co_present')}
+          {btn('kontakt.html', 'Kontakta oss', 'mail', 'ghost', False)}
         </div>
-        <p class="small" data-reveal style="margin-top:14px">Lärarkonton godkänns av UngEkonom innan du kan skapa en klass.</p>
       </div>
       <div class="shot" data-reveal>
         <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>ungekonom.se/larare</span></div>
@@ -475,8 +473,8 @@ page('for-larare.html', 'För lärare – UngEkonom',
     </div>
   </section>
 
-{cta('Kom igång', 'Vill du testa med din klass?', 'Begär en demo så visar vi lektionspaketet och lärarvyn. Vill hela skolan vara med? Läs om UngEkonom för skolor',
- btn('demo.html', 'Begär demo', 'co_present') + NL + btn('for-gymnasieskolor.html', 'UngEkonom för skolor', 'school', 'ghost', False))}
+{cta('Kom igång', 'Vill du testa med din klass?', 'Begär en demo så visar vi lektionspaketet och lärarvyn. Vill hela skolan vara med? Boka en demo för gymnasiet',
+ btn('demo.html', 'Begär demo', 'co_present') + NL + btn('demo-gymnasiet.html', 'Boka demo för gymnasiet', 'school', 'ghost', False))}
 ''')
 
 # ---------------- För skolor ----------------
@@ -520,7 +518,7 @@ page('for-gymnasieskolor.html', 'För skolor – UngEkonom',
     </div>
   </section>
 
-{cta('Kom igång', 'Ge eleverna bättre ekonomiska förutsättningar', 'Boka en demo av lektionspaketet för skolans lärare. Efter demon kan ni också boka en föreläsning för eleverna. Är du lärare och vill börja med din egen klass? Skapa ett lärarkonto',
+{cta('Kom igång', 'Ge eleverna bättre ekonomiska förutsättningar', 'Boka en demo av lektionspaketet för skolans lärare. Efter demon kan ni också boka en föreläsning för eleverna.',
  btn('demo-gymnasiet.html', 'Boka demo för gymnasiet', 'co_present') + NL + btn('kontakt.html', 'Kontakta oss', 'mail', 'ghost', False))}
 ''')
 
@@ -699,7 +697,7 @@ page('demo.html', 'Begär demo – UngEkonom',
           <span class="done-ic" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="dc" cx="26" cy="26" r="24"/><path class="dk" d="M15.5 27.5l7 7 14-15"/></svg></span>
           <h2 class="h3">Tack, vi har fått din förfrågan</h2>
           <p>Vi hör av oss till <b data-done-email></b> inom 24 timmar.</p>
-          <div class="hero-actions"><a class="btn btn-ghost" href="for-larare.html">Läs mer för lärare</a><a class="btn btn-primary" href="larare-konto.html?mode=register"><span class="icon" aria-hidden="true">co_present</span>Skapa lärarkonto<span class="icon" aria-hidden="true">arrow_forward</span></a></div>
+          <div class="hero-actions"><a class="btn btn-ghost" href="for-larare.html">Läs mer för lärare</a><a class="btn btn-primary" href="index.html">Till startsidan<span class="icon" aria-hidden="true">arrow_forward</span></a></div>
         </div>
       </form>
     </div>
@@ -726,7 +724,7 @@ page('demo-gymnasiet.html', 'Demo för gymnasiet – UngEkonom',
   <section class="page-hero" aria-labelledby="page-title">
     <div class="wrap demo-grid">
       <div class="sec-head">
-        <a class="crumb" href="for-gymnasieskolor.html"><span class="icon" aria-hidden="true">arrow_back</span>UngEkonom för skolor</a>
+        <a class="crumb" href="for-gymnasieskolor.html"><span class="icon" aria-hidden="true">arrow_back</span>För gymnasieskolor</a>
         <p class="eyebrow" data-reveal><span class="dot"></span>För gymnasieskolor</p>
         <h1 class="h1 split" id="page-title">Boka demo för gymnasiet</h1>
         <p class="lead" data-reveal>Vi visar lektionspaketet och lärarvyn för skolans lärare, så att ni kan se hur UngEkonom passar i er undervisning. Vi bokar demon tillsammans och bestämmer en tid som passar er</p>
