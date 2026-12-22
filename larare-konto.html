@@ -23,7 +23,7 @@
 <button class="flex-1 py-2.5 rounded-lg font-label-md text-label-md transition-all" id="tab-register" type="button">Skapa konto</button>
 </div>
 
-<div class="hidden bg-primary-tint rounded-xl p-space-md mb-space-lg" id="signup-closed"><p class="font-label-md text-label-md text-primary-deep">Registreringen öppnar snart</p><p class="font-body-regular text-[13px] text-text-secondary mt-1">Vi lägger sista handen vid plattformen. Har du frågor? <a class="text-primary-container font-semibold " href="kontakt.html">Kontakta oss</a>.</p></div>
+<div class="hidden bg-primary-tint rounded-xl p-space-md mb-space-lg" id="signup-closed"><p class="font-label-md text-label-md text-primary-deep">Det går inte att skapa lärarkonton här än</p><p class="font-body-regular text-[13px] text-text-secondary mt-1">Vill du använda UngEkonom med din klass? <a class="text-primary-container font-semibold " href="demo.html">Begär en demo</a> eller <a class="text-primary-container font-semibold " href="kontakt.html">kontakta oss</a>.</p></div>
 <form id="auth-form" class="flex flex-col gap-space-md">
 <div id="name-field" class="hidden flex-col gap-1.5">
 <label class="font-label-md text-label-md text-text-secondary" for="display-name">Namn</label>
@@ -113,7 +113,7 @@ const CAPTCHA_MISSING = 'Bekräfta att du inte är en robot genom att klicka i r
 // Prototype test round: sign-ups are open and need no email confirmation
 // (Supabase: "Confirm email" off). Set to false to hide the register tab and show
 // "Registreringen öppnar snart" instead; also turn off sign-ups in Supabase then.
-const REGISTRATION_OPEN = true;
+const REGISTRATION_OPEN = false;
 
 // Each login page only lets in its own kind of account: students on auth.html,
 // teachers (approved or waiting for approval) on larare-konto.html. Admin
