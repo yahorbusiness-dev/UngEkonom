@@ -278,10 +278,10 @@
 
   // ---------- Elev: två quiz, sedan topplistan ----------
   const QUIZ = [
-    { t: 'Lektion 3 · Ränta på ränta', q: 'Du sparar 1 000 kr i månaden. Vad betyder ränta på ränta?',
+    { t: 'Lektion 3: Ränta på ränta', q: 'Du sparar 1 000 kr i månaden. Vad betyder ränta på ränta?',
       o: ['Räntan räknas bara på det du själv har satt in', 'Du får ränta även på räntan du redan har fått', 'Räntan blir lägre ju längre du sparar'], r: 1,
       ok: 'Du får ränta även på tidigare ränta, så pengarna växer snabbare ju längre de ligger.', no: 'Tänk på vad som händer med räntan du redan har fått.' },
-    { t: 'Lektion 1 · Budget', q: 'Vad är en budget?',
+    { t: 'Lektion 1: Budget', q: 'Vad är en budget?',
       o: ['Ett sparkonto med extra hög ränta', 'En avgift som banken tar varje månad', 'En plan för dina inkomster och utgifter'], r: 2,
       ok: 'En budget visar vad som kommer in och vad som går ut, så att du styr pengarna och inte tvärtom.', no: 'Tänk på vad du planerar när du gör en budget.' }
   ];
@@ -322,7 +322,7 @@
   };
   qNext.addEventListener('click', () => {
     if (qi < QUIZ.length - 1) { qi++; swap(vQuiz, vQuiz, renderQ); }
-    else swap(vQuiz, vLb, () => { barTitle.textContent = 'Topplista · Din skola'; renderLb(); });
+    else swap(vQuiz, vLb, () => { barTitle.textContent = 'Topplistan i din klass'; renderLb(); });
   });
 
   // Topplistan: du klättrar när dina nya XP räknas in
@@ -414,7 +414,7 @@
   tNext.addEventListener('click', () => {
     onLesson = !onLesson; tNext.classList.remove('hint');
     swap(onLesson ? vClass : vLesson, onLesson ? vLesson : vClass, () => {
-      tBar.textContent = onLesson ? 'Lektionsmaterial · Ek 2b' : 'Lärarvy · Ek 2b';
+      tBar.textContent = onLesson ? 'Lektionsmaterial för Ek 2b' : 'Lärarvy för Ek 2b';
     });
     tNext.classList.toggle('back', onLesson);
     $('.icon', tNext).textContent = onLesson ? 'arrow_back' : 'arrow_forward';
@@ -445,7 +445,7 @@
   const helpRows = rows.filter(r => r.classList.contains('help'));
   const updatePushAll = () => {
     const left = helpRows.filter(r => !r.classList.contains('pushed')).length;
-    pushAllLbl.textContent = left ? `Påminn ${left} som behöver komma ikapp` : 'Alla har fått en påminnelse';
+    pushAllLbl.textContent = left ? `Påminn ${left} ${left === 1 ? 'elev' : 'elever'} som behöver komma ikapp` : 'Alla har fått en påminnelse';
     pushAll.disabled = !left; pushAll.classList.toggle('done', !left);
   };
   const pushRow = r => {

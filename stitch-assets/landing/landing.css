@@ -297,6 +297,7 @@ body[data-theme="ungekonom"] .foot{background:#fff}
 .news button{min-height:44px;padding:0 16px;font-size:14px}
 .foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 .foot-bottom a:hover{color:var(--text)}
+.foot-bottom a+a{margin-left:20px}
 .foot .mega{max-width:none;width:max-content;margin:48px auto -0.2em;padding:0 .08em;white-space:nowrap;font-size:clamp(64px,15.5vw,220px);line-height:.8;font-weight:800;letter-spacing:-.06em;text-align:center;background:linear-gradient(180deg,var(--line),transparent 85%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;pointer-events:none}
 body[data-theme="ungekonom"] .foot .mega{background:linear-gradient(180deg,#DBE1FF,transparent 85%);-webkit-background-clip:text;background-clip:text}
 
