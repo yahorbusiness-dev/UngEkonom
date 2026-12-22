@@ -86,6 +86,7 @@ deletes rows older than 12 months (`integritetspolicy.html#engagera`).
   template, saved only in the browser's localStorage (`ue-budget-<user id>`).
 - While `oversikt.html` loads it shows a skeleton (`.d-sk`/`.sk`, grey fields in the real cards and grid), written straight into
   the HTML and replaced by `renderDashboard`. Change it together with the dashboard's layout so nothing jumps when data arrives.
+  The first visit each day keeps it 0.5 s longer (`SKELETON_EXTRA_MS`, date in localStorage `ue-besok-<user id>`).
 - Kurser is removed for students but kept: `kurser.html` and `initCoursesPage` are unchanged, students are sent to
   `oversikt.html` and every student link to it is hidden while `STUDENT_COURSES_PAGE = false` (`stitch-assets/app.js`);
   set it to `true` to bring it back. Teachers still have it as "Lektioner".
