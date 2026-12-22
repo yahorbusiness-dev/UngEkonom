@@ -487,7 +487,7 @@ async function renderDashboard(data) {
   const stats = `
     <div class="d-stats">
       <div class="d-stat">
-        <div class="d-stat-top">${icon('bolt', 'd-ic d-ic-blue')}<span class="d-stat-label">Nivå ${lv.level} · ${escapeHtml(lv.title)}</span></div>
+        <div class="d-stat-top">${icon('bolt', 'd-ic d-ic-blue')}<span class="d-stat-label">Nivå ${lv.level}: ${escapeHtml(lv.title)}</span></div>
         <p class="d-stat-num">${fmtNum(profile.xp)} <span>XP</span></p>
         <div class="d-bar"><i style="width:${lv.next ? lv.levelProgressPct : 100}%"></i></div>
         <p class="d-stat-sub">${lv.next ? `${fmtNum(lv.xpToNext)} XP till ${escapeHtml(lv.next.title)}` : 'Högsta nivån'}</p>
@@ -508,9 +508,9 @@ async function renderDashboard(data) {
   const next = nextUp ? `
     <a class="d-next" href="lektion.html?id=${encodeURIComponent(nextUp.id)}">
       <div class="d-next-text">
-        <p class="d-next-kicker">${inProgress ? 'Fortsätt där du slutade' : 'Nästa lektion'} · ${escapeHtml(metaLabel(nextUp))}</p>
+        <p class="d-next-kicker">${inProgress ? 'Fortsätt där du slutade' : 'Nästa lektion'}: ${escapeHtml(metaLabel(nextUp))}</p>
         <h2>${escapeHtml(nextUp.title)}</h2>
-        <p class="d-next-meta">${icon('schedule')}${nextUp.estimated_minutes} min · ${nextUp.xp_reward} XP</p>
+        <p class="d-next-meta">${icon('schedule')}${nextUp.estimated_minutes} min, ${nextUp.xp_reward} XP</p>
       </div>
       <span class="d-btn d-btn-white">${inProgress ? 'Fortsätt' : 'Starta lektionen'}${icon('arrow_forward')}</span>
     </a>` : `
@@ -602,7 +602,7 @@ async function renderDashboard(data) {
       <div class="d-card-head">
         <div class="d-board-title">
           ${cls ? classLogoSvg(cls.logo, 40) : ''}
-          <div><h2 id="board-title">Topplistan i klassen</h2>${cls ? `<p class="d-lead">${escapeHtml(cls.name)}${cls.school ? ` · ${escapeHtml(cls.school)}` : ''}</p>` : ''}</div>
+          <div><h2 id="board-title">Topplistan i klassen</h2>${cls ? `<p class="d-lead">${escapeHtml(cls.name)}${cls.school ? `, ${escapeHtml(cls.school)}` : ''}</p>` : ''}</div>
         </div>
       </div>
       ${boardBody}
@@ -899,7 +899,7 @@ async function initLessonPage(ctx) {
       el.disabled = true;
       el.style.opacity = '.55';
       el.style.cursor = 'default';
-      el.textContent += ' · under utveckling';
+      el.textContent += ' (under utveckling)';
     });
   }
 
@@ -1082,7 +1082,8 @@ async function initLessonPage(ctx) {
     const tmp = document.createElement('div');
     tmp.innerHTML = steps.map(s => s.body).join('');
     const el = tmp.querySelector('.next-up-mastery');
-    return el ? el.textContent.split('·').map(t => t.trim()).filter(Boolean) : [];
+    if (!el) return [];
+    return el.innerHTML.split(/<br\s*\/?>|·/i).map(h => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent.replace(/\u00a0/g, ' ').trim(); }).filter(Boolean);
   }
 
   // Suggest the first open, not yet completed lesson in another subject
@@ -1235,7 +1236,7 @@ function initCoursesPage(ctx) {
                 <span class="material-symbols-outlined text-[22px] ${badge.cls}">${badge.icon}</span>
                 <div class="flex flex-col min-w-0">
                   <span class="font-label-md text-label-md text-text-primary truncate">${l.title}</span>
-                  <span class="font-caption-micro text-caption-micro text-text-tertiary">${l.estimated_minutes} min · ${l.xp_reward} XP${badge.label ? ' · ' + badge.label : ''}</span>
+                  <span class="font-caption-micro text-caption-micro text-text-tertiary">${l.estimated_minutes} min, ${l.xp_reward} XP${badge.label ? ', ' + badge.label : ''}</span>
                 </div>
               </div>
               <span class="material-symbols-outlined text-[18px] text-primary-container shrink-0">chevron_right</span>
@@ -1307,7 +1308,7 @@ function initJourneyPage(ctx) {
 
   root.innerHTML = `
     <h1 class="font-headline-1 text-headline-1 text-text-primary tracking-tight mb-2">Min resa</h1>
-    <p class="font-body-regular text-body-regular text-text-secondary mb-space-lg">${profile.xp.toLocaleString('sv-SE')} XP samlat · ${profile.streak_days} dagars streak</p>
+    <p class="font-body-regular text-body-regular text-text-secondary mb-space-lg">${profile.xp.toLocaleString('sv-SE')} XP samlat och ${profile.streak_days} dagars streak</p>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md mb-space-xl">${catCards}</div>
     <h2 class="font-headline-2 text-headline-2 text-text-primary mb-space-md">Avklarade lektioner</h2>
     ${completedList.length ? `<div class="flex flex-col gap-2">${completedList.map(({ p, lesson }) => `
@@ -1866,7 +1867,7 @@ function packageCardHtml(ctx) {
       </div>
       ${pl.length ? `
       <div class="mt-space-lg pt-space-md border-t border-border-subtle">
-        <p class="font-label-md text-[13px] text-text-secondary mb-2">Elevernas lektioner <span class="text-text-tertiary font-normal">· klicka för att förhandsgranska</span></p>
+        <p class="font-label-md text-[13px] text-text-secondary mb-2">Elevernas lektioner <span class="text-text-tertiary font-normal">(klicka för att förhandsgranska)</span></p>
         <div class="flex flex-wrap gap-2">
           ${pl.map((l, i) => `<a href="lektion.html?id=${encodeURIComponent(l.id)}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-subdued hover:bg-primary-tint text-text-primary hover:text-primary-deep font-label-md text-[12px] transition-colors" title="${escapeHtml(l.title)}"><span class="material-symbols-outlined text-[16px]">visibility</span>Lektion ${i + 1}</a>`).join('')}
         </div>
@@ -2010,7 +2011,7 @@ function renderTeacherDemo(ctx, root) {
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-lg">
         <div>
           <h1 class="font-display-xl text-display-xl text-text-primary tracking-tight">Hej, ${firstName}</h1>
-          <p class="font-body-regular text-body-regular text-text-secondary mt-1">Exempeldata · ${cls.name} · ${cls.course} · ${n} elever</p>
+          <p class="font-body-regular text-body-regular text-text-secondary mt-1">Exempeldata: ${cls.name}, ${cls.course}, ${n} elever</p>
         </div>
         <div class="flex gap-2">${DEMO_CLASSES.map(c => `<button type="button" data-class="${c.id}" class="px-4 py-2 rounded-xl font-label-md text-label-md transition-colors ${c.id === state.classId ? 'bg-primary-container text-on-primary shadow-sm' : 'bg-surface-card text-text-secondary hover:text-text-primary border border-border-subtle'}">${c.name}</button>`).join('')}</div>
       </div>
@@ -2289,7 +2290,7 @@ async function initTeacherPage(ctx) {
     const codeCard = `
       <div class="bg-primary-container rounded-3xl p-space-lg md:p-space-xl text-on-primary flex flex-col md:flex-row md:items-center justify-between gap-space-md">
         <div>
-          <p class="font-label-md text-label-md text-primary-fixed">Klasskod · ${escapeHtml(cls.name)}</p>
+          <p class="font-label-md text-label-md text-primary-fixed">Klasskod för ${escapeHtml(cls.name)}</p>
           <p class="font-display-xl text-[40px] leading-tight tracking-widest mt-1 select-all" data-code>${escapeHtml(cls.join_code)}</p>
           <p class="font-body-regular text-[14px] text-primary-fixed mt-1 max-w-md">Eleverna skapar ett elevkonto, går till <strong class="text-on-primary">Översikt</strong> och skriver in koden under "Gå med i din klass".</p>
         </div>
@@ -2303,7 +2304,7 @@ async function initTeacherPage(ctx) {
         <div class="bg-surface-card rounded-2xl p-space-md md:px-space-lg shadow-sm flex flex-col sm:flex-row sm:items-center gap-space-sm sm:gap-space-md">
           <div class="sm:w-2/5 min-w-0"><p class="font-caption-micro text-caption-micro text-text-tertiary">Lektion ${j + 1}</p><p class="font-label-md text-[14px] text-text-primary truncate">${escapeHtml(l.title)}</p></div>
           <div class="flex-1 flex flex-col gap-1.5">
-            <div class="flex justify-between font-caption-micro text-caption-micro text-text-secondary"><span>${done} av ${n} klara${started ? ` · ${started} påbörjade` : ''}</span><span>${pct}%</span></div>
+            <div class="flex justify-between font-caption-micro text-caption-micro text-text-secondary"><span>${done} av ${n} klara${started ? `, ${started} påbörjade` : ''}</span><span>${pct}%</span></div>
             <div class="h-2 bg-border-subtle rounded-full overflow-hidden"><div class="h-full bg-primary-container rounded-full" style="width:${pct}%"></div></div>
           </div>
         </div>`;
@@ -2369,7 +2370,7 @@ async function initTeacherPage(ctx) {
     }
     const cls = data.classes.find(c => c.id === state.classId) || data.classes[0] || null;
     if (cls) state.classId = cls.id;
-    const schoolLine = data.school ? `${escapeHtml(data.school.name)}${data.school.city ? ` · ${escapeHtml(data.school.city)}` : ''}` : '';
+    const schoolLine = data.school ? `${escapeHtml(data.school.name)}${data.school.city ? `, ${escapeHtml(data.school.city)}` : ''}` : '';
 
     let body;
     if (!data.hasSchool) {
@@ -2530,7 +2531,7 @@ function initPlanningPage() {
       <div class="w-11 h-11 rounded-xl bg-primary-tint text-primary-deep flex items-center justify-center"><span class="material-symbols-outlined text-[24px]">${p.icon}</span></div>
       <h3 class="font-headline-3 text-headline-3 text-text-primary mt-1">${p.title}</h3>
       <p class="font-body-regular text-[14px] leading-relaxed text-text-secondary">${p.desc}</p>
-      <span class="mt-auto pt-2 inline-flex items-center gap-1 font-caption-micro text-caption-micro text-text-tertiary"><span class="material-symbols-outlined text-[15px]">schedule</span>${p.minutes} min · Lektionsupplägg</span>
+      <span class="mt-auto pt-2 inline-flex items-center gap-1 font-caption-micro text-caption-micro text-text-tertiary"><span class="material-symbols-outlined text-[15px]">schedule</span>${p.minutes} min, lektionsupplägg</span>
       <div class="absolute inset-0 bg-surface-card/85 backdrop-blur-[2px] flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity duration-300" aria-hidden="true">
         <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-text-primary text-on-primary font-label-md text-label-md shadow-sm"><span class="material-symbols-outlined text-[18px]">hourglass_top</span>Kommer snart…</span>
       </div>

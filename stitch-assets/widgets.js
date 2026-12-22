@@ -92,7 +92,7 @@
         <div class="uw-stock">
           <div>
             <div class="uw-stock-name">${company}</div>
-            <div class="uw-stock-meta">Påhittat bolag · Stockholmsbörsen</div>
+            <div class="uw-stock-meta">Påhittat bolag på Stockholmsbörsen</div>
           </div>
           <div>
             <div class="uw-price">${kr(last)} kr</div>
