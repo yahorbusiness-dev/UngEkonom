@@ -218,15 +218,15 @@ page('samarbete.html', 'Samarbete – UngEkonom',
         </div>
       </div>
       <div class="advisor advisor-2" id="ian">
-        <figure class="advisor-card" data-reveal><img src="stitch-assets/radgivare/ian-machnev.jpg?v=1" alt="Ian Machnev, Junior B2B Representative i UngEkonom" width="900" height="891" loading="lazy" decoding="async"/></figure>
+        <figure class="advisor-card" data-reveal><img src="stitch-assets/radgivare/ian-machnev.jpg?v=1" alt="Ian Machnev, junior säljansvarig i UngEkonom" width="900" height="891" loading="lazy" decoding="async"/></figure>
         <div class="advisor-text" data-reveal>
           <div class="advisor-head">
             <div>
               <h3>Ian Machnev</h3>
-              <p class="advisor-role">Junior B2B Representative</p>
+              <p class="advisor-role">Junior säljansvarig</p>
             </div>
           </div>
-          <p>Ian Machnev började engagera sig i UngEkonom som Junior B2B Representative, där han bidrar till organisationens försäljningsarbete och affärsutveckling. I UngEkonom arbetar Ian med att utveckla företagets B2B-försäljning, etablera nya kundkontakter och bygga långsiktiga relationer.</p>
+          <p>Ian Machnev började engagera sig i UngEkonom som junior säljansvarig, där han bidrar till organisationens försäljningsarbete och affärsutveckling. I UngEkonom arbetar Ian med att utveckla företagets B2B-försäljning, etablera nya kundkontakter och bygga långsiktiga relationer.</p>
           <p>Ian studerar idag till Account Manager på Stockholm School of Business.</p>
         </div>
       </div>

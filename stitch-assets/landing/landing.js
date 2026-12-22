@@ -440,12 +440,12 @@
     a.classList.remove('busy'); $('.ls-dl', a).textContent = 'download';
   }));
 
-  // Push till elever som behöver hjälp
+  // Påminn elever som behöver komma ikapp
   const pushAll = $('[data-pushall]', teacher), pushAllLbl = $('[data-pushall-label]', teacher);
   const helpRows = rows.filter(r => r.classList.contains('help'));
   const updatePushAll = () => {
     const left = helpRows.filter(r => !r.classList.contains('pushed')).length;
-    pushAllLbl.textContent = left ? `Pusha ${left} som behöver hjälp` : 'Alla har fått en push';
+    pushAllLbl.textContent = left ? `Påminn ${left} som behöver komma ikapp` : 'Alla har fått en påminnelse';
     pushAll.disabled = !left; pushAll.classList.toggle('done', !left);
   };
   const pushRow = r => {
@@ -456,12 +456,12 @@
   };
   helpRows.forEach(r => $('.push', r).addEventListener('click', () => {
     const n = pushRow(r); updatePushAll();
-    if (n) toast(`Push skickad till ${n}: ”Du har lektioner kvar – fem minuter räcker för nästa.”`);
+    if (n) toast(`Påminnelse skickad till ${n}: ”Du har lektioner kvar – fem minuter räcker för nästa.”`);
   }));
   pushAll.addEventListener('click', () => {
     const left = helpRows.filter(r => !r.classList.contains('pushed'));
     left.forEach((r, i) => setTimeout(() => { pushRow(r); updatePushAll(); }, reduce ? 0 : i * 180));
-    toast(`Push skickad till ${left.length} ${left.length === 1 ? 'elev' : 'elever'} som behöver hjälp.`);
+    toast(`Påminnelse skickad till ${left.length} ${left.length === 1 ? 'elev' : 'elever'} som behöver komma ikapp.`);
   });
 
   // Betyg
