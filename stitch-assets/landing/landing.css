@@ -560,3 +560,9 @@ body[data-theme="ungekonom"] .card-cta{color:#004AC6}
    kan Chrome tappa background-clip:text på föräldern så att texten blir osynlig) */
 .split .grad-text{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit}
 .split .grad-text .w>span{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-bottom:.08em}
+/* Plattformen: mindre rubrik på breda rader, längst rad överst */
+#plattformen .sec-head{max-width:68rem}
+#plat-title{font-size:clamp(21px,3vw,42px);line-height:1.12;text-wrap:balance}
+.br-lg{display:none}
+@media(min-width:900px){.br-lg{display:inline}#plat-title{text-wrap:wrap}}
+#plattformen .sec-head .lead{max-width:46rem;text-wrap:balance}
