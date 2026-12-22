@@ -560,3 +560,12 @@ body[data-theme="ungekonom"] .card-cta{color:#004AC6}
    kan Chrome tappa background-clip:text på föräldern så att texten blir osynlig) */
 .split .grad-text{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit}
 .split .grad-text .w>span{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-bottom:.08em}
+/* Startsidan: pilotskolan som ett centrerat kort, logga överst och siffror under */
+.card.pilot.pilot-stack{max-width:760px;margin:48px auto 0;display:flex;flex-direction:column;gap:28px;padding:40px 32px;text-align:center}
+.pilot-stack .pilot-main{align-items:center;gap:12px}
+.pilot-stack .pilot-logo{width:72px;height:72px;border-radius:18px;object-fit:cover;margin-bottom:4px}
+.pilot-stack .card-org{font-size:24px;margin:0}
+.pilot-stack .pilot-main p{max-width:34rem;margin:0}
+.pilot-stack .card-cta{align-self:center;margin-top:0}
+.pilot-stack .pilot-facts{width:100%;padding:28px 0 0;border-left:0;border-top:1px solid var(--line);justify-content:space-around;align-self:auto}
+@media(max-width:599px){.card.pilot.pilot-stack{padding:32px 20px}}
