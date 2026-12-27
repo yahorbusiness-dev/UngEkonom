@@ -131,7 +131,9 @@ deletes rows older than 12 months (`integritetspolicy.html#engagera`).
 
 "Glömt lösenord?" on both login pages (and "Skicka återställningslänk" in the
 admin panel) e-mails a Supabase recovery link to `nytt-losenord.html`, which must
-be listed under Auth > URL Configuration > Redirect URLs. `index.html` forwards
+be listed under Auth > URL Configuration > Redirect URLs. The repo was renamed to `UngEkonom`, so the site lives at
+`https://yahorbusiness-dev.github.io/UngEkonom/` (the old root address gives 404); the `admin` function has the full address in
+`RESET_REDIRECT`, so change it and redeploy if the address changes again. `index.html` forwards
 recovery links that land on the site root.
 
 ## Logotyp

@@ -10,7 +10,7 @@ const cors = {
 };
 
 // Where the reset e-mail's link lands (must be in Auth > URL Configuration > Redirect URLs)
-const RESET_REDIRECT = 'https://yahorbusiness-dev.github.io/nytt-losenord.html';
+const RESET_REDIRECT = 'https://yahorbusiness-dev.github.io/UngEkonom/nytt-losenord.html';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
