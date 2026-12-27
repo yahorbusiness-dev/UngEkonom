@@ -141,6 +141,35 @@ function levelFromXp(xp) {
   return { level: current.level, title: current.title, next, xpToNext, levelProgressPct };
 }
 
+// Elevens profil i kontomenyn: titel, XP kvar till nästa nivå och alla nivåer i en lista
+// som fälls ut. Stilen ligger i stitch-assets/profile-menu.css.
+function levelMenuHtml(profile) {
+  const xp = profile.xp || 0;
+  const lv = levelFromXp(xp);
+  const rows = XP_LEVELS.map(l => {
+    const state = l.level < lv.level ? 'done' : l.level === lv.level ? 'now' : 'next';
+    const mark = state === 'done' ? '<span class="material-symbols-outlined" aria-hidden="true">check</span>' : l.level;
+    const info = state === 'done' ? 'Klar' : state === 'now' ? 'Du är här' : `${fmtNum(l.xp - xp)} XP kvar`;
+    return `<li class="pm-level is-${state}"${state === 'now' ? ' aria-current="step"' : ''}><span class="pm-num">${mark}</span><span class="pm-title">${l.title}</span><span class="pm-info">${info}</span></li>`;
+  }).join('');
+  return `
+    <p class="pm-now">Nivå ${lv.level}: ${lv.title}</p>
+    <div class="pm-bar" role="progressbar" aria-label="Framsteg till nästa nivå" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${lv.levelProgressPct}"><i style="width:${lv.levelProgressPct}%"></i></div>
+    <p class="pm-left">${lv.next ? `<b>${fmtNum(lv.xpToNext)} XP</b> kvar till ${lv.next.title}` : 'Du har nått högsta nivån'}</p>
+    <button type="button" class="pm-toggle" data-levels-toggle aria-expanded="false" aria-controls="pm-levels"><span data-levels-label>Visa alla nivåer</span><span class="material-symbols-outlined" aria-hidden="true">expand_more</span></button>
+    <ol class="pm-levels" id="pm-levels" hidden>${rows}</ol>`;
+}
+
+function bindLevelMenu(box) {
+  const btn = box.querySelector('[data-levels-toggle]');
+  btn.addEventListener('click', () => {
+    const list = box.querySelector('#pm-levels');
+    list.hidden = !list.hidden;
+    btn.setAttribute('aria-expanded', String(!list.hidden));
+    btn.querySelector('[data-levels-label]').textContent = list.hidden ? 'Visa alla nivåer' : 'Dölj nivåerna';
+  });
+}
+
 async function signOut() {
   await sb.auth.signOut();
   location.href = 'index.html';
@@ -260,13 +289,23 @@ function renderAccountMenu(user, profile, role) {
   menu.className = 'absolute right-0 top-full mt-2 w-64 bg-surface-card rounded-2xl shadow-lg border border-border-subtle p-2 z-[60]';
   menu.innerHTML = `
     <div class="px-3 py-2.5 border-b border-border-subtle mb-1">
-      <p class="font-label-md text-label-md text-text-primary truncate">${name}</p>
-      <p class="font-caption-micro text-caption-micro text-text-tertiary truncate">${user.email || ''}</p>
+      <p class="font-label-md text-label-md text-text-primary truncate">${escapeHtml(name)}</p>
+      <p class="font-caption-micro text-caption-micro text-text-tertiary truncate">${escapeHtml(user.email || '')}</p>
     </div>
+    ${role === 'student' ? `<div class="pm" data-level-menu>${levelMenuHtml(profile)}</div>` : ''}
     <button type="button" role="menuitem" data-open-settings class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left font-label-md text-label-md text-text-primary hover:bg-surface-subdued transition-colors">
       <span class="material-symbols-outlined text-[20px] text-text-secondary">settings</span>Inställningar
     </button>`;
   wrap.appendChild(menu);
+  if (role === 'student') {
+    // Menyn visar också nivåerna, så den är en vanlig ruta och inte en ren meny
+    menu.classList.add('pm-menu');
+    menu.removeAttribute('role');
+    menu.querySelector('[data-open-settings]').removeAttribute('role');
+    avatar.removeAttribute('aria-haspopup');
+    avatar.setAttribute('aria-label', 'Din profil');
+    bindLevelMenu(menu.querySelector('[data-level-menu]'));
+  }
 
   const setOpen = open => { menu.hidden = !open; avatar.setAttribute('aria-expanded', String(open)); };
   avatar.addEventListener('click', e => { e.stopPropagation(); setOpen(menu.hidden); });
@@ -440,6 +479,8 @@ function renderSidebarChrome(profile) {
   if (sbGoalBar) sbGoalBar.style.width = `${goalPct}%`;
   const hdrAvatar = document.getElementById('hdr-avatar');
   if (hdrAvatar) hdrAvatar.textContent = initialsFromName(profile.display_name);
+  const levelMenu = document.querySelector('[data-level-menu]');
+  if (levelMenu) { levelMenu.innerHTML = levelMenuHtml(profile); bindLevelMenu(levelMenu); }
 }
 
 // ---------------------------------------------------------------------

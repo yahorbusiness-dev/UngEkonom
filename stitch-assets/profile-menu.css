@@ -1,0 +1,28 @@
+/* Elevens profil i kontomenyn (renderAccountMenu i app.js): titel, XP kvar och alla nivåer */
+.pm-menu{width:320px;max-width:calc(100vw - 32px);max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow-y:auto}
+.pm{padding:8px 12px 12px;margin-bottom:4px;border-bottom:1px solid #E2E8F0;color:#0F172A}
+.pm p{margin:0}
+.pm-now{font-size:18px;line-height:24px;font-weight:600;letter-spacing:-.015em}
+.pm-bar{height:8px;margin:12px 0 8px;border-radius:999px;background:#E2E8F0;overflow:hidden}
+.pm-bar i{display:block;height:100%;border-radius:inherit;background:#2563EB}
+.pm-left{font-size:13px;line-height:18px;color:#475569}
+.pm-left b{font-weight:700;color:#0F172A}
+.pm-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin-top:12px;padding:0 12px;border:0;border-radius:12px;background:#EFF6FF;color:#004AC6;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.pm-toggle:hover{background:#DBE1FF}
+.pm-toggle:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+.pm-toggle .material-symbols-outlined{font-size:20px;transition:transform .2s}
+.pm-toggle[aria-expanded="true"] .material-symbols-outlined{transform:rotate(180deg)}
+.pm-levels{list-style:none;margin:8px 0 0;padding:0}
+.pm-levels[hidden]{display:none}
+.pm-level{display:flex;align-items:center;gap:12px;padding:6px 8px;border-radius:12px;font-size:14px;line-height:20px}
+.pm-num{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:8px;background:#F3F4F6;color:#475569;font-size:13px;font-weight:700}
+.pm-num .material-symbols-outlined{font-size:18px}
+.pm-title{flex:1;min-width:0;font-weight:600}
+.pm-info{font-size:12px;font-weight:500;color:#64748B;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pm-level.is-done .pm-num{background:#ECFDF5;color:#006C4A}
+.pm-level.is-done .pm-info{color:#006C4A}
+.pm-level.is-now{background:#EFF6FF}
+.pm-level.is-now .pm-num{background:#2563EB;color:#fff}
+.pm-level.is-now .pm-info{color:#004AC6;font-weight:600}
+.pm-level.is-next .pm-title{color:#475569}
+@media(prefers-reduced-motion:reduce){.pm-toggle .material-symbols-outlined{transition:none}}
