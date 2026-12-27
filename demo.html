@@ -4,14 +4,14 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Begär demo – UngEkonom</title>
-<meta name="description" content="Begär en demo av UngEkonom för din klass. Fyll i namn, skola och kontaktuppgifter så visar vi lärarvyn och lektionspaketet."/>
+<meta name="description" content="Begär en demo av UngEkonom för din klass. Svara på tre korta frågor så visar vi lärarvyn och lektionspaketet."/>
 <link rel="icon" href="stitch-assets/app-icon.svg" type="image/svg+xml"/>
 <link rel="stylesheet" href="stitch-assets/fonts.css"/>
 <link rel="stylesheet" href="stitch-assets/landing/landing.css?v=47"/>
-<link rel="stylesheet" href="stitch-assets/landing/pages.css?v=19"/>
+<link rel="stylesheet" href="stitch-assets/landing/pages.css?v=20"/>
 <script src="stitch-assets/vendor/lenis.min.js"></script>
 <script defer src="stitch-assets/vendor/supabase-js-2.45.4/supabase.min.js"></script>
-<script defer src="stitch-assets/landing/demo.js?v=2"></script>
+<script defer src="stitch-assets/landing/demo-quiz.js?v=1"></script>
 <script defer src="stitch-assets/landing/pages.js?v=10"></script>
 </head>
 <body data-theme="ungekonom">
@@ -47,54 +47,51 @@
         </ul>
         <p class="small demo-alt" data-reveal><span class="icon" aria-hidden="true">domain</span>Kontaktar du oss för hela skolan? <a href="demo-gymnasiet.html">Boka demo för gymnasiet</a></p>
       </div>
-      <form class="demo-form" data-demo-form novalidate data-reveal>
+      <form class="demo-form qz" data-demo-form data-quiz="larare" novalidate data-reveal>
         <div data-form-body>
-          <h2 class="h3">Dina uppgifter</h2>
-          <div class="row2">
+          <div class="qz-top"><span class="qz-count" data-qz-count aria-live="polite">Fråga 1 av 3</span><span class="qz-bar" aria-hidden="true"><i data-qz-bar style="width:33%"></i></span></div>
+          <fieldset class="qz-step" data-step aria-describedby="subject-err">
+            <legend class="qz-q">Vilket ämne undervisar du i?</legend>
+            <div class="opts qz-opts">
+              <label class="opt-box"><input type="radio" name="subject" value="Samhällskunskap"/><span>Samhällskunskap</span></label>
+                      <label class="opt-box"><input type="radio" name="subject" value="Företagsekonomi"/><span>Företagsekonomi</span></label>
+                      <label class="opt-box"><input type="radio" name="subject" value="Matematik"/><span>Matematik</span></label>
+                      <label class="opt-box"><input type="radio" name="subject" value="Annat ämne"/><span>Annat ämne</span></label>
+            </div>
+            <small class="err" id="subject-err" role="alert"></small>
+          </fieldset>
+          <fieldset class="qz-step" data-step hidden>
+            <legend class="qz-q">Vilken skola arbetar du på?</legend>
+          <div class="field">
+            <label for="school">Skola</label>
+            <input id="school" name="school" type="text" required autocomplete="organization" placeholder="Skolans namn" aria-describedby="school-err"/>
+            <small class="err" id="school-err" role="alert"></small>
+          </div>
+          </fieldset>
+          <fieldset class="qz-step" data-step hidden>
+            <legend class="qz-q">Vart ska vi höra av oss?</legend>
           <div class="field">
             <label for="name">Namn</label>
             <input id="name" name="name" type="text" required autocomplete="name" placeholder="Förnamn Efternamn" aria-describedby="name-err"/>
             <small class="err" id="name-err" role="alert"></small>
           </div>
           <div class="field">
-            <label for="school">Skola</label>
-            <input id="school" name="school" type="text" required autocomplete="organization" placeholder="Skolans namn" aria-describedby="school-err"/>
-            <small class="err" id="school-err" role="alert"></small>
-          </div>
-          </div>
-          <div class="row2">
-          <div class="field">
             <label for="email">E-post</label>
             <input id="email" name="email" type="email" required autocomplete="email" placeholder="namn@skola.se" aria-describedby="email-err"/>
             <small class="err" id="email-err" role="alert"></small>
           </div>
-          <div class="field">
-            <label for="phone">Telefon <span class="opt">(valfritt)</span></label>
-            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="070-123 45 67" aria-describedby="phone-err"/>
-            <small class="err" id="phone-err" role="alert"></small>
-          </div>
-          </div>
-          <div class="field">
-            <label for="role">Ämne och årskurs <span class="opt">(valfritt)</span></label>
-            <input id="role" name="role" type="text" placeholder="Till exempel samhällskunskap, åk 2" aria-describedby="role-err"/>
-            <small class="err" id="role-err" role="alert"></small>
-          </div>
-          <div class="field">
-            <label for="message">Meddelande <span class="opt">(valfritt)</span></label>
-            <textarea id="message" name="message" rows="4" maxlength="2000" placeholder="När passar det dig, och vad vill du veta mer om?" aria-describedby="message-err"></textarea>
-            <small class="err" id="message-err" role="alert"></small>
-          </div>
-          <label class="consent"><input type="checkbox" name="consent" required aria-describedby="consent-err"/><span>Jag godkänner att UngEkonom sparar uppgifterna för att kontakta mig om en demo. Läs mer i vår <a href="integritetspolicy.html#demo">integritetspolicy</a>.</span></label>
-          <small class="err" id="consent-err" role="alert"></small>
-          <p class="form-error" data-form-error role="alert" hidden></p>
-          <button type="submit" class="btn btn-primary submit" data-submit><span class="icon" aria-hidden="true">send</span><span data-submit-label>Skicka förfrågan</span></button>
-          <p class="small form-note">Vill du hellre mejla? Skriv till <a href="mailto:hej@ungekonom.se">hej@ungekonom.se</a>.</p>
+            <label class="consent"><input type="checkbox" name="consent" required aria-describedby="consent-err"/><span>Jag godkänner att UngEkonom sparar uppgifterna för att kontakta mig om en demo. Läs mer i vår <a href="integritetspolicy.html#demo">integritetspolicy</a>.</span></label>
+            <small class="err" id="consent-err" role="alert"></small>
+            <p class="form-error" data-form-error role="alert" hidden></p>
+            <button type="submit" class="btn btn-primary submit" data-submit><span class="icon" aria-hidden="true">send</span><span data-submit-label>Skicka förfrågan</span></button>
+          </fieldset>
+          <div class="qz-nav"><button type="button" class="qz-back" data-qz-back hidden><span class="icon" aria-hidden="true">arrow_back</span>Tillbaka</button><button type="button" class="btn btn-primary qz-next" data-qz-next>Nästa<span class="icon" aria-hidden="true">arrow_forward</span></button></div>
         </div>
         <div class="demo-done" data-form-done hidden tabindex="-1">
           <span class="done-ic" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="dc" cx="26" cy="26" r="24"/><path class="dk" d="M15.5 27.5l7 7 14-15"/></svg></span>
           <h2 class="h3">Tack, vi har fått din förfrågan</h2>
           <p>Vi hör av oss till <b data-done-email></b> inom 24 timmar.</p>
-          <div class="hero-actions"><a class="btn btn-ghost" href="for-larare.html">Läs mer för lärare</a><a class="btn btn-primary" href="index.html">Till startsidan<span class="icon" aria-hidden="true">arrow_forward</span></a></div>
+          <div class="hero-actions"><a class="btn btn-primary" href="index.html"><span class="icon" aria-hidden="true">home</span>Till startsidan</a></div>
         </div>
       </form>
     </div>
