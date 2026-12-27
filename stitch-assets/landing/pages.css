@@ -286,3 +286,29 @@
 .advisor-org{display:block;height:28px;width:auto;margin:18px 0 4px}
 @media(min-width:900px){.advisor-2{grid-template-columns:1fr minmax(0,440px)}.advisor-2 .advisor-card{order:2}}
 .advisor-3{margin-top:72px}
+
+/* Demoformulären som korta frågor steg för steg */
+.qz-top{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.qz-count{flex:none;font-size:13px;font-weight:700;color:#004AC6}
+.qz-bar{flex:1;height:6px;border-radius:99px;background:#E2E8F0;overflow:hidden}
+.qz-bar i{display:block;height:100%;border-radius:inherit;background:#2563EB;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.qz-step{border:0;margin:0;padding:0;min-width:0}
+.qz-q{padding:0;margin:0 0 18px;font-size:clamp(20px,2.2vw,24px);line-height:1.25;font-weight:700;letter-spacing:-.015em;color:var(--text)}
+.qz-hint{margin:-8px 0 14px}
+.qz-opts{grid-template-columns:1fr!important}
+@media(min-width:640px){.qz-opts{grid-template-columns:1fr 1fr!important}}
+.qz-opts .opt-box>span{min-height:56px;font-size:16px}
+.qz-in{animation:qzIn .38s cubic-bezier(.2,.8,.2,1) both}
+.qz-in-back{animation:qzInBack .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes qzIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes qzInBack{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.qz-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}
+.qz-nav [hidden]{display:none}
+.qz-next{margin-left:auto}
+.qz-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 6px;border:0;background:none;font:inherit;font-size:15px;font-weight:600;color:var(--text-2);cursor:pointer}
+.qz-back:hover{color:var(--text)}
+.qz-back .icon{font-size:20px}
+.qz .submit{margin-top:18px}
+.qz .form-note{margin-top:14px}
+@media(prefers-reduced-motion:reduce){.qz-in,.qz-in-back{animation:none}.qz-bar i{transition:none}}
+.demo-grid.sent>.demo-form.qz{max-width:640px}
