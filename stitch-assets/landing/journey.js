@@ -24,7 +24,7 @@
     const first = chs[0].getBoundingClientRect(), last = chs[chs.length - 1].getBoundingClientRect();
     if (last.bottom < innerHeight * .2 || first.top > innerHeight) { setActive(-1); sec.classList.remove('is-change'); }
     else setActive(first.top > mid ? -1 : i);
-    // Linjen fylls fram till kapitlet man är i, och en bit in i det
+    // Linjen fylls fram till kapitlet man är i och en bit in i det
     if (fill && list && links.length) {
       const a = links[Math.max(0, i)], next = links[i + 1];
       const c = chs[Math.max(0, i)].getBoundingClientRect();

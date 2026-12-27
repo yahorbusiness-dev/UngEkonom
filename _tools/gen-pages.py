@@ -1,6 +1,6 @@
 # Bygger alla publika undersidor i startsidans design (var-vision, samarbete, fragor-och-svar, kontakt, for-elever,
 # for-larare, for-gymnasieskolor, engagera-dig, integritetspolicy, demo, demo-gymnasiet).
-# Sidhuvud och sidfot kopieras från index.html, och integritetspolicyns text ligger i policy.json.
+# Sidhuvud och sidfot kopieras från index.html och integritetspolicyns text ligger i policy.json.
 # Kör från repots rot: python3 _tools/gen-pages.py
 # Ändra undersidorna HÄR och kör skriptet, inte direkt i HTML-filerna: annars skrivs ändringen över nästa gång.
 import os
@@ -393,7 +393,7 @@ page('for-elever.html', 'För elever – UngEkonom',
 
   <section class="section tight" aria-labelledby="bygg-title">
     <div class="wrap">
-{head('Så funkar det', 'Byggt för dig som har fullt upp', 'Du behöver inte avsätta en hel kväll. En lektion tar några minuter, och du fortsätter där du slutade', hid='bygg-title')}
+{head('Så funkar det', 'Byggt för dig som har fullt upp', 'Du behöver inte avsätta en hel kväll. En lektion tar några minuter och du fortsätter där du slutade', hid='bygg-title')}
       <div class="cards" data-stagger>
         {ic_card('schedule', 'Korta lektioner', 'Varje lektion handlar om en sak i taget. Inga långa föreläsningar.')}
         {ic_card('bolt', 'XP och streak', 'Varje avklarad lektion ger XP och håller din streak vid liv. Quizet visar att du faktiskt har förstått.', 'amber')}
@@ -446,7 +446,7 @@ page('for-larare.html', 'För lärare – UngEkonom',
       <div>
         <p class="eyebrow" data-reveal><span class="dot"></span>Lärarvyn</p>
         <h2 class="h2 split" id="vy-title">Följ klassen på ett ställe</h2>
-        <p class="lead" data-reveal>Se hur många som har klarat varje lektion och vilka elever som kan behöva lite extra stöd. Eleverna går med med en klasskod, och lektionspaketet dyker upp på deras översikt</p>
+        <p class="lead" data-reveal>Se hur många som har klarat varje lektion och vilka elever som kan behöva lite extra stöd. Eleverna går med med en klasskod och lektionspaketet dyker upp på deras översikt</p>
         <ul class="checks stack" data-reveal>
           <li><span class="icon" aria-hidden="true">check_circle</span>Klasskod och antal platser som du väljer själv</li>
           <li><span class="icon" aria-hidden="true">check_circle</span>Status per elev och lektion</li>
@@ -468,7 +468,7 @@ page('for-larare.html', 'För lärare – UngEkonom',
     <div class="wrap">
 {head('Processen', 'Så kommer ni igång', hid='boka-title')}
       <ol class="steps" data-stagger>
-{steps([('Begär en demo', 'Vi visar lektionspaketet och lärarvyn, och stämmer av vad klassen redan kan.'), ('Testa med klassen', 'Skapa en klass och dela klasskoden med eleverna.'), ('Följ framstegen', 'Se i lärarvyn vilka elever som har klarat lektionerna och vem som behöver stöd.')])}
+{steps([('Begär en demo', 'Vi visar lektionspaketet och lärarvyn och stämmer av vad klassen redan kan.'), ('Testa med klassen', 'Skapa en klass och dela klasskoden med eleverna.'), ('Följ framstegen', 'Se i lärarvyn vilka elever som har klarat lektionerna och vem som behöver stöd.')])}
       </ol>
     </div>
   </section>
@@ -770,7 +770,7 @@ page('demo-gymnasiet.html', 'Demo för gymnasiet – UngEkonom',
             <small class="err" id="format-err" role="alert"></small>
           </fieldset>
           <fieldset class="qz-step" data-step hidden>
-            <legend class="qz-q">Vilken skola gäller det, och vart ska vi höra av oss?</legend>
+            <legend class="qz-q">Vilken skola gäller det och vart ska vi höra av oss?</legend>
 {field('school', 'Skola', auto='organization', ph='Skolans namn')}
 {field('name', 'Ditt namn', auto='name', ph='Förnamn Efternamn')}
 {field('email', 'E-post', 'email', auto='email', ph='namn@skola.se')}

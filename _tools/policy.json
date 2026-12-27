@@ -13,7 +13,7 @@
   [
    "vilka",
    "Vilka uppgifter sparar vi?",
-   "<ul><li><strong>Konto:</strong> e-postadress, lösenord (sparat krypterat – ingen, inte heller vi, kan läsa det) och det namn du anger.</li><li><strong>Lärarkonton:</strong> dessutom vilken skola du har angett och om kontot är godkänt som lärarkonto.</li><li><strong>Lärande:</strong> vilka lektioner du har påbörjat och klarat, quizresultat, XP, streak, minuter idag, när du senast var aktiv samt artiklar du har läst eller sparat.</li><li><strong>Klasser:</strong> vilken klass du har gått med i och när. För lärare: vilka klasser du har skapat.</li><li><strong>Vardagsbudget:</strong> siffrorna du skriver in i budgetmallen under Verktyg sparas bara i din egen webbläsare. De skickas aldrig till oss.</li><li><strong>Tekniskt:</strong> när du loggar in sparas inloggningen i din webbläsare så att du slipper logga in på varje sida. Våra leverantörer loggar tekniska uppgifter som IP-adress kortvarigt av säkerhetsskäl.</li></ul><p>Vi frågar inte efter personnummer, adress eller telefonnummer, och vi använder inga cookies för reklam eller statistik.</p>"
+   "<ul><li><strong>Konto:</strong> e-postadress, lösenord (sparat krypterat – ingen, inte heller vi, kan läsa det) och det namn du anger.</li><li><strong>Lärarkonton:</strong> dessutom vilken skola du har angett och om kontot är godkänt som lärarkonto.</li><li><strong>Lärande:</strong> vilka lektioner du har påbörjat och klarat, quizresultat, XP, streak, minuter idag, när du senast var aktiv samt artiklar du har läst eller sparat.</li><li><strong>Klasser:</strong> vilken klass du har gått med i och när. För lärare: vilka klasser du har skapat.</li><li><strong>Vardagsbudget:</strong> siffrorna du skriver in i budgetmallen under Verktyg sparas bara i din egen webbläsare. De skickas aldrig till oss.</li><li><strong>Tekniskt:</strong> när du loggar in sparas inloggningen i din webbläsare så att du slipper logga in på varje sida. Våra leverantörer loggar tekniska uppgifter som IP-adress kortvarigt av säkerhetsskäl.</li></ul><p>Vi frågar inte efter personnummer, adress eller telefonnummer och vi använder inga cookies för reklam eller statistik.</p>"
   ],
   [
    "varfor",
@@ -33,7 +33,7 @@
   [
    "demo",
    "Om du begär en demo",
-   "<p>Lärare kan begära en demo av UngEkonom på sidan <a href=\"demo.html\">Begär demo</a>, och gymnasieskolor kan boka en demo för sina lärare på sidan <a href=\"demo-gymnasiet.html\">Demo för gymnasiet</a>. Då sparar vi det du skriver i formuläret: namn, skola, e-post, telefonnummer om du anger det, ämne och årskurs eller din roll på skolan, ort om du anger den, hur många lärare som vill vara med, om ni vill ha demon digitalt eller på plats, när det passar och ditt meddelande.</p><ul><li>Vi använder uppgifterna bara för att kontakta dig om demon och ett eventuellt samarbete med skolan.</li><li>Bara UngEkonoms administratörer kan se förfrågningarna. Formuläret sparas hos Supabase, med servrar i EU.</li><li>Förfrågningar tas bort automatiskt efter 12 månader. Vill du att vi tar bort din förfrågan tidigare? Mejla <a href=\"mailto:hej@ungekonom.se\">hej@ungekonom.se</a>.</li></ul><p>Den rättsliga grunden är ditt samtycke, som du ger när du skickar formuläret. Du kan ta tillbaka det när som helst.</p>"
+   "<p>Lärare kan begära en demo av UngEkonom på sidan <a href=\"demo.html\">Begär demo</a> och gymnasieskolor kan boka en demo för sina lärare på sidan <a href=\"demo-gymnasiet.html\">Demo för gymnasiet</a>. Då sparar vi det du skriver i formuläret: namn, skola, e-post, telefonnummer om du anger det, ämne och årskurs eller din roll på skolan, ort om du anger den, hur många lärare som vill vara med, om ni vill ha demon digitalt eller på plats, när det passar och ditt meddelande.</p><ul><li>Vi använder uppgifterna bara för att kontakta dig om demon och ett eventuellt samarbete med skolan.</li><li>Bara UngEkonoms administratörer kan se förfrågningarna. Formuläret sparas hos Supabase, med servrar i EU.</li><li>Förfrågningar tas bort automatiskt efter 12 månader. Vill du att vi tar bort din förfrågan tidigare? Mejla <a href=\"mailto:hej@ungekonom.se\">hej@ungekonom.se</a>.</li></ul><p>Den rättsliga grunden är ditt samtycke, som du ger när du skickar formuläret. Du kan ta tillbaka det när som helst.</p>"
   ],
   [
    "engagera",
@@ -53,7 +53,7 @@
   [
    "unga",
    "Till dig som är ung",
-   "<p>Den här tjänsten är gjord för unga, och vi har försökt spara så lite som möjligt om dig. Om något i den här texten känns oklart – fråga en vuxen du litar på, din lärare eller oss. Det är aldrig fel att fråga.</p>"
+   "<p>Den här tjänsten är gjord för unga och vi har försökt spara så lite som möjligt om dig. Om något i den här texten känns oklart – fråga en vuxen du litar på, din lärare eller oss. Det är aldrig fel att fråga.</p>"
   ],
   [
    "andringar",
