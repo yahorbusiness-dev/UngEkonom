@@ -9,6 +9,18 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
+  // Test på Samarbete (html.anim-v2, satt i sidhuvudet): rubriker maskas fram, underrubriker tonar in ur
+  // oskärpa, brödtext tonar in, bilder skalar mjukt och knappar tonar in lite senare (stilar i pages.css)
+  const V2SEL = 'main :is(h1, h2, h3, .lead, .advisor-role, .card-role, p, li, img, .btn, .card-cta, .tlink)';
+  const V2 = document.documentElement.classList.contains('anim-v2');
+  if (V2) {
+    window.__ueAnim = true;
+    if (reduce) document.documentElement.classList.remove('anim-v2');
+    $$('main [data-reveal]').forEach(el => el.removeAttribute('data-reveal'));
+    $$('main [data-stagger]').forEach(el => el.removeAttribute('data-stagger'));
+    $$('main h1.split, main h2.split').forEach(el => el.classList.remove('split'));
+  }
+
   if (!reduce && typeof window.Lenis === 'function') {
     window.lenis = new window.Lenis({ lerp: .085, wheelMultiplier: .9, autoRaf: true, anchors: { offset: -84 } });
   }
@@ -121,6 +133,7 @@
     en.target.dispatchEvent(new CustomEvent('reveal'));
   }), { rootMargin: '0px 0px -10% 0px', threshold: .1 });
   $$('[data-reveal], .split').forEach(el => io.observe(el));
+  if (V2 && !reduce) $$(V2SEL).forEach(el => io.observe(el));
   $$('[data-stagger]').forEach(g => [...g.children].forEach((c, i) => { c.setAttribute('data-reveal', ''); c.style.setProperty('--i', i); io.observe(c); }));
 
   // Kort: ljus som följer pekaren
