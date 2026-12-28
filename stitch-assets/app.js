@@ -722,7 +722,7 @@ async function renderDashboard(data) {
       </div>
       ${tools}
       <section class="d-sec" aria-labelledby="subj-title">
-        <div class="d-sec-head"><h2 id="subj-title">Lektioner du kan göra</h2>${STUDENT_COURSES_PAGE ? `<a class="d-link" href="kurser.html">Alla kurser${icon('arrow_forward')}</a>` : ''}</div>
+        <div class="d-sec-head"><h2 id="subj-title">Fler lektioner</h2>${STUDENT_COURSES_PAGE ? `<a class="d-link" href="kurser.html">Alla kurser${icon('arrow_forward')}</a>` : ''}</div>
         <div class="d-grid d-grid-3">${subjects}</div>
       </section>
     </div>`;
