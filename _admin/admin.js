@@ -196,7 +196,7 @@ function initAccounts(me, root) {
         <td class="py-3 pr-4 font-body-regular text-[14px] text-text-secondary whitespace-nowrap">${fmtDate(u.created_at)}</td>
         <td class="py-3 pr-4 font-body-regular text-[14px] text-text-secondary whitespace-nowrap">${ago(u.last_sign_in_at)}</td>
         <td class="py-3 pr-4 font-body-regular text-[14px] text-text-primary">${TEACHERISH.has(u.role) ? '–' : `${u.xp} XP`}</td>
-        <td class="py-3 pr-4 font-body-regular text-[14px] text-text-primary">${TEACHERISH.has(u.role) ? '–' : `${u.completed} klara${u.quiz !== null ? ` · ${u.quiz}%` : ''}`}</td>
+        <td class="py-3 pr-4 font-body-regular text-[14px] text-text-primary">${TEACHERISH.has(u.role) ? '–' : `${u.completed} klara${u.quiz !== null ? `, ${u.quiz} %` : ''}`}</td>
         <td class="py-3 text-right"><span class="inline-flex items-center gap-0.5 font-label-md text-[13px] text-primary-container">Visa<span class="material-symbols-outlined text-[18px]">chevron_right</span></span></td>
       </tr>`).join('');
 
@@ -214,7 +214,7 @@ function initAccounts(me, root) {
               <div class="min-w-0">
                 <p class="font-label-md text-[15px] text-text-primary truncate">${esc(u.name || '–')}</p>
                 <p class="font-body-regular text-[14px] text-text-secondary truncate">${esc(u.email)}</p>
-                <p class="font-caption-micro text-caption-micro text-text-tertiary mt-1"><span class="material-symbols-outlined text-[14px] align-[-3px]">domain</span> ${esc(u.school || 'Ingen skola angiven')} · Ansökte ${fmtDate(u.created_at)}</p>
+                <p class="font-caption-micro text-caption-micro text-text-tertiary mt-1"><span class="material-symbols-outlined text-[14px] align-[-3px]">domain</span> ${esc(u.school || 'Ingen skola angiven')}, ansökte ${fmtDate(u.created_at)}</p>
               </div>
             </div>
             <div class="flex flex-wrap gap-2">
@@ -336,7 +336,7 @@ function initAccounts(me, root) {
           <div class="w-12 h-12 shrink-0 rounded-full bg-primary-tint text-primary-deep flex items-center justify-center font-headline-3 text-headline-3">${initials(p.display_name || user.email)}</div>
           <div class="min-w-0">
             <h2 class="font-headline-2 text-headline-2 text-text-primary truncate">${esc(p.display_name || '–')}</h2>
-            <p class="font-body-regular text-[14px] text-text-secondary truncate">${esc(user.email)} · ${roleChip(user.role)}</p>
+            <p class="font-body-regular text-[14px] text-text-secondary truncate">${esc(user.email)} ${roleChip(user.role)}</p>
           </div>
         </div>
         <button type="button" data-close aria-label="Stäng" class="w-9 h-9 shrink-0 rounded-full hover:bg-surface-subdued flex items-center justify-center text-text-secondary"><span class="material-symbols-outlined text-[20px]">close</span></button>
@@ -559,7 +559,7 @@ function initSchools(root) {
         <p class="font-body-regular text-[14px] text-text-secondary mt-1 mb-space-md">De kan inte skapa klasser förrän de är kopplade till en skola.</p>
         <div class="flex flex-col gap-2">${loose.map(t => `
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-border-subtle first:border-0 pt-2 first:pt-0">
-            <div class="min-w-0"><p class="font-label-md text-[14px] text-text-primary truncate">${who(t)}</p><p class="font-caption-micro text-caption-micro text-text-tertiary truncate">${esc(t.email)}${t.school ? ` · angav ${esc(t.school)}` : ''}</p></div>
+            <div class="min-w-0"><p class="font-label-md text-[14px] text-text-primary truncate">${who(t)}</p><p class="font-caption-micro text-caption-micro text-text-tertiary truncate">${esc(t.email)}${t.school ? `, angav ${esc(t.school)}` : ''}</p></div>
             <div class="flex gap-2 shrink-0">
               <select data-assign-select="${t.id}" class="px-3 py-2 rounded-xl border border-border-subtle bg-surface-card font-body-regular text-[14px]" ${schools.length ? '' : 'disabled'}>
                 ${schools.length ? schools.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('') : '<option>Skapa en skola först</option>'}
@@ -598,7 +598,7 @@ function initSchools(root) {
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-lg">
         <div>
           <h2 class="font-headline-1 text-headline-1 text-text-primary">${esc(s.name)}</h2>
-          <p class="font-body-regular text-body-regular text-text-secondary mt-1">${esc(s.city || 'Ingen ort angiven')} · Skapad ${fmtDate(s.created_at)}</p>
+          <p class="font-body-regular text-body-regular text-text-secondary mt-1">${esc(s.city || 'Ingen ort angiven')}, skapad ${fmtDate(s.created_at)}</p>
         </div>
         <button type="button" data-delete-school class="${btnQuiet} self-start md:self-auto hover:!bg-[#FEF2F2] hover:border-[#FCA5A5] !text-critical-danger"><span class="material-symbols-outlined text-[18px]">delete</span>Ta bort skolan</button>
       </div>
@@ -613,7 +613,7 @@ function initSchools(root) {
         ${s.teachers.length ? s.teachers.map(t => `
           <div class="flex items-center justify-between gap-3 py-3 border-t border-border-subtle first:border-0">
             <div class="flex items-center gap-3 min-w-0"><div class="w-8 h-8 shrink-0 rounded-full bg-positive-wash text-secondary flex items-center justify-center font-label-md text-[12px]">${initials(t.name || t.email)}</div>
-              <div class="min-w-0"><p class="font-label-md text-[14px] text-text-primary truncate">${who(t)}</p><p class="font-caption-micro text-caption-micro text-text-tertiary truncate">${esc(t.email)} · ${s.classes.filter(c => c.teacher_id === t.id).map(c => esc(c.name)).join(', ') || 'inga klasser än'}</p></div></div>
+              <div class="min-w-0"><p class="font-label-md text-[14px] text-text-primary truncate">${who(t)}</p><p class="font-caption-micro text-caption-micro text-text-tertiary truncate">${esc(t.email)}: ${s.classes.filter(c => c.teacher_id === t.id).map(c => esc(c.name)).join(', ') || 'inga klasser än'}</p></div></div>
             <button type="button" data-unlink="${t.id}" class="font-label-md text-[13px] text-text-secondary hover:text-critical-danger">Koppla bort</button>
           </div>`).join('') : '<p class="py-3 font-body-regular text-[14px] text-text-tertiary">Inga lärare kopplade än.</p>'}
         ${free.length ? `<div class="flex flex-col sm:flex-row gap-2 py-3 border-t border-border-subtle">
@@ -625,7 +625,7 @@ function initSchools(root) {
       ${s.classes.length ? `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${s.classes.map(c => `
         <button type="button" data-class="${c.id}" class="text-left ${card} p-space-lg hover:shadow-md hover:ring-2 hover:ring-primary-fixed transition-all flex flex-col gap-space-sm">
           <div class="flex items-center justify-between gap-2"><h3 class="font-headline-3 text-headline-3 text-text-primary">${esc(c.name)}</h3><span class="px-2 py-0.5 rounded-lg bg-surface-subdued font-label-md text-[12px] text-text-secondary tracking-wider">${esc(c.join_code)}</span></div>
-          <p class="font-body-regular text-[14px] text-text-secondary">${who(c.teacher)} · ${c.students} elever</p>
+          <p class="font-body-regular text-[14px] text-text-secondary">${who(c.teacher)}, ${c.students} elever</p>
           <div class="flex flex-col gap-1.5 mt-1"><div class="flex justify-between font-caption-micro text-caption-micro text-text-tertiary"><span>Progress</span><span>${c.progress}%</span></div>${bar(c.progress)}</div>
         </button>`).join('')}</div>` : `<div class="${card} p-space-lg"><p class="font-body-regular text-[14px] text-text-tertiary">Inga klasser än. Lärarna skapar sina klasser själva i lärarvyn.</p></div>`}`;
     root.querySelector('[data-crumb="0"]').addEventListener('click', () => go());
@@ -663,7 +663,7 @@ function initSchools(root) {
       ${crumbs(['Skolor', s.name, c.name])}
       <div class="mb-space-lg">
         <h2 class="font-headline-1 text-headline-1 text-text-primary">${esc(c.name)}</h2>
-        <p class="font-body-regular text-body-regular text-text-secondary mt-1">${esc(s.name)} · Lärare: ${who(c.teacher)} · Klasskod <strong class="tracking-wider">${esc(c.join_code)}</strong></p>
+        <p class="font-body-regular text-body-regular text-text-secondary mt-1">${esc(s.name)}, lärare: ${who(c.teacher)}, klasskod <strong class="tracking-wider">${esc(c.join_code)}</strong></p>
       </div>
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         ${tile('school', rows.length, 'Elever')}
@@ -745,8 +745,8 @@ function initDemoRequests(root) {
                 <span class="px-2.5 py-0.5 rounded-full font-caption-micro text-caption-micro font-semibold ${sc}">${sl}</span>
                 <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-caption-micro text-caption-micro font-semibold bg-bg-root text-text-secondary border border-border-subtle"><span class="material-symbols-outlined text-[14px]">${KIND[kindOf(r)][1]}</span>${KIND[kindOf(r)][0]}</span>
               </div>
-              <p class="font-body-regular text-[14px] text-text-secondary mt-1"><span class="material-symbols-outlined text-[16px]" style="vertical-align:-3px">school</span> ${esc(r.school)}${r.city ? `, ${esc(r.city)}` : ''}${r.role ? ` · ${esc(r.role)}` : ''}</p>
-              <p class="font-body-regular text-[14px] mt-1"><a class="text-primary-container font-semibold " href="mailto:${esc(r.email)}?subject=${subject}&body=${bodyTxt}">${esc(r.email)}</a>${r.phone ? ` · <a class="text-text-primary " href="tel:${esc(r.phone.replace(/[^0-9+]/g, ''))}">${esc(r.phone)}</a>` : ''}</p>
+              <p class="font-body-regular text-[14px] text-text-secondary mt-1"><span class="material-symbols-outlined text-[16px]" style="vertical-align:-3px">school</span> ${esc(r.school)}${r.city ? `, ${esc(r.city)}` : ''}${r.role ? `, ${esc(r.role)}` : ''}</p>
+              <p class="font-body-regular text-[14px] mt-1"><a class="text-primary-container font-semibold " href="mailto:${esc(r.email)}?subject=${subject}&body=${bodyTxt}">${esc(r.email)}</a>${r.phone ? `, <a class="text-text-primary " href="tel:${esc(r.phone.replace(/[^0-9+]/g, ''))}">${esc(r.phone)}</a>` : ''}</p>
             </div>
             <p class="font-caption-micro text-caption-micro text-text-tertiary shrink-0">${fmtDateTime(r.created_at)}</p>
           </div>
@@ -806,7 +806,7 @@ function initPackages(root) {
           <div class="flex flex-col md:flex-row md:items-start justify-between gap-space-md">
             <div class="min-w-0">
               <h2 class="font-headline-2 text-headline-2 text-text-primary">${esc(p.title)}</h2>
-              <p class="font-caption-micro text-caption-micro text-text-tertiary mt-1">${p.lessons.length} elevlektioner · id ${esc(p.id)}</p>
+              <p class="font-caption-micro text-caption-micro text-text-tertiary mt-1">${p.lessons.length} elevlektioner, id ${esc(p.id)}</p>
             </div>
             <div class="flex flex-wrap gap-2 shrink-0">
               <label class="${btnPrimary}"><span class="material-symbols-outlined text-[18px]">upload_file</span>${p.file ? 'Byt PDF' : 'Ladda upp PDF'}
@@ -817,7 +817,7 @@ function initPackages(root) {
           <div class="flex items-center gap-3 rounded-xl px-space-md py-3 ${p.file ? 'bg-positive-wash' : 'bg-[#FEF3C7]'}">
             <span class="material-symbols-outlined text-[22px] ${p.file ? 'text-secondary' : 'text-[#B45309]'}">${p.file ? 'picture_as_pdf' : 'hourglass_empty'}</span>
             <p class="font-body-regular text-[14px] text-text-primary">${p.file
-              ? `<strong>${esc(p.teacher_file)}</strong> · ${size(p.file.size)} · uppladdad ${fmtDateTime(p.file.updated_at)}`
+              ? `<strong>${esc(p.teacher_file)}</strong>, ${size(p.file.size)}, uppladdad ${fmtDateTime(p.file.updated_at)}`
               : 'Ingen fil uppladdad – lärarna får platshållar-PDF:en (”Här kommer det att komma en lektion …”).'}</p>
           </div>
           ${p.lessons.length ? `<div class="flex flex-wrap gap-2">${p.lessons.map(l => `<span class="px-3 py-1 rounded-full bg-surface-subdued font-caption-micro text-caption-micro text-text-secondary">${esc(l.title)}</span>`).join('')}</div>` : ''}
@@ -1053,7 +1053,7 @@ function initMail(root) {
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg items-start">
         <form class="${card} p-space-lg md:p-space-xl flex flex-col gap-space-md" data-editor novalidate>
           <div>
-            <p class="font-label-md text-label-md text-primary-deep">${esc(lib.find(t => t.id === state.tpl).title)} · ${a.label}</p>
+            <p class="font-label-md text-label-md text-primary-deep">${esc(lib.find(t => t.id === state.tpl).title)}: ${a.label}</p>
             <h2 class="font-headline-2 text-headline-2 text-text-primary mt-1">Ändra mejlet</h2>
             <p class="font-body-regular text-[14px] text-text-secondary mt-1"><strong>{förnamn}</strong>${state.aud === 'teacher' ? ' och <strong>{klass}</strong>' : ''} fylls i för varje mottagare. Ändringarna syns direkt i förhandsvisningen.</p>
           </div>
