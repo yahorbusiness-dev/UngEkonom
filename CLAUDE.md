@@ -69,7 +69,7 @@ deletes rows older than 12 months (`integritetspolicy.html#engagera`).
 - Tables `schools`, `school_teachers` (admin links an approved teacher to a school),
   `classes` (teacher-owned, unique `join_code`), `class_members`, `lesson_packages`;
   `lessons.package_id` marks a package's student lessons (first package:
-  `test-lektion` with lessons `barnbyar-1..5`). See `supabase/migrations/`.
+  `test-lektion`, titled "Kom igång med privatekonomi", with lessons `klass-vardagsekonomi`, `klass-lan` and `klass-fonder`). See `supabase/migrations/`.
 - Teachers create classes via RPC `create_class(name, code?, max_students=30, logo)` (code empty =
   random `PREFIX-XXXXXX`; own codes 6–16 chars A–Z/0–9/-) and change them later with
   `update_class(...)` ("Inställningar" on the class). Students join via `join_class(code)`, which
@@ -109,8 +109,8 @@ deletes rows older than 12 months (`integritetspolicy.html#engagera`).
   private Storage bucket `teacher-files` if uploaded, else a generated placeholder PDF.
   Admin panel → Lektionspaket uploads/replaces that PDF (`upload_teacher_file` in the `admin` function,
   stored as `<package id>.pdf`).
-- Package lessons `barnbyar-1..5` have draft content (3 steps + 3 quiz questions each), see
-  `supabase/migrations/20261122_test_lektion_content.sql`. Teachers can read students' progress only
+- The package has 3 finished lessons of 5 slots. The dashboard's "Fler lektioner" is a separate list: the first lesson of each
+  subject (`OPEN_LESSONS_PER_CATEGORY`), open to every student, also without a class. Teachers can read students' progress only
   for package lessons (RLS).
 
 ## Säkerhet
