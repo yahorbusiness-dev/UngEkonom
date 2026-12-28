@@ -1063,7 +1063,7 @@ function initMail(root) {
               ${f.rows ? `<textarea name="${f.key}" rows="${f.rows}" class="${input}">${esc(d[f.key])}</textarea>` : `<input name="${f.key}" type="text" value="${esc(d[f.key])}" class="${input}"/>`}
               ${f.hint ? `<span class="font-caption-micro text-caption-micro text-text-tertiary">${f.hint}</span>` : ''}
             </label>`).join('')}
-          <p class="font-caption-micro text-caption-micro text-text-tertiary">Knappen leder till ${esc(MAIL_TEMPLATES[state.tpl].link)}.${state.aud === 'teacher' ? ' Har läraren flera klasser, eller ingen, blir {klass} ”dina elever”.' : ''}</p>
+          <p class="font-caption-micro text-caption-micro text-text-tertiary">Knappen leder till ${esc(MAIL_TEMPLATES[state.tpl].link)}.${state.aud === 'teacher' ? ' Har läraren flera klasser eller ingen, blir {klass} ”dina elever”.' : ''}</p>
           <div class="flex flex-wrap gap-2">
             <button type="button" data-save class="${btnQuiet}"><span class="material-symbols-outlined text-[18px]">save</span>Spara utkast</button>
             <button type="button" data-reset class="${btnQuiet}"><span class="material-symbols-outlined text-[18px]">restart_alt</span>Återställ</button>
@@ -1301,7 +1301,7 @@ function initMailV1(root) {
             : `<input name="${f.key}" type="text" value="${esc(d[f.key])}" class="${input}"/>`}
           ${f.hint ? `<span class="font-caption-micro text-caption-micro text-text-tertiary">${f.hint}</span>` : ''}
         </label>`).join('')}
-      <p class="font-caption-micro text-caption-micro text-text-tertiary">Knappen leder till ${esc(MAIL_TEMPLATES[state.kind].link)}. ${state.kind === 'teacher' ? 'Har läraren flera klasser, eller ingen, blir {klass} ”dina elever”.' : ''}</p>
+      <p class="font-caption-micro text-caption-micro text-text-tertiary">Knappen leder till ${esc(MAIL_TEMPLATES[state.kind].link)}. ${state.kind === 'teacher' ? 'Har läraren flera klasser eller ingen, blir {klass} ”dina elever”.' : ''}</p>
       <div class="flex flex-wrap gap-2">
         <button type="submit" class="${btnPrimary}"><span class="material-symbols-outlined text-[18px]">save</span>Spara utkast</button>
         <button type="button" data-reset class="${btnQuiet}"><span class="material-symbols-outlined text-[18px]">restart_alt</span>Återställ</button>

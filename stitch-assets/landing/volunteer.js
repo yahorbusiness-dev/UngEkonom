@@ -46,7 +46,7 @@
     });
     sending(false); lbl.textContent = 'Skicka anmälan';
     if (error) {
-      formErr.textContent = error.code === 'P0001' && error.message ? error.message : 'Det gick inte att skicka just nu. Försök igen, eller mejla hej@ungekonom.se.';
+      formErr.textContent = error.code === 'P0001' && error.message ? error.message : 'Det gick inte att skicka just nu. Försök igen eller mejla hej@ungekonom.se.';
       formErr.hidden = false;
       return;
     }

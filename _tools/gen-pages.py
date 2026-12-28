@@ -107,7 +107,7 @@ page('var-vision.html', 'Vår vision – UngEkonom',
     </div>
   </section>
 
-{cta('Var med', 'Nästa kapitel skriver vi tillsammans', 'Vill du vara med och bygga UngEkonom, eller har du en idé om hur fler unga kan lära sig om pengar? Hör av dig',
+{cta('Var med', 'Nästa kapitel skriver vi tillsammans', 'Vill du vara med och bygga UngEkonom eller har du en idé om hur fler unga kan lära sig om pengar? Hör av dig',
  '<a class="btn btn-primary" href="engagera-dig.html"><span class="icon" aria-hidden="true">volunteer_activism</span>Engagera dig<span class="icon" aria-hidden="true">arrow_forward</span></a>' + NL + '<a class="btn btn-ghost" href="kontakt.html"><span class="icon" aria-hidden="true">mail</span>Kontakta oss</a>')}
 ''')
 
@@ -263,7 +263,7 @@ faqs = [
  ('vem', 'Vem kan använda UngEkonom?', '<p>Plattformen är gjord för gymnasieelever, men innehållet passar alla som vill lära sig grunderna i privatekonomi och sparande.</p><p>Lärare får en egen lärarvy med ett färdigt lektionspaket, en klasskod och elevernas framsteg. Läs mer på sidan <a href="for-larare.html">För lärare</a>.</p>'),
  ('forkunskaper', 'Behöver jag några förkunskaper?', '<p>Nej. Lektionerna börjar från grunden och bygger stegvis vidare på dina kunskaper. Med hjälp av quiz kan du testa vad du har lärt dig innan du går vidare till nästa avsnitt.</p>'),
  ('konto', 'Hur skapar jag ett konto?', '<p>Klicka på <a href="auth.html?mode=register">Skapa konto som elev</a> högst upp på sidan, ange din e-postadress och välj ett lösenord. Sedan är du igång på mindre än 1 minut.</p>'),
- ('skola', 'Kan min skola samarbeta med UngEkonom?', '<p>Ja. Plattformen ingår, med lektionspaketet för eleverna och lärarvyn där lärarna följer klassen. <a href="kontakt.html">Ta kontakt med oss</a> så berättar vi mer, eller <a href="demo-gymnasiet.html">boka en demo för gymnasiet</a> direkt.</p>'),
+ ('skola', 'Kan min skola samarbeta med UngEkonom?', '<p>Ja. Plattformen ingår, med lektionspaketet för eleverna och lärarvyn där lärarna följer klassen. <a href="kontakt.html">Ta kontakt med oss</a> så berättar vi mer eller <a href="demo-gymnasiet.html">boka en demo för gymnasiet</a> direkt.</p>'),
  ('kontakt', 'Vad gör jag om jag inte hittar svaret?', '<p>Kontakta oss gärna, så hjälper vi dig. Besök vår <a href="kontakt.html">kontaktsida</a> för att se alla sätt att komma i kontakt med oss.</p>'),
 ]
 faq_html = '\n'.join(f'''        <details id="fraga-{i}"><summary><h3>{q}</h3><span class="pm" aria-hidden="true"><span class="icon">add</span></span></summary><div class="ans"><div>{a}</div></div></details>''' for i, q, a in faqs)
@@ -398,7 +398,7 @@ page('for-elever.html', 'För elever – UngEkonom',
       <div class="cards" data-stagger>
         {ic_card('schedule', 'Korta lektioner', 'Varje lektion handlar om en sak i taget. Inga långa föreläsningar.')}
         {ic_card('bolt', 'XP och streak', 'Varje avklarad lektion ger XP och håller din streak vid liv. Quizet visar att du faktiskt har förstått.', 'amber')}
-        {ic_card('route', 'I din egen takt', 'Börja med grunderna, eller hoppa direkt till aktier och värdering om du redan kan det enklare.', 'green')}
+        {ic_card('route', 'I din egen takt', 'Börja med grunderna eller hoppa direkt till aktier och värdering om du redan kan det enklare.', 'green')}
       </div>
     </div>
   </section>
@@ -650,7 +650,7 @@ page('integritetspolicy.html', 'Integritetspolicy – UngEkonom',
   </section>
 ''')
 s2 = open('engagera-dig.html').read()
-s2 = s2.replace('<script defer src="stitch-assets/landing/pages.js', '<script defer src="stitch-assets/vendor/supabase-js-2.45.4/supabase.min.js"></script>\n<script defer src="stitch-assets/landing/volunteer.js?v=2"></script>\n<script defer src="stitch-assets/landing/pages.js', 1)
+s2 = s2.replace('<script defer src="stitch-assets/landing/pages.js', '<script defer src="stitch-assets/vendor/supabase-js-2.45.4/supabase.min.js"></script>\n<script defer src="stitch-assets/landing/volunteer.js?v=3"></script>\n<script defer src="stitch-assets/landing/pages.js', 1)
 open('engagera-dig.html', 'w').write(s2)
 print('ok2')
 
@@ -719,7 +719,7 @@ page('demo.html', 'Begär demo – UngEkonom',
 '''.replace('<script defer src="stitch-assets/landing/pages.js', '<script defer src="stitch-assets/landing/pages.js'))
 # Supabase-skript bara på demosidan
 s = open('demo.html').read()
-s = s.replace('<script defer src="stitch-assets/landing/pages.js', '<script defer src="stitch-assets/vendor/supabase-js-2.45.4/supabase.min.js"></script>\n<script defer src="stitch-assets/landing/demo-quiz.js?v=1"></script>\n<script defer src="stitch-assets/landing/pages.js', 1)
+s = s.replace('<script defer src="stitch-assets/landing/pages.js', '<script defer src="stitch-assets/vendor/supabase-js-2.45.4/supabase.min.js"></script>\n<script defer src="stitch-assets/landing/demo-quiz.js?v=2"></script>\n<script defer src="stitch-assets/landing/pages.js', 1)
 open('demo.html', 'w').write(s)
 
 # ---------------- Demo för gymnasiet ----------------
@@ -785,6 +785,6 @@ page('demo-gymnasiet.html', 'Demo för gymnasiet – UngEkonom',
   </section>
 """)
 s = open('demo-gymnasiet.html').read()
-s = s.replace('<script defer src="stitch-assets/landing/pages.js', '<script defer src="stitch-assets/vendor/supabase-js-2.45.4/supabase.min.js"></script>\n<script defer src="stitch-assets/landing/demo-quiz.js?v=1"></script>\n<script defer src="stitch-assets/landing/pages.js', 1)
+s = s.replace('<script defer src="stitch-assets/landing/pages.js', '<script defer src="stitch-assets/vendor/supabase-js-2.45.4/supabase.min.js"></script>\n<script defer src="stitch-assets/landing/demo-quiz.js?v=2"></script>\n<script defer src="stitch-assets/landing/pages.js', 1)
 open('demo-gymnasiet.html', 'w').write(s)
 print('ok3')
