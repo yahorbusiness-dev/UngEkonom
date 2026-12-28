@@ -1,0 +1,21 @@
+/* Skelettladdning, delas av oversikt.html och lektion.html: .sk är ett grått fält där text eller ikoner
+   kommer. Skelettet ligger i sidans HTML i ett element med data-skeleton och ersätts av app.js. */
+.sk{display:inline-block;max-width:100%;height:.72em;border-radius:6px;vertical-align:baseline;background:#E2E8F0 linear-gradient(100deg,#E2E8F0 35%,#F1F5F9 50%,#E2E8F0 65%) 0 0/200vw 100% fixed}
+.sk-num{width:36px;height:36px;border-radius:10px;flex:none}
+.sk-pill{width:60px;height:26px;border-radius:999px;flex:none}
+/* Sidhuvudet: siffrorna är grå tills de riktiga finns, och menyval som kan bytas ut syns inte än */
+body:has([data-skeleton]) #hdr-actions>*{color:transparent!important;background:#E2E8F0!important}
+body:has([data-skeleton]) #hdr-actions>* *{color:transparent!important}
+body:has([data-skeleton]) [data-nav-static]{display:none}
+body:has([data-skeleton]) [data-courses-back]{visibility:hidden}
+/* Lektionen */
+[data-skeleton]{pointer-events:none;user-select:none}
+.sk-lines{display:flex;flex-direction:column;gap:14px}
+.sk-lines .sk{height:11px}
+.sk-box{padding:18px 16px;border-radius:12px;background:#F3F4F6}
+.sk-dot{width:10px;height:10px;border-radius:50%}
+.sk-btn-next{width:104px;height:48px;border-radius:12px}
+@media(prefers-reduced-motion:no-preference){
+  .sk{animation:skShine 1.6s linear infinite}
+  @keyframes skShine{from{background-position:200vw 0}to{background-position:0 0}}
+}

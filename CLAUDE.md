@@ -89,6 +89,7 @@ deletes rows older than 12 months (`integritetspolicy.html#engagera`).
   template, saved only in the browser's localStorage (`ue-budget-<user id>`).
 - While `oversikt.html` loads it shows a skeleton (`.d-sk`/`.sk`, grey fields in the real cards and grid), written straight into
   the HTML and replaced by `renderDashboard`. Change it together with the dashboard's layout so nothing jumps when data arrives.
+  `lektion.html` has its own skeleton the same way; the shared grey style is `stitch-assets/skeleton.css` (`.sk`, `[data-skeleton]`).
   The first visit each day keeps it 0.5 s longer (`SKELETON_EXTRA_MS`, date in localStorage `ue-besok-<user id>`).
 - The student's profile is the header's account menu (`renderAccountMenu`): title, progress bar, XP left to the next level and an
   expandable list of all 10 levels (`XP_LEVELS`, `levelMenuHtml` in `stitch-assets/app.js`; styles in `stitch-assets/profile-menu.css`).
