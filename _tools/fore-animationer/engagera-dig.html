@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="sv" class="no-js">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Engagera dig – UngEkonom</title>
+<meta name="description" content="Engagera dig i UngEkonom: bygg erfarenhet, testa dina styrkor och hjälp fler ungdomar att få koll på sin ekonomi. Fyll i intresseanmälan."/>
+<link rel="icon" href="stitch-assets/app-icon.svg" type="image/svg+xml"/>
+<link rel="stylesheet" href="stitch-assets/fonts.css"/>
+<link rel="stylesheet" href="stitch-assets/landing/landing.css?v=47"/>
+<link rel="stylesheet" href="stitch-assets/landing/pages.css?v=21"/>
+<script src="stitch-assets/vendor/lenis.min.js"></script>
+<script defer src="stitch-assets/vendor/supabase-js-2.45.4/supabase.min.js"></script>
+<script defer src="stitch-assets/landing/volunteer.js?v=2"></script>
+<script defer src="stitch-assets/landing/pages.js?v=11"></script>
+</head>
+<body data-theme="ungekonom">
+<div class="progress" aria-hidden="true"></div>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="UngEkonom, till startsidan"><svg viewBox="170 280 690 460" aria-hidden="true"><defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset=".5" stop-color="#2563EB"/><stop offset="1" stop-color="#1E40AF"/></linearGradient></defs><path d="M187,297H320V545A62,64 0 0 0 444,545V462A158,165 0 0 1 602,297H838L773,408H622A67,67 0 0 0 555,475V545A184,176 0 0 1 187,545Z" fill="url(#bm)"/><path d="M458,720A207,207 0 0 0 578,545V523A65,65 0 0 1 643,458H815L752,560H632A25,25 0 0 0 632,610H837L772,720Z" fill="url(#bm)"/></svg><span>UngEkonom</span></a>
+    <nav class="nav" aria-label="Huvudmeny">
+      <a href="index.html#caset">Problemet</a>
+      <a href="index.html#plattformen">Plattformen</a>
+      <a href="var-vision.html">Om oss</a>
+      <a href="kurser.html">Lektioner</a>
+    </nav>
+    <div class="hdr-right">
+      <a class="btn btn-ghost hdr-student" href="auth.html?mode=register"><span class="icon" aria-hidden="true">school</span><span>Skapa konto<span class="hdr-lg"> som elev</span></span></a>
+      <a class="btn btn-primary" href="for-larare.html"><span class="icon hdr-lg-i" aria-hidden="true">co_present</span><span>Jag är lärare</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="page-hero" aria-labelledby="page-title">
+    <svg class="hero-mark" viewBox="170 280 690 460" aria-hidden="true"><defs><linearGradient id="hm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DBE1FF"/><stop offset=".6" stop-color="#EFF6FF"/><stop offset="1" stop-color="#ECFDF5"/></linearGradient></defs><path d="M187,297H320V545A62,64 0 0 0 444,545V462A158,165 0 0 1 602,297H838L773,408H622A67,67 0 0 0 555,475V545A184,176 0 0 1 187,545Z"/><path d="M458,720A207,207 0 0 0 578,545V523A65,65 0 0 1 643,458H815L752,560H632A25,25 0 0 0 632,610H837L772,720Z"/></svg>
+    <div class="wrap">
+      <div class="sec-head">
+        <a class="crumb" href="index.html"><span class="icon" aria-hidden="true">arrow_back</span>Till startsidan</a>
+        <h1 class="h1 split" id="page-title">Engagera dig i UngEkonom</h1>
+        <p class="lead" data-reveal>Är du ung och vill engagera dig i UngEkonom? Här kan du välja vad du vill vara med och göra</p>
+        <div class="hero-actions" data-reveal>
+          <a class="btn btn-primary" href="#anmalan"><span class="icon" aria-hidden="true">edit_note</span>Fyll i intresseanmälan<span class="icon" aria-hidden="true">arrow_downward</span></a>
+          <a class="btn btn-ghost" href="#omraden">Se vad du kan göra</a>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="ut-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2 split" id="ut-title">Vad får du ut av det?</h2>
+      </div>
+      <div class="cards" data-stagger>
+        <article class="card"><span class="ic "><span class="icon" aria-hidden="true">groups</span></span><h3>Nätverk</h3><p>Lär känna motiverade unga, grundarteamet, lärare och gäster från näringslivet på våra event.</p></article>
+        <article class="card"><span class="ic green"><span class="icon" aria-hidden="true">description</span></span><h3>Ett starkare cv</h3><p>Ta riktigt ansvar från start, erfarenhet som sticker ut när du söker jobb, praktik eller utbildning.</p></article>
+        <article class="card"><span class="ic amber"><span class="icon" aria-hidden="true">trending_up</span></span><h3>Personlig utveckling</h3><p>Testa nya färdigheter, tala inför publik och led projekt i en stöttande miljö.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight alt" id="omraden" aria-labelledby="omr-title">
+    <div class="wrap">
+      <div class="sec-head center">
+        <h2 class="h2 split" id="omr-title">Hur kan jag engagera mig?</h2>
+        <p class="lead" data-reveal>Välj ett eller flera områden som låter roligt. Du behöver inte vara expert, bara nyfiken</p>
+      </div>
+      <div class="chips" data-stagger style="justify-content:center">
+        <span class="chip"><span class="icon" aria-hidden="true">account_balance</span>Ekonomi och finans</span><span class="chip"><span class="icon" aria-hidden="true">campaign</span>Kommunikation och sociala medier</span><span class="chip"><span class="icon" aria-hidden="true">insights</span>Marknadsföring</span><span class="chip"><span class="icon" aria-hidden="true">handshake</span>Försäljning och partnerskap</span><span class="chip"><span class="icon" aria-hidden="true">event</span>Event och projektledning</span><span class="chip"><span class="icon" aria-hidden="true">code</span>Webb och utveckling</span><span class="chip"><span class="icon" aria-hidden="true">palette</span>UX/UI och design</span><span class="chip"><span class="icon" aria-hidden="true">photo_camera</span>Foto och video</span><span class="chip"><span class="icon" aria-hidden="true">menu_book</span>Innehåll och utbildningsmaterial</span><span class="chip"><span class="icon" aria-hidden="true">query_stats</span>Research och analys</span><span class="chip"><span class="icon" aria-hidden="true">rocket_launch</span>Entreprenörskap och affärsutveckling</span><span class="chip"><span class="icon" aria-hidden="true">sports_esports</span>Spelutveckling</span><span class="chip"><span class="icon" aria-hidden="true">lightbulb</span>Annat, din egen idé</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="fun-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2 split" id="fun-title">Så fungerar det</h2>
+      </div>
+      <ol class="steps" data-stagger>
+        <li><span class="n">1</span><h3>Fyll i intresseanmälan</h3><p>Berätta kort om dig själv och vad du vill göra.</p></li>
+        <li><span class="n">2</span><h3>Vi bokar ett samtal</h3><p>Vi lär känna dig och berättar mer om rollen.</p></li>
+        <li><span class="n">3</span><h3>Kom igång</h3><p>Du får introduktion, stöd och ditt första uppdrag.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section tight" id="anmalan" aria-labelledby="anm-title">
+    <div class="wrap vol-wrap">
+      <div class="sec-head center">
+        <h2 class="h2 split" id="anm-title">Berätta lite om dig</h2>
+        <p class="lead" data-reveal>Det tar några minuter. Vi går igenom ditt svar och hör av oss om vi ser en möjlighet att matcha dina intressen och erfarenheter med något inom UngEkonom</p>
+      </div>
+      <form class="demo-form vol-form" data-vol-form novalidate data-reveal>
+        <div data-form-body>
+          <fieldset class="qset" aria-describedby="areas-err">
+            <legend>Vad skulle du helst vilja arbeta med? <span class="opt">Välj ett eller flera</span></legend>
+            <div class="opts">
+              <label class="opt-box"><input type="checkbox" name="areas" value="Ekonomi och finans"/><span><span class="icon" aria-hidden="true">account_balance</span>Ekonomi och finans</span></label>
+                      <label class="opt-box"><input type="checkbox" name="areas" value="Kommunikation och sociala medier"/><span><span class="icon" aria-hidden="true">campaign</span>Kommunikation och sociala medier</span></label>
+                      <label class="opt-box"><input type="checkbox" name="areas" value="Marknadsföring"/><span><span class="icon" aria-hidden="true">insights</span>Marknadsföring</span></label>
+                      <label class="opt-box"><input type="checkbox" name="areas" value="Försäljning och partnerskap"/><span><span class="icon" aria-hidden="true">handshake</span>Försäljning och partnerskap</span></label>
+                      <label class="opt-box"><input type="checkbox" name="areas" value="Event och projektledning"/><span><span class="icon" aria-hidden="true">event</span>Event och projektledning</span></label>
+                      <label class="opt-box"><input type="checkbox" name="areas" value="Webb och utveckling"/><span><span class="icon" aria-hidden="true">code</span>Webb och utveckling</span></label>
+                      <label class="opt-box"><input type="checkbox" name="areas" value="UX/UI och design"/><span><span class="icon" aria-hidden="true">palette</span>UX/UI och design</span></label>
+                      <label class="opt-box"><input type="checkbox" name="areas" value="Foto och video"/><span><span class="icon" aria-hidden="true">photo_camera</span>Foto och video</span></label>
+                      <label class="opt-box"><input type="checkbox" name="areas" value="Innehåll och utbildningsmaterial"/><span><span class="icon" aria-hidden="true">menu_book</span>Innehåll och utbildningsmaterial</span></label>
+                      <label class="opt-box"><input type="checkbox" name="areas" value="Research och analys"/><span><span class="icon" aria-hidden="true">query_stats</span>Research och analys</span></label>
+                      <label class="opt-box"><input type="checkbox" name="areas" value="Entreprenörskap och affärsutveckling"/><span><span class="icon" aria-hidden="true">rocket_launch</span>Entreprenörskap och affärsutveckling</span></label>
+                      <label class="opt-box"><input type="checkbox" name="areas" value="Spelutveckling"/><span><span class="icon" aria-hidden="true">sports_esports</span>Spelutveckling</span></label>
+                      <label class="opt-box"><input type="checkbox" name="areas" value="Annat"/><span><span class="icon" aria-hidden="true">lightbulb</span>Annat</span></label>
+            </div>
+            <small class="err" id="areas-err" role="alert"></small>
+          </fieldset>
+          <div class="field">
+            <label for="experience">Har du tidigare erfarenhet av något som kan vara relevant? <span class="opt">(valfritt)</span></label>
+            <textarea id="experience" name="experience" rows="3" maxlength="2000" placeholder="Till exempel skolprojekt, jobb, föreningar eller något du har byggt"></textarea>
+          </div>
+          <fieldset class="qset" aria-describedby="time-err">
+            <legend>Hur mycket tid skulle du ungefär vilja lägga på UngEkonom?</legend>
+            <div class="opts two">
+              <label class="opt-box"><input type="radio" name="time" value="Några timmar i månaden"/><span>Några timmar i månaden</span></label>
+                      <label class="opt-box"><input type="radio" name="time" value="1–3 timmar i veckan"/><span>1–3 timmar i veckan</span></label>
+                      <label class="opt-box"><input type="radio" name="time" value="3–5 timmar i veckan"/><span>3–5 timmar i veckan</span></label>
+                      <label class="opt-box"><input type="radio" name="time" value="5+ timmar i veckan"/><span>5+ timmar i veckan</span></label>
+            </div>
+            <small class="err" id="time-err" role="alert"></small>
+          </fieldset>
+          <fieldset class="qset" aria-describedby="events-err">
+            <legend>Skulle du vara intresserad av att delta i framtida events och aktiviteter?</legend>
+            <div class="opts three">
+              <label class="opt-box"><input type="radio" name="events" value="Ja"/><span>Ja</span></label>
+                      <label class="opt-box"><input type="radio" name="events" value="Nej"/><span>Nej</span></label>
+                      <label class="opt-box"><input type="radio" name="events" value="Kanske"/><span>Kanske</span></label>
+            </div>
+            <small class="err" id="events-err" role="alert"></small>
+          </fieldset>
+          <div class="field">
+            <label for="message">Är det något annat du vill berätta för oss? <span class="opt">(valfritt)</span></label>
+            <textarea id="message" name="message" rows="3" maxlength="2000"></textarea>
+          </div>
+          <div class="row3">
+          <div class="field">
+            <label for="name">Vad heter du?</label>
+            <input id="name" name="name" type="text" required autocomplete="name" placeholder="Förnamn Efternamn" aria-describedby="name-err"/>
+            <small class="err" id="name-err" role="alert"></small>
+          </div>
+          <div class="field">
+            <label for="age">Hur gammal är du?</label>
+            <input id="age" name="age" type="number" required placeholder="17" aria-describedby="age-err" inputmode="numeric" min="13" max="99"/>
+            <small class="err" id="age-err" role="alert"></small>
+          </div>
+          </div>
+          <div class="field">
+            <label for="email">E-post</label>
+            <input id="email" name="email" type="email" required autocomplete="email" placeholder="namn@exempel.se" aria-describedby="email-err"/>
+            <small class="err" id="email-err" role="alert"></small>
+          </div>
+          <label class="consent"><input type="checkbox" name="consent" required aria-describedby="consent-err"/><span>Jag godkänner att UngEkonom sparar mina svar för att kunna kontakta mig om att engagera mig. Läs mer i vår <a href="integritetspolicy.html#engagera">integritetspolicy</a>.</span></label>
+          <small class="err" id="consent-err" role="alert"></small>
+          <p class="form-error" data-form-error role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary submit" data-submit><span class="icon" aria-hidden="true">send</span><span data-submit-label>Skicka anmälan</span></button>
+        </div>
+        <div class="demo-done" data-form-done hidden tabindex="-1">
+          <span class="done-ic" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="dc" cx="26" cy="26" r="24"/><path class="dk" d="M15.5 27.5l7 7 14-15"/></svg></span>
+          <h2 class="h3">Tack för att du vill engagera dig i UngEkonom</h2>
+          <p>Vi går igenom ditt svar och återkommer till <b data-done-email></b> om vi ser en möjlighet att matcha dina intressen och erfarenheter med något inom UngEkonom.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="cta-title">
+    <div class="cta" data-reveal>
+      <canvas aria-hidden="true"></canvas>
+      <h2 class="h2 split" id="cta-title">Representerar du ett företag?</h2>
+      <p class="lead">Är du över 30 år, arbetar i näringslivet eller representerar ett företag? Bli samarbetspartner i stället</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="samarbete.html"><span class="icon" aria-hidden="true">handshake</span>Bli samarbetspartner<span class="icon" aria-hidden="true">arrow_forward</span></a>
+        <a class="btn btn-ghost" href="kontakt.html"><span class="icon" aria-hidden="true">mail</span>Kontakta oss</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="UngEkonom, till startsidan"><svg viewBox="170 280 690 460" aria-hidden="true"><defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset=".5" stop-color="#2563EB"/><stop offset="1" stop-color="#1E40AF"/></linearGradient></defs><path d="M187,297H320V545A62,64 0 0 0 444,545V462A158,165 0 0 1 602,297H838L773,408H622A67,67 0 0 0 555,475V545A184,176 0 0 1 187,545Z" fill="url(#bm)"/><path d="M458,720A207,207 0 0 0 578,545V523A65,65 0 0 1 643,458H815L752,560H632A25,25 0 0 0 632,610H837L772,720Z" fill="url(#bm)"/></svg><span>UngEkonom</span></a>
+        <p>UngEkonom gör privatekonomisk kunskap lätt och tillgänglig för fler med en plattform som är enkel att använda för både elever och lärare</p>
+      </div>
+      <nav aria-label="Lektioner"><h4>Lektioner</h4><ul>
+        <li><a href="kurser.html">Budget</a></li>
+        <li><a href="kurser.html">Sparande</a></li>
+        <li><a href="kurser.html">Aktier och fonder</a></li>
+        <li><a href="for-larare.html">Lektionspaket för lärare</a></li>
+      </ul></nav>
+      <nav aria-label="Sociala medier"><h4>Sociala medier</h4><ul>
+        <li><a href="https://www.linkedin.com/company/ungekonom/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul></nav>
+      <nav aria-label="UngEkonom i skolan"><h4>I skolan</h4><ul>
+        <li><a href="for-elever.html">För elever</a></li>
+        <li><a href="for-larare.html">För lärare</a></li>
+        <li><a href="for-gymnasieskolor.html">För skolor</a></li>
+      </ul></nav>
+      <nav aria-label="Om UngEkonom"><h4>Om oss</h4><ul>
+        <li><a href="var-vision.html">Vår vision</a></li>
+        <li><a href="samarbete.html">Samarbete</a></li>
+        <li><a href="engagera-dig.html" aria-current="page">Engagera dig</a></li>
+        <li><a href="fragor-och-svar.html">Frågor och svar</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul></nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 UngEkonom. All rights reserved.</span>
+      <span><a href="integritetspolicy.html">Integritetspolicy</a><a href="mailto:hej@ungekonom.se">hej@ungekonom.se</a></span>
+    </div>
+    <p class="mega" aria-hidden="true">UngEkonom</p>
+  </div>
+</footer>
+</body>
+</html>

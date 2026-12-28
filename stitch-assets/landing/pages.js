@@ -9,9 +9,9 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-  // Test på Samarbete (html.anim-v2, satt i sidhuvudet): rubriker maskas fram, underrubriker tonar in ur
+  // Undersidorna (html.anim-v2, satt i sidhuvudet; inte startsidan): rubriker maskas fram, underrubriker tonar in ur
   // oskärpa, brödtext tonar in, bilder skalar mjukt och knappar tonar in lite senare (stilar i pages.css)
-  const V2SEL = 'main :is(h1, h2, h3, .lead, .advisor-role, .card-role, p, li, img, .btn, .card-cta, .tlink)';
+  const V2SEL = 'main :is(h1, h2, h3, .lead, .advisor-role, .card-role, p, li, img, .btn, .card-cta, .tlink):not(form *)';
   const V2 = document.documentElement.classList.contains('anim-v2');
   if (V2) {
     window.__ueAnim = true;

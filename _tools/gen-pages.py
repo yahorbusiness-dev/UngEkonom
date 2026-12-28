@@ -30,9 +30,10 @@ def page(file, title, desc, main):
 <link rel="icon" href="stitch-assets/app-icon.svg" type="image/svg+xml"/>
 <link rel="stylesheet" href="stitch-assets/fonts.css"/>
 <link rel="stylesheet" href="stitch-assets/landing/landing.css?v=47"/>
-<link rel="stylesheet" href="stitch-assets/landing/pages.css?v=21"/>
+<link rel="stylesheet" href="stitch-assets/landing/pages.css?v=22"/>
+<script>document.documentElement.classList.add("anim-v2");setTimeout(function(){{if(!window.__ueAnim)document.documentElement.classList.remove("anim-v2")}},3000)</script>
 <script src="stitch-assets/vendor/lenis.min.js"></script>
-<script defer src="stitch-assets/landing/pages.js?v=11"></script>
+<script defer src="stitch-assets/landing/pages.js?v=12"></script>
 </head>
 <body data-theme="ungekonom">
 <div class="progress" aria-hidden="true"></div>
@@ -787,9 +788,3 @@ s = open('demo-gymnasiet.html').read()
 s = s.replace('<script defer src="stitch-assets/landing/pages.js', '<script defer src="stitch-assets/vendor/supabase-js-2.45.4/supabase.min.js"></script>\n<script defer src="stitch-assets/landing/demo-quiz.js?v=1"></script>\n<script defer src="stitch-assets/landing/pages.js', 1)
 open('demo-gymnasiet.html', 'w').write(s)
 print('ok3')
-
-# Test: nya animationer bara på Samarbete (ta bort de här raderna för att gå tillbaka;
-# den tidigare sidan finns sparad i _tools/samarbete-fore-animationer.html)
-s = open('samarbete.html').read()
-s = s.replace('<script src="stitch-assets/vendor/lenis.min.js"></script>', '<script>document.documentElement.classList.add("anim-v2");setTimeout(function(){if(!window.__ueAnim)document.documentElement.classList.remove("anim-v2")},3000)</script>\n<script src="stitch-assets/vendor/lenis.min.js"></script>', 1)
-open('samarbete.html', 'w').write(s)

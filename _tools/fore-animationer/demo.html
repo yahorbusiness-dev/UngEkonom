@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="sv" class="no-js">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Begär demo – UngEkonom</title>
+<meta name="description" content="Begär en demo av UngEkonom för din klass. Svara på tre korta frågor så visar vi lärarvyn och lektionspaketet."/>
+<link rel="icon" href="stitch-assets/app-icon.svg" type="image/svg+xml"/>
+<link rel="stylesheet" href="stitch-assets/fonts.css"/>
+<link rel="stylesheet" href="stitch-assets/landing/landing.css?v=47"/>
+<link rel="stylesheet" href="stitch-assets/landing/pages.css?v=21"/>
+<script src="stitch-assets/vendor/lenis.min.js"></script>
+<script defer src="stitch-assets/vendor/supabase-js-2.45.4/supabase.min.js"></script>
+<script defer src="stitch-assets/landing/demo-quiz.js?v=1"></script>
+<script defer src="stitch-assets/landing/pages.js?v=11"></script>
+</head>
+<body data-theme="ungekonom">
+<div class="progress" aria-hidden="true"></div>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="UngEkonom, till startsidan"><svg viewBox="170 280 690 460" aria-hidden="true"><defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset=".5" stop-color="#2563EB"/><stop offset="1" stop-color="#1E40AF"/></linearGradient></defs><path d="M187,297H320V545A62,64 0 0 0 444,545V462A158,165 0 0 1 602,297H838L773,408H622A67,67 0 0 0 555,475V545A184,176 0 0 1 187,545Z" fill="url(#bm)"/><path d="M458,720A207,207 0 0 0 578,545V523A65,65 0 0 1 643,458H815L752,560H632A25,25 0 0 0 632,610H837L772,720Z" fill="url(#bm)"/></svg><span>UngEkonom</span></a>
+    <nav class="nav" aria-label="Huvudmeny">
+      <a href="index.html#caset">Problemet</a>
+      <a href="index.html#plattformen">Plattformen</a>
+      <a href="var-vision.html">Om oss</a>
+      <a href="kurser.html">Lektioner</a>
+    </nav>
+    <div class="hdr-right">
+      <a class="btn btn-ghost hdr-student" href="auth.html?mode=register"><span class="icon" aria-hidden="true">school</span><span>Skapa konto<span class="hdr-lg"> som elev</span></span></a>
+      <a class="btn btn-primary" href="for-larare.html"><span class="icon hdr-lg-i" aria-hidden="true">co_present</span><span>Jag är lärare</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="page-hero" aria-labelledby="page-title">
+    <div class="wrap demo-grid">
+      <div class="sec-head">
+        <a class="crumb" href="index.html"><span class="icon" aria-hidden="true">arrow_back</span>Till startsidan</a>
+        <h1 class="h1 split" id="page-title">Begär en demo</h1>
+        <p class="lead" data-reveal>Berätta vem du är och vilken skola du arbetar på, så hör vi av oss och visar lärarvyn och lektionspaketet</p>
+        <ul class="checks stack" data-reveal>
+          <li><span class="icon" aria-hidden="true">check_circle</span>Vi går igenom lärarvyn och lektionspaketet</li>
+          <li><span class="icon" aria-hidden="true">check_circle</span>Du får en klasskod att testa med direkt</li>
+          <li><span class="icon" aria-hidden="true">check_circle</span>Vi svarar inom 24 timmar</li>
+        </ul>
+        <p class="small demo-alt" data-reveal><span class="icon" aria-hidden="true">domain</span>Kontaktar du oss för hela skolan? <a href="demo-gymnasiet.html">Boka demo för gymnasiet</a></p>
+      </div>
+      <form class="demo-form qz" data-demo-form data-quiz="larare" novalidate data-reveal>
+        <div data-form-body>
+          <div class="qz-top"><span class="qz-count" data-qz-count aria-live="polite">Fråga 1 av 3</span><span class="qz-bar" aria-hidden="true"><i data-qz-bar style="width:33%"></i></span></div>
+          <fieldset class="qz-step" data-step aria-describedby="subject-err">
+            <legend class="qz-q">Vilket ämne undervisar du i?</legend>
+            <div class="opts qz-opts">
+              <label class="opt-box"><input type="radio" name="subject" value="Samhällskunskap"/><span>Samhällskunskap</span></label>
+                      <label class="opt-box"><input type="radio" name="subject" value="Företagsekonomi"/><span>Företagsekonomi</span></label>
+                      <label class="opt-box"><input type="radio" name="subject" value="Matematik"/><span>Matematik</span></label>
+                      <label class="opt-box"><input type="radio" name="subject" value="Annat ämne"/><span>Annat ämne</span></label>
+            </div>
+            <small class="err" id="subject-err" role="alert"></small>
+          </fieldset>
+          <fieldset class="qz-step" data-step hidden>
+            <legend class="qz-q">Vilken skola arbetar du på?</legend>
+          <div class="field">
+            <label for="school">Skola</label>
+            <input id="school" name="school" type="text" required autocomplete="organization" placeholder="Skolans namn" aria-describedby="school-err"/>
+            <small class="err" id="school-err" role="alert"></small>
+          </div>
+          </fieldset>
+          <fieldset class="qz-step" data-step hidden>
+            <legend class="qz-q">Vart ska vi höra av oss?</legend>
+          <div class="field">
+            <label for="name">Namn</label>
+            <input id="name" name="name" type="text" required autocomplete="name" placeholder="Förnamn Efternamn" aria-describedby="name-err"/>
+            <small class="err" id="name-err" role="alert"></small>
+          </div>
+          <div class="field">
+            <label for="email">E-post</label>
+            <input id="email" name="email" type="email" required autocomplete="email" placeholder="namn@skola.se" aria-describedby="email-err"/>
+            <small class="err" id="email-err" role="alert"></small>
+          </div>
+            <label class="consent"><input type="checkbox" name="consent" required aria-describedby="consent-err"/><span>Jag godkänner att UngEkonom sparar uppgifterna för att kontakta mig om en demo. Läs mer i vår <a href="integritetspolicy.html#demo">integritetspolicy</a>.</span></label>
+            <small class="err" id="consent-err" role="alert"></small>
+            <p class="form-error" data-form-error role="alert" hidden></p>
+            <button type="submit" class="btn btn-primary submit" data-submit><span class="icon" aria-hidden="true">send</span><span data-submit-label>Skicka förfrågan</span></button>
+          </fieldset>
+          <div class="qz-nav"><button type="button" class="qz-back" data-qz-back hidden><span class="icon" aria-hidden="true">arrow_back</span>Tillbaka</button><button type="button" class="btn btn-primary qz-next" data-qz-next>Nästa<span class="icon" aria-hidden="true">arrow_forward</span></button></div>
+        </div>
+        <div class="demo-done" data-form-done hidden tabindex="-1">
+          <span class="done-ic" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="dc" cx="26" cy="26" r="24"/><path class="dk" d="M15.5 27.5l7 7 14-15"/></svg></span>
+          <h2 class="h3">Tack, vi har fått din förfrågan</h2>
+          <p>Vi hör av oss till <b data-done-email></b> inom 24 timmar.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="index.html"><span class="icon" aria-hidden="true">home</span>Till startsidan</a></div>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="UngEkonom, till startsidan"><svg viewBox="170 280 690 460" aria-hidden="true"><defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset=".5" stop-color="#2563EB"/><stop offset="1" stop-color="#1E40AF"/></linearGradient></defs><path d="M187,297H320V545A62,64 0 0 0 444,545V462A158,165 0 0 1 602,297H838L773,408H622A67,67 0 0 0 555,475V545A184,176 0 0 1 187,545Z" fill="url(#bm)"/><path d="M458,720A207,207 0 0 0 578,545V523A65,65 0 0 1 643,458H815L752,560H632A25,25 0 0 0 632,610H837L772,720Z" fill="url(#bm)"/></svg><span>UngEkonom</span></a>
+        <p>UngEkonom gör privatekonomisk kunskap lätt och tillgänglig för fler med en plattform som är enkel att använda för både elever och lärare</p>
+      </div>
+      <nav aria-label="Lektioner"><h4>Lektioner</h4><ul>
+        <li><a href="kurser.html">Budget</a></li>
+        <li><a href="kurser.html">Sparande</a></li>
+        <li><a href="kurser.html">Aktier och fonder</a></li>
+        <li><a href="for-larare.html">Lektionspaket för lärare</a></li>
+      </ul></nav>
+      <nav aria-label="Sociala medier"><h4>Sociala medier</h4><ul>
+        <li><a href="https://www.linkedin.com/company/ungekonom/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul></nav>
+      <nav aria-label="UngEkonom i skolan"><h4>I skolan</h4><ul>
+        <li><a href="for-elever.html">För elever</a></li>
+        <li><a href="for-larare.html">För lärare</a></li>
+        <li><a href="for-gymnasieskolor.html">För skolor</a></li>
+      </ul></nav>
+      <nav aria-label="Om UngEkonom"><h4>Om oss</h4><ul>
+        <li><a href="var-vision.html">Vår vision</a></li>
+        <li><a href="samarbete.html">Samarbete</a></li>
+        <li><a href="engagera-dig.html">Engagera dig</a></li>
+        <li><a href="fragor-och-svar.html">Frågor och svar</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul></nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 UngEkonom. All rights reserved.</span>
+      <span><a href="integritetspolicy.html">Integritetspolicy</a><a href="mailto:hej@ungekonom.se">hej@ungekonom.se</a></span>
+    </div>
+    <p class="mega" aria-hidden="true">UngEkonom</p>
+  </div>
+</footer>
+</body>
+</html>

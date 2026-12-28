@@ -165,10 +165,10 @@ public pages, in the platform or in the admin panel (the user's choice, overridi
 (Artiklar, Nyhetsbrev, Press), the "Nyhetsbrevet startar snart" box and Instagram/TikTok/YouTube were removed at the
 user's request.
 
-Test on `samarbete.html` only (the user's request): new reveal animations (headings mask reveal, leads/h3 fade + blur, body text
-fade in, images subtle scale, buttons fade in after a delay). `_tools/gen-pages.py` adds an inline `anim-v2` class to that page's
-`<html>` (removed after 3 s if `pages.js` never runs); styles at the end of `pages.css`, logic `V2SEL` in `pages.js`. To go back, delete
-the "Test: nya animationer" lines at the end of `gen-pages.py` and rerun it; the earlier page is saved as `_tools/samarbete-fore-animationer.html`.
+All subpages (not `index.html`, which keeps its own animations at the user's request) use these reveal animations: headings
+mask reveal, leads/h3 fade + blur, body text fade in, images subtle scale, buttons fade in after a delay; form contents are left
+out. `page()` in `_tools/gen-pages.py` adds an inline `anim-v2` class to `<html>` (removed after 3 s if `pages.js` never runs);
+styles at the end of `pages.css`, logic `V2SEL` in `pages.js`. The pages as they were before are saved in `_tools/fore-animationer/`.
 
 ## Texter från användaren
 

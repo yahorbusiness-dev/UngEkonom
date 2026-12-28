@@ -313,12 +313,12 @@
 @media(prefers-reduced-motion:reduce){.qz-in,.qz-in-back{animation:none}.qz-bar i{transition:none}}
 .demo-grid.sent>.demo-form.qz{max-width:640px}
 
-/* Test på Samarbete (html.anim-v2): mask reveal, fade + blur, fade in, subtle scale, knappar med fördröjning.
+/* Undersidorna (html.anim-v2, inte startsidan): mask reveal, fade + blur, fade in, subtle scale, knappar med fördröjning.
    Samma urval som V2SEL i pages.js. */
-.anim-v2 main :is(h1,h2){-webkit-mask-image:linear-gradient(90deg,#000 40%,transparent 60%);mask-image:linear-gradient(90deg,#000 40%,transparent 60%);-webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0;transform:translateY(14px);transition:-webkit-mask-position 1.3s cubic-bezier(.65,0,.35,1),mask-position 1.3s cubic-bezier(.65,0,.35,1),transform 1.3s cubic-bezier(.2,.8,.2,1)}
+.anim-v2 main :is(h1,h2):not(form *){-webkit-mask-image:linear-gradient(90deg,#000 40%,transparent 60%);mask-image:linear-gradient(90deg,#000 40%,transparent 60%);-webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0;transform:translateY(14px);transition:-webkit-mask-position 1.3s cubic-bezier(.65,0,.35,1),mask-position 1.3s cubic-bezier(.65,0,.35,1),transform 1.3s cubic-bezier(.2,.8,.2,1)}
 .anim-v2 main :is(h1,h2).in{-webkit-mask-position:0 0;mask-position:0 0;transform:none}
-.anim-v2 main :is(h3,.lead,.advisor-role,.card-role){opacity:0;filter:blur(12px);transition:opacity 1s ease,filter 1.1s ease;transition-delay:.15s}
-.anim-v2 main :is(p,li):not(.lead):not(.advisor-role){opacity:0;transition:opacity 1.1s ease;transition-delay:.2s}
-.anim-v2 main img{opacity:0;transform:scale(.96);transition:opacity 1s ease,transform 1.6s cubic-bezier(.2,.8,.2,1)}
-.anim-v2 main :is(.btn,.card-cta,.tlink){opacity:0;transition:opacity .9s ease;transition-delay:.5s}
+.anim-v2 main :is(h3,.lead,.advisor-role,.card-role):not(form *){opacity:0;filter:blur(12px);transition:opacity 1s ease,filter 1.1s ease;transition-delay:.15s}
+.anim-v2 main :is(p,li):not(.lead):not(.advisor-role):not(form *){opacity:0;transition:opacity 1.1s ease;transition-delay:.2s}
+.anim-v2 main img:not(form *){opacity:0;transform:scale(.96);transition:opacity 1s ease,transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.anim-v2 main :is(.btn,.card-cta,.tlink):not(form *){opacity:0;transition:opacity .9s ease;transition-delay:.5s}
 .anim-v2 main :is(h3,.lead,.advisor-role,.card-role,p,li,img,.btn,.card-cta,.tlink).in.in{opacity:1;filter:none;transform:none}
