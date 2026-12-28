@@ -64,8 +64,9 @@ a.d-next:hover .d-btn-white,.d-btn-white:hover{background:var(--d-tint)}
 .d-link:hover .material-symbols-outlined,.d-tool:hover .d-link .material-symbols-outlined{transform:translateX(3px)}
 
 /* Kort */
-.d-two{display:grid;grid-template-columns:1fr;gap:24px;margin-top:24px}
-@media(min-width:1024px){.d-two{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}}
+.d-two{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:24px}
+@media(min-width:1024px){.d-two{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+.d-col{display:flex;flex-direction:column;gap:24px;min-width:0}
 .d-card{background:#fff;border-radius:24px;padding:24px;box-shadow:var(--d-shadow)}
 @media(min-width:768px){.d-card{padding:32px}}
 .d-card-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}
@@ -92,6 +93,37 @@ a.d-row:hover{background:var(--d-tint);transform:translateX(2px)}
 .d-row-soon .d-row-title{color:var(--d-text-2)}
 .d-row-soon .d-row-sub{display:none}
 .d-row-tool{margin-top:6px}
+
+.d-row-desc{font-size:13px;line-height:1.5;color:var(--d-text-2);margin-top:2px}
+@media(max-width:767px){.d-row-desc{display:none}}
+@media(max-width:479px){.d-pkg .d-pill-done~.d-row-go{display:none}.d-pkg .d-row-title{white-space:normal}}
+@media(min-width:768px){.d-row-mob{display:none}}
+/* Lektionerna fyller kortets höjd bredvid topplistan och XP */
+@media(min-width:1024px){
+  .d-pkg{display:flex;flex-direction:column}
+  .d-pkg .d-rows{flex:1}
+  .d-pkg .d-rows>li,.d-sk .d-pkg .d-rows>.d-row{flex:1}
+  .d-pkg .d-rows>li:not(.d-row){display:flex}
+  .d-pkg .d-rows>li>.d-row{flex:1;min-width:0}
+}
+
+/* XP per lektion */
+.d-xp .d-card-head{margin-bottom:12px}
+.d-xp-list{list-style:none;margin:0;padding:0}
+.d-xp-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--d-line)}
+.d-xp-row:first-child{border-top:0}
+.d-xp-row:last-child{padding-bottom:0}
+.d-xp-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.d-xp-title{font-size:15px;font-weight:600;line-height:1.35}
+.d-xp-meta{display:flex;align-items:center;gap:8px;min-height:18px;font-size:12px;font-weight:500;color:var(--d-muted)}
+.d-diff{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
+.d-diff i{width:4px;height:5px;border-radius:2px;background:var(--d-line)}
+.d-diff i:nth-child(2){height:8px}
+.d-diff i:nth-child(3){height:12px}
+.d-diff i.on{background:var(--d-blue)}
+.d-xp-val{display:inline-flex;align-items:center;flex:none;padding:6px 12px;border-radius:999px;background:var(--d-tint);color:var(--d-blue-text);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.d-xp-val.is-done{gap:4px;background:var(--d-green-tint);color:var(--d-green-text)}
+.d-xp-val .material-symbols-outlined{font-size:16px}
 
 /* Små etiketter */
 .d-pill{display:inline-flex;align-items:center;gap:3px;flex:none;padding:4px 10px;border-radius:999px;background:var(--d-grey);color:var(--d-text-2);font-size:12px;font-weight:600;white-space:nowrap}

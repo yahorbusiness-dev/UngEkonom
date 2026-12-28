@@ -487,9 +487,10 @@ function renderSidebarChrome(profile) {
 // Hem/dashboard page rendering (only runs if the page has #subjects-grid)
 // ---------------------------------------------------------------------
 // Elevens översikt (oversikt.html): hälsning och siffror, nästa lektion, klassens
-// lektionspaket (5 lektioner och mallen för vardagsbudget), topplistan i klassen,
+// lektionspaket (de färdiga lektionerna och mallen för vardagsbudget), topplistan i klassen, XP per lektion,
 // verktyg och lektionerna i ämnena. Stilen ligger i stitch-assets/dash.css.
-const PACKAGE_SLOTS = 5; // lektionspaketet har 5 lektioner, de som saknas visas som "Under utveckling"
+// lessons.difficulty: 1–3. XP per lektion (lessons.xp_reward) = 5 per minut + 0, 10 eller 20 för svårigheten.
+const DIFFICULTY = { 1: 'Lätt', 2: 'Medel', 3: 'Svår' };
 const fmtNum = n => Number(n || 0).toLocaleString('sv-SE');
 
 // Dagens första besök på översikten: skelettet ligger kvar en halv sekund extra.
@@ -576,15 +577,8 @@ async function renderDashboard(data) {
       ${STUDENT_COURSES_PAGE ? `<a class="d-btn d-btn-white" href="kurser.html">Gå till Kurser${icon('arrow_forward')}</a>` : ''}
     </div>`;
 
-  // Lektionspaketet: 5 platser, mallen för vardagsbudget sist
-  const slots = Array.from({ length: Math.max(PACKAGE_SLOTS, pkgLessons.length) }, (_, i) => pkgLessons[i] || null);
-  const pkgRows = slots.map((l, i) => {
-    if (!l) return `
-      <li class="d-row d-row-soon">
-        <span class="d-row-num">${i + 1}</span>
-        <span class="d-row-main"><span class="d-row-title">Lektion ${i + 1}</span><span class="d-row-sub">Under utveckling</span></span>
-        <span class="d-pill d-pill-soon">Under utveckling</span>
-      </li>`;
+  // Lektionspaketet: bara färdiga lektioner, mallen för vardagsbudget direkt efter
+  const pkgRows = pkgLessons.map((l, i) => {
     const st = statusOf(l);
     const pill = !cls ? `<span class="d-pill d-pill-lock">${icon('lock')}Låst</span>`
       : st === 'completed' ? `<span class="d-pill d-pill-done">${icon('check')}Klar</span>`
@@ -592,7 +586,7 @@ async function renderDashboard(data) {
       : `<span class="d-pill">${l.estimated_minutes} min</span>`;
     const inner = `
         <span class="d-row-num ${st === 'completed' && cls ? 'is-done' : ''}">${st === 'completed' && cls ? icon('check') : i + 1}</span>
-        <span class="d-row-main"><span class="d-row-title">${escapeHtml(l.title)}</span><span class="d-row-sub">${l.xp_reward} XP</span></span>
+        <span class="d-row-main"><span class="d-row-title">${escapeHtml(l.title)}</span><span class="d-row-desc">${escapeHtml(l.description || '')}</span><span class="d-row-sub d-row-mob">${l.estimated_minutes} min, ${l.xp_reward} XP</span></span>
         ${pill}`;
     return cls
       ? `<li><a class="d-row" href="lektion.html?id=${encodeURIComponent(l.id)}">${inner}${icon('chevron_right', 'd-row-go')}</a></li>`
@@ -618,9 +612,9 @@ async function renderDashboard(data) {
       <div class="d-card-head">
         <div>
           <h2 id="pkg-title">${escapeHtml(pkgTitle)}</h2>
-          <p class="d-lead">5 korta digitala lektioner och en mall för vardagsbudget</p>
+          <p class="d-lead">${pkgLessons.length === 1 ? '1 kort digital lektion' : `${pkgLessons.length} korta digitala lektioner`} och en mall för vardagsbudget</p>
         </div>
-        ${cls ? `<div class="d-pkg-prog"><div class="d-bar"><i style="width:${pkgLessons.length ? Math.round(pkgDone / PACKAGE_SLOTS * 100) : 0}%"></i></div><span>${pkgDone} av ${PACKAGE_SLOTS} klara</span></div>` : ''}
+        ${cls ? `<div class="d-pkg-prog"><div class="d-bar"><i style="width:${pkgLessons.length ? Math.round(pkgDone / pkgLessons.length * 100) : 0}%"></i></div><span>${pkgDone} av ${pkgLessons.length} klara</span></div>` : ''}
       </div>
       ${joinBox}
       <ol class="d-rows">${pkgRows}
@@ -662,6 +656,22 @@ async function renderDashboard(data) {
       ${boardBody}
     </section>`;
 
+  // Så många XP ger varje lektion i paketet (längre och svårare lektioner ger mer)
+  const xpRows = pkgLessons.map(l => {
+    const d = DIFFICULTY[l.difficulty] ? l.difficulty : 2;
+    const done = cls && statusOf(l) === 'completed';
+    return `<li class="d-xp-row">
+        <span class="d-xp-main"><span class="d-xp-title">${escapeHtml(l.title)}</span>
+          <span class="d-xp-meta"><span class="d-diff" aria-hidden="true">${[1, 2, 3].map(n => `<i${n <= d ? ' class="on"' : ''}></i>`).join('')}</span>${DIFFICULTY[d]}, ${l.estimated_minutes} min</span></span>
+        <span class="d-xp-val ${done ? 'is-done' : ''}">${done ? icon('check') : '+'}${l.xp_reward} XP</span>
+      </li>`;
+  }).join('');
+  const xpCard = pkgLessons.length ? `
+    <section class="d-card d-xp" aria-labelledby="xp-title">
+      <div class="d-card-head"><div><h2 id="xp-title">XP per lektion</h2><p class="d-lead">Längre och svårare lektioner ger mer XP</p></div></div>
+      <ul class="d-xp-list">${xpRows}</ul>
+    </section>` : '';
+
   // Verktyg
   const tools = `
     <section class="d-sec" aria-labelledby="tools-title">
@@ -699,7 +709,7 @@ async function renderDashboard(data) {
     const st = statusOf(first);
     return `
       <a class="d-subj" href="lektion.html?id=${encodeURIComponent(first.id)}">
-        <div class="d-subj-top"><span class="d-tile ${key === 'fonder' || key === 'ranta' ? 'd-tile-green' : 'd-tile-blue'}">${icon(meta.icon)}</span>${st === 'completed' ? `<span class="d-pill d-pill-done">${icon('check')}Klar</span>` : st === 'in_progress' ? '<span class="d-pill d-pill-blue">Påbörjad</span>' : `<span class="d-pill">${first.estimated_minutes} min</span>`}</div>
+        <div class="d-subj-top"><span class="d-tile ${key === 'fonder' || key === 'ranta' ? 'd-tile-green' : 'd-tile-blue'}">${icon(meta.icon)}</span>${st === 'completed' ? `<span class="d-pill d-pill-done">${icon('check')}Klar</span>` : st === 'in_progress' ? '<span class="d-pill d-pill-blue">Påbörjad</span>' : `<span class="d-pill">${first.estimated_minutes} min, ${first.xp_reward} XP</span>`}</div>
         <h3>${meta.label}</h3>
         <p>${escapeHtml(first.title)}</p>
       </a>`;
@@ -718,7 +728,7 @@ async function renderDashboard(data) {
       ${next}
       <div class="d-two">
         ${pkgCard}
-        ${boardCard}
+        <div class="d-col">${boardCard}${xpCard}</div>
       </div>
       ${tools}
       <section class="d-sec" aria-labelledby="subj-title">
@@ -2800,7 +2810,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const [{ data: profile }, { data: lessons }, { data: progress }, { data: memberships }] = await Promise.all([
     sb.from('profiles').select('*').eq('id', user.id).single(),
-    sb.from('lessons').select('id, category, order_index, title, description, estimated_minutes, xp_reward, package_id').order('order_index'),
+    sb.from('lessons').select('id, category, order_index, title, description, estimated_minutes, xp_reward, difficulty, package_id').order('order_index'),
     sb.from('user_lesson_progress').select('lesson_id, status, current_step, quiz_score, updated_at, completed_at').eq('user_id', user.id),
     APP_ROLE === 'student'
       ? sb.from('class_members').select('class_id, joined_at, classes(id, name, package_id, logo, schools(name))').eq('user_id', user.id)

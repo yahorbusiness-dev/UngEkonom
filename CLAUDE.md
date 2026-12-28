@@ -83,7 +83,7 @@ deletes rows older than 12 months (`integritetspolicy.html#engagera`).
   tillvaxt/spara/mal/budget/laget (`classes.logo`, check constraint).
 - Admin panel → Skolor: create schools, link teachers, see classes and students.
 - `oversikt.html` (`renderDashboard`, styles in `stitch-assets/dash.css`, not Tailwind) is the student dashboard: stats,
-  next lesson, the class package as 5 slots (missing lessons show "Under utveckling") plus the everyday-budget template,
+  next lesson, the class package (only its finished lessons) plus the everyday-budget template, "XP per lektion" under the leaderboard,
   the class leaderboard (RPC `class_leaderboard()`: classmates' first name + last initial and XP, own class only;
   stated in the privacy policy), tools and subjects. `verktyg.html` (`initToolsPage`) holds the "Vardagsbudget"
   template, saved only in the browser's localStorage (`ue-budget-<user id>`).
@@ -109,7 +109,9 @@ deletes rows older than 12 months (`integritetspolicy.html#engagera`).
   private Storage bucket `teacher-files` if uploaded, else a generated placeholder PDF.
   Admin panel → Lektionspaket uploads/replaces that PDF (`upload_teacher_file` in the `admin` function,
   stored as `<package id>.pdf`).
-- The package has 3 finished lessons of 5 slots. The dashboard's "Fler lektioner" is a separate list: the first lesson of each
+- XP per lesson (`lessons.xp_reward`) = 5 per minute (`estimated_minutes`) + 0/10/20 for `lessons.difficulty` 1–3 (Lätt/Medel/Svår);
+  set all three on a new lesson. `complete_lesson` awards `xp_reward`.
+- The package has 3 lessons. The dashboard's "Fler lektioner" is a separate list: the first lesson of each
   subject (`OPEN_LESSONS_PER_CATEGORY`), open to every student, also without a class. Teachers can read students' progress only
   for package lessons (RLS).
 
