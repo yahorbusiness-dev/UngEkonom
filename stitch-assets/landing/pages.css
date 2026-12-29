@@ -313,10 +313,10 @@
 @media(prefers-reduced-motion:reduce){.qz-in,.qz-in-back{animation:none}.qz-bar i{transition:none}}
 .demo-grid.sent>.demo-form.qz{max-width:640px}
 
-/* Undersidorna (html.anim-v2, inte startsidan): allt tonar mjukt in och glider upp en liten bit när det kommer
-   in i bild, rubriker först och knappar strax efter texten. Samma urval som V2SEL i pages.js. */
-.anim-v2 main :is(h1,h2,h3,.lead,.advisor-role,.card-role,p,li,img,.btn,.card-cta,.tlink):not(form *){opacity:0;transform:translateY(16px);transition:opacity .9s cubic-bezier(.25,.1,.25,1),transform 1s cubic-bezier(.22,1,.36,1)}
-.anim-v2 main :is(.lead,h3,.advisor-role,.card-role):not(form *){transition-delay:.08s}
-.anim-v2 main :is(p,li,img):not(.lead):not(.advisor-role):not(form *){transition-delay:.12s}
-.anim-v2 main :is(.btn,.card-cta,.tlink):not(form *){transition-delay:.2s}
-.anim-v2 main :is(h1,h2,h3,.lead,.advisor-role,.card-role,p,li,img,.btn,.card-cta,.tlink).in.in{opacity:1;transform:none}
+/* Undersidorna (html.anim-v2, inte startsidan): bara sidans översta del (.page-hero) tonar mjukt in och glider upp
+   en liten bit, rubriken först och knapparna strax efter texten. Resten av sidan står still. Samma urval som V2SEL i pages.js. */
+.anim-v2 main .page-hero :is(h1,h2,h3,.lead,.advisor-role,.card-role,p,li,img,.btn,.card-cta,.tlink):not(form *){opacity:0;transform:translateY(16px);transition:opacity .9s cubic-bezier(.25,.1,.25,1),transform 1s cubic-bezier(.22,1,.36,1)}
+.anim-v2 main .page-hero :is(.lead,h3,.advisor-role,.card-role):not(form *){transition-delay:.08s}
+.anim-v2 main .page-hero :is(p,li,img):not(.lead):not(.advisor-role):not(form *){transition-delay:.12s}
+.anim-v2 main .page-hero :is(.btn,.card-cta,.tlink):not(form *){transition-delay:.2s}
+.anim-v2 main .page-hero :is(h1,h2,h3,.lead,.advisor-role,.card-role,p,li,img,.btn,.card-cta,.tlink).in.in{opacity:1;transform:none}

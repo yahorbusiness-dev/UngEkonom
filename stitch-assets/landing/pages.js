@@ -9,9 +9,9 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-  // Undersidorna (html.anim-v2, satt i sidhuvudet; inte startsidan): allt tonar mjukt in och glider upp lite
-  // när det kommer in i bild (stilar i pages.css)
-  const V2SEL = 'main :is(h1, h2, h3, .lead, .advisor-role, .card-role, p, li, img, .btn, .card-cta, .tlink):not(form *)';
+  // Undersidorna (html.anim-v2, satt i sidhuvudet; inte startsidan): bara sidans översta del (.page-hero) tonar mjukt in
+  // och glider upp lite; resten av sidan står still (stilar i pages.css)
+  const V2SEL = 'main .page-hero :is(h1, h2, h3, .lead, .advisor-role, .card-role, p, li, img, .btn, .card-cta, .tlink):not(form *)';
   const V2 = document.documentElement.classList.contains('anim-v2');
   if (V2) {
     window.__ueAnim = true;
