@@ -1,6 +1,6 @@
-// Demoformulären som korta frågor steg för steg (demo.html och demo-gymnasiet.html).
-// Lärare sparas via RPC request_demo, skolor via request_school_demo (kind = 'skola').
-// Tabellen demo_requests kan inte läsas eller skrivas direkt.
+// Formulären som korta frågor steg för steg: demo.html, demo-gymnasiet.html och intresseanmälan på engagera-dig.html.
+// Lärare sparas via RPC request_demo, skolor via request_school_demo (kind = 'skola'), anmälningar via apply_volunteer.
+// Tabellerna kan inte läsas eller skrivas direkt.
 (() => {
   const form = document.querySelector('[data-quiz]');
   if (!form || !window.supabase) return;
@@ -13,6 +13,7 @@
   const btn = $('[data-submit]'), lbl = $('[data-submit-label]'), formErr = $('[data-form-error]');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const picked = n => (form.querySelector(`input[name="${n}"]:checked`) || {}).value || '';
+  const pickedAll = n => [...form.querySelectorAll(`input[name="${n}"]:checked`)].map(i => i.value);
   const sending = on => window.ueFormSending ? window.ueFormSending(form, on) : (btn.disabled = on);
 
   const rules = {
@@ -20,12 +21,16 @@
     role: () => !!picked('role') || 'Välj din roll.',
     teachers: () => !!picked('teachers') || 'Välj ungefär hur många lärare som vill vara med.',
     format: () => !!picked('format') || 'Välj hur ni vill ha demon.',
+    areas: () => pickedAll('areas').length > 0 || 'Välj minst ett område du vill arbeta med.',
+    time: () => !!picked('time') || 'Välj hur mycket tid du vill lägga.',
+    events: () => !!picked('events') || 'Svara på frågan om events.',
+    age: () => { const v = f.age.value, n = Number(v); return (v && Number.isInteger(n) && n >= 13 && n <= 99) || (v && n < 13 ? 'Du behöver vara minst 13 år för att anmäla dig.' : 'Skriv hur gammal du är.'); },
     school: () => f.school.value.trim().length >= 2 || 'Skriv vilken skola det gäller.',
     name: () => f.name.value.trim().length >= 2 || 'Skriv ditt namn.',
-    email: () => /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(f.email.value.trim()) || 'Skriv en giltig e-postadress, till exempel namn@skola.se.',
-    consent: () => f.consent.checked || 'Kryssa i rutan för att vi ska få spara dina uppgifter.',
+    email: () => /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(f.email.value.trim()) || `Skriv en giltig e-postadress, till exempel namn@${kind === 'engagera' ? 'exempel' : 'skola'}.se.`,
+    consent: () => f.consent.checked || `Kryssa i rutan för att vi ska få spara dina ${kind === 'engagera' ? 'svar' : 'uppgifter'}.`,
   };
-  const isGroup = n => !!form.querySelector(`input[type="radio"][name="${n}"]`);
+  const isGroup = n => !!form.querySelector(`input[type="radio"][name="${n}"], input[type="checkbox"][name="${n}"]:not([name="consent"])`);
   const target = n => isGroup(n) ? form.querySelector(`input[name="${n}"]`).closest('fieldset') : f[n];
   const check = n => {
     const res = rules[n](), msg = res === true ? '' : res;
@@ -66,10 +71,11 @@
     const at = cur;
     setTimeout(() => { if (cur === at && cur < steps.length - 1) show(cur + 1, 1); }, reduce ? 0 : 280);
   }));
-  ['school', 'name', 'email'].forEach(n => {
+  ['school', 'name', 'age', 'email'].forEach(n => {
     if (!f[n]) return;
     f[n].addEventListener('input', () => { if (f[n].getAttribute('aria-invalid') === 'true') check(n); });
   });
+  form.querySelectorAll('input[type="checkbox"][name="areas"]').forEach(c => c.addEventListener('change', () => check('areas')));
   f.consent.addEventListener('change', () => check('consent'));
 
   form.addEventListener('submit', async e => {
@@ -85,7 +91,13 @@
       return;
     }
     lbl.textContent = 'Skickar…'; sending(true);
-    const { error } = kind === 'skola'
+    const { error } = kind === 'engagera'
+      ? await sb.rpc('apply_volunteer', {
+          p_areas: pickedAll('areas'), p_time: picked('time'), p_events: picked('events'),
+          p_name: f.name.value, p_age: Number(f.age.value), p_email: f.email.value,
+          p_experience: null, p_message: null,
+        })
+      : kind === 'skola'
       ? await sb.rpc('request_school_demo', {
           p_name: f.name.value, p_role: picked('role'), p_school: f.school.value, p_email: f.email.value,
           p_teachers: picked('teachers'), p_format: picked('format'),
@@ -95,7 +107,7 @@
           p_name: f.name.value, p_school: f.school.value, p_email: f.email.value,
           p_phone: null, p_role: picked('subject') || null, p_message: null,
         });
-    sending(false); lbl.textContent = 'Skicka förfrågan';
+    sending(false); lbl.textContent = kind === 'engagera' ? 'Skicka anmälan' : 'Skicka förfrågan';
     if (error) {
       formErr.textContent = error.code === 'P0001' && error.message ? error.message : 'Det gick inte att skicka just nu. Försök igen eller mejla hej@ungekonom.se.';
       formErr.hidden = false;
