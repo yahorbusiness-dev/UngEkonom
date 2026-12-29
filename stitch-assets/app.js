@@ -901,10 +901,12 @@ async function initLessonPage(ctx) {
     return t.charAt(0).toUpperCase() + t.slice(1);
   }
 
+  let attemptSaved = false;
   function resetQuiz() {
     quizIndex = 0;
     correctCount = 0;
     answers = [];
+    attemptSaved = false;
     quizOrders = quiz.map(q => shuffled(q.options.length));
   }
   resetQuiz();
@@ -929,6 +931,16 @@ async function initLessonPage(ctx) {
       renderSidebarChrome(profile); // refresh XP / streak in the header right away
     }
     return data || {};
+  }
+  // Every finished quiz run in a class lesson is saved (right/wrong per question) so the
+  // teacher sees the first attempt. Must run before completeLesson; never stops the student.
+  async function saveAttempt() {
+    if (preview || !lesson.package_id || alreadyCompleted || attemptSaved) return;
+    attemptSaved = true;
+    try {
+      const { error } = await sb.rpc('record_quiz_attempt', { p_lesson_id: lessonId, p_answers: quiz.map((_, i) => answers[i]?.chosen ?? -1) });
+      if (error) throw error;
+    } catch { attemptSaved = false; }
   }
   const TOO_FAST = 'Det gick lite för fort. Ta dig tid att läsa igenom lektionen och försök igen om en stund.';
 
@@ -1101,7 +1113,7 @@ async function initLessonPage(ctx) {
         renderQuiz();
       } else {
         const score = Math.round((correctCount / quiz.length) * 100);
-        if (score < PASS_THRESHOLD) { renderDone(score, false); return; }
+        if (score < PASS_THRESHOLD) { saveAttempt(); renderDone(score, false); return; }
         const btn = document.getElementById('quiz-next');
         btn.disabled = true;
         btn.textContent = 'Sparar…';
@@ -1109,6 +1121,7 @@ async function initLessonPage(ctx) {
         let earnedXp = false;
         if (!preview) {
           let res;
+          await saveAttempt();
           try {
             res = await completeLesson();
           } catch (err) {
@@ -2163,13 +2176,14 @@ async function initTeacherPage(ctx) {
       : { data: [] };
     const userIds = [...new Set((members || []).map(m => m.user_id))];
     const pkgLessonIds = (ctx.packageLessons || []).map(l => l.id);
-    const [{ data: profiles }, { data: progress }] = userIds.length
+    const [{ data: profiles }, { data: progress }, { data: attempts }] = userIds.length
       ? await Promise.all([
           sb.from('profiles').select('id, display_name, last_active_date').in('id', userIds),
           sb.from('user_lesson_progress').select('user_id, lesson_id, status, updated_at, completed_at').in('user_id', userIds).in('lesson_id', pkgLessonIds),
+          sb.from('quiz_attempts').select('user_id, lesson_id, correct, created_at').in('user_id', userIds).in('lesson_id', pkgLessonIds).order('created_at'),
         ])
-      : [{ data: [] }, { data: [] }];
-    return { school: link?.schools || null, hasSchool: !!link, classes: classes || [], members: members || [], profiles: profiles || [], progress: progress || [] };
+      : [{ data: [] }, { data: [] }, { data: [] }];
+    return { school: link?.schools || null, hasSchool: !!link, classes: classes || [], members: members || [], profiles: profiles || [], progress: progress || [], attempts: attempts || [] };
   }
 
   const daysSince = d => {
@@ -2180,14 +2194,20 @@ async function initTeacherPage(ctx) {
   const lastActive = d => d === null ? '–' : d === 0 ? 'Idag' : d === 1 ? 'Igår' : `${d} dagar sedan`;
   const shortDate = d => new Date(d).toLocaleDateString('sv-SE', { day: 'numeric', month: 'short' });
 
+  const rightCount = a => a.correct.filter(Boolean).length;
+  const rightShare = a => rightCount(a) / a.correct.length * 100;
+
   function studentsOf(data, cls) {
     const lessons = (ctx.packageLessons || []).filter(l => l.package_id === cls.package_id).sort((a, b) => a.order_index - b.order_index);
     const students = data.members.filter(m => m.class_id === cls.id).map(m => {
       const p = data.profiles.find(x => x.id === m.user_id) || {};
       const mine = data.progress.filter(x => x.user_id === m.user_id);
       const status = lessons.map(l => mine.find(x => x.lesson_id === l.id)?.status || null);
+      const attempts = lessons.map(l => data.attempts.filter(x => x.user_id === m.user_id && x.lesson_id === l.id));
+      const firsts = attempts.filter(a => a.length).map(a => rightShare(a[0]));
+      const quiz = firsts.length ? Math.round(firsts.reduce((a, x) => a + x, 0) / firsts.length) : null;
       const latest = mine.reduce((a, x) => (x.updated_at > a ? x.updated_at : a), p.last_active_date || '');
-      return { id: m.user_id, name: p.display_name || 'Elev', joined: m.joined_at, status, completed: status.filter(s => s === 'completed').length, lastActiveDays: daysSince(latest || null) };
+      return { id: m.user_id, name: p.display_name || 'Elev', joined: m.joined_at, status, attempts, quiz, completed: status.filter(s => s === 'completed').length, lastActiveDays: daysSince(latest || null) };
     }).sort((a, b) => a.name.localeCompare(b.name, 'sv'));
     return { lessons, students };
   }
@@ -2325,6 +2345,65 @@ async function initTeacherPage(ctx) {
     overlay.querySelector('[name=classname]').focus();
   }
 
+  // Quiz results for one student: first attempt, number of attempts and the questions that went wrong
+  const quizQuestions = {};
+  async function openQuizResults(cls, studentId, opener) {
+    const { lessons, students } = studentsOf(state.loaded, cls);
+    const s = students.find(x => x.id === studentId);
+    if (!s) return;
+    const overlay = document.createElement('div');
+    overlay.className = 'qr-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-labelledby', 'qr-title');
+    const body = failed => lessons.map((l, j) => {
+      const tries = s.attempts[j];
+      const done = s.status[j] === 'completed';
+      const label = done ? ['is-done', 'Klar'] : s.status[j] === 'in_progress' || tries.length ? ['is-started', 'Påbörjad'] : ['', 'Inte påbörjad'];
+      let inner;
+      if (!tries.length) {
+        inner = `<p class="qr-note">${done ? 'Klarade quizet men försöken sparades inte då' : 'Inget quizförsök än'}</p>`;
+      } else {
+        const first = tries[0];
+        const best = Math.max(...tries.map(rightCount));
+        const wrong = first.correct.map((ok, i) => ok ? null : i).filter(i => i !== null);
+        const qs = quizQuestions[l.id];
+        inner = `
+          <dl class="qr-nums">
+            <div><dt>Första försöket</dt><dd>${rightCount(first)} av ${first.correct.length} rätt</dd></div>
+            <div><dt>Bästa försöket</dt><dd>${best} av ${first.correct.length} rätt</dd></div>
+            <div><dt>Antal försök</dt><dd>${tries.length}</dd></div>
+          </dl>
+          ${wrong.length ? `<p class="qr-sub">Fel på första försöket</p>
+          <ul class="qr-wrong">${wrong.map(i => `<li>${qs?.[i] ? escapeHtml(qs[i]) : `Fråga ${i + 1}`}</li>`).join('')}</ul>` : '<p class="qr-note is-good">Alla rätt på första försöket</p>'}`;
+      }
+      return `<section class="qr-lesson"><div class="qr-head"><h3>${escapeHtml(l.title)}</h3><span class="qr-pill ${label[0]}">${label[1]}</span></div>${inner}</section>`;
+    }).join('') + (failed ? '<p class="qr-note">Frågornas text kunde inte hämtas just nu</p>' : '');
+    overlay.innerHTML = `
+      <div class="qr-card">
+        <div class="qr-top">
+          <div><h2 id="qr-title">${escapeHtml(s.name)}</h2><p>${s.completed} av ${lessons.length} lektioner klara</p></div>
+          <button type="button" data-close aria-label="Stäng"><span class="material-symbols-outlined">close</span></button>
+        </div>
+        <div data-qr-body>${body(false)}</div>
+      </div>`;
+    const close = () => { overlay.remove(); document.removeEventListener('keydown', onKeydown); opener?.focus(); };
+    const onKeydown = e => {
+      if (e.key === 'Escape') close();
+      else if (e.key === 'Tab') { e.preventDefault(); overlay.querySelector('[data-close]').focus(); }
+    };
+    overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
+    overlay.querySelector('[data-close]').addEventListener('click', close);
+    document.addEventListener('keydown', onKeydown);
+    document.body.appendChild(overlay);
+    overlay.querySelector('[data-close]').focus();
+    const missing = lessons.filter(l => !quizQuestions[l.id]).map(l => l.id);
+    if (!missing.length) return;
+    const { data, error } = await sb.from('lessons').select('id, quiz:content->quiz').in('id', missing);
+    (data || []).forEach(l => { quizQuestions[l.id] = (l.quiz || []).map(q => q.question); });
+    if (overlay.isConnected) overlay.querySelector('[data-qr-body]').innerHTML = body(!!error);
+  }
+
   function classView(data, cls) {
     const { lessons, students } = studentsOf(data, cls);
     const n = students.length;
@@ -2379,10 +2458,11 @@ async function initTeacherPage(ctx) {
       <tr class="border-t border-border-subtle">
         <td class="py-3 pr-4"><div class="flex items-center gap-3">
           <div class="w-8 h-8 shrink-0 rounded-full bg-surface-subdued flex items-center justify-center font-label-md text-[12px] text-text-primary">${escapeHtml(initialsFromName(s.name))}</div>
-          <span class="font-label-md text-[14px] text-text-primary whitespace-nowrap">${escapeHtml(s.name)}</span></div></td>
+          <button type="button" class="qr-open font-label-md text-[14px] whitespace-nowrap" data-quiz-student="${s.id}" aria-label="Visa quizresultat för ${escapeHtml(s.name)}">${escapeHtml(s.name)}</button></div></td>
         <td class="py-3 pr-4"><div class="flex items-center gap-1" title="${s.completed} av ${lessons.length} klara (ljusblå = påbörjad)">
           ${s.status.map(st => `<span class="w-4 h-1.5 rounded-full ${dot(st)}"></span>`).join('')}
           <span class="ml-2 font-caption-micro text-caption-micro text-text-secondary">${s.completed}/${lessons.length}</span></div></td>
+        <td class="py-3 pr-4 font-body-regular text-[14px] text-text-secondary whitespace-nowrap" title="Andel rätt i snitt på första försöket">${s.quiz === null ? '–' : `${s.quiz} %`}</td>
         <td class="py-3 pr-4 font-body-regular text-[14px] text-text-secondary whitespace-nowrap">${lastActive(s.lastActiveDays)}</td>
         <td class="py-3 pr-4 font-body-regular text-[14px] text-text-secondary whitespace-nowrap">${shortDate(s.joined)}</td>
         <td class="py-3 text-right"><button type="button" data-remove-student="${s.id}" data-student-name="${escapeHtml(s.name)}" aria-label="Ta bort ${escapeHtml(s.name)} ur klassen" title="Ta bort ur klassen" class="w-9 h-9 inline-flex items-center justify-center rounded-full text-text-tertiary hover:text-critical-danger hover:bg-[#FEF2F2] transition-colors"><span class="material-symbols-outlined text-[20px]">person_remove</span></button></td>
@@ -2401,12 +2481,13 @@ async function initTeacherPage(ctx) {
         <div class="flex flex-col gap-3">${lessonRows || '<p class="font-body-regular text-[14px] text-text-tertiary">Paketet har inga elevlektioner än.</p>'}</div>
       </div>
       <div class="mt-12">
-        <h2 class="font-headline-2 text-headline-2 text-text-primary mb-space-md">Elever</h2>
+        <h2 class="font-headline-2 text-headline-2 text-text-primary ${n ? 'mb-1' : 'mb-space-md'}">Elever</h2>
         ${n ? `
+        <p class="font-body-regular text-[14px] text-text-secondary mb-space-md">Klicka på ett namn för att se quizresultaten</p>
         <div class="bg-surface-card rounded-2xl shadow-sm px-space-lg py-2 overflow-x-auto">
           <table class="w-full text-left">
             <thead><tr class="font-caption-micro text-caption-micro text-text-tertiary uppercase tracking-wide">
-              <th class="py-3 pr-4 font-semibold">Elev</th><th class="py-3 pr-4 font-semibold">Lektioner</th><th class="py-3 pr-4 font-semibold">Senast aktiv</th><th class="py-3 pr-4 font-semibold">Gick med</th><th class="py-3 relative"><span class="sr-only">Ta bort</span></th>
+              <th class="py-3 pr-4 font-semibold">Elev</th><th class="py-3 pr-4 font-semibold">Lektioner</th><th class="py-3 pr-4 font-semibold">Quiz, 1:a försöket</th><th class="py-3 pr-4 font-semibold">Senast aktiv</th><th class="py-3 pr-4 font-semibold">Gick med</th><th class="py-3 relative"><span class="sr-only">Ta bort</span></th>
             </tr></thead>
             <tbody>${rows}</tbody>
           </table>
@@ -2504,6 +2585,10 @@ async function initTeacherPage(ctx) {
     root.querySelectorAll('[data-edit-class]').forEach(b => b.addEventListener('click', () => {
       const cls = state.loaded.classes.find(c => c.id === b.dataset.editClass);
       if (cls) openClassSettings(cls);
+    }));
+    root.querySelectorAll('[data-quiz-student]').forEach(b => b.addEventListener('click', () => {
+      const cls = state.loaded.classes.find(c => c.id === state.classId);
+      if (cls) openQuizResults(cls, b.dataset.quizStudent, b);
     }));
     root.querySelectorAll('[data-remove-student]').forEach(b => b.addEventListener('click', () => {
       const cls = state.loaded.classes.find(c => c.id === state.classId);
