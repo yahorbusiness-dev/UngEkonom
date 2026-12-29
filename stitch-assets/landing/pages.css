@@ -313,13 +313,10 @@
 @media(prefers-reduced-motion:reduce){.qz-in,.qz-in-back{animation:none}.qz-bar i{transition:none}}
 .demo-grid.sent>.demo-form.qz{max-width:640px}
 
-/* Undersidorna (html.anim-v2, inte startsidan): mask reveal, fade + blur, fade in, subtle scale, knappar med fördröjning.
-   Samma urval som V2SEL i pages.js. */
-.anim-v2 main :is(h1,h2):not(form *){clip-path:inset(-.3em 100% -.4em -.15em);transform:translateY(14px);transition:clip-path 1.3s cubic-bezier(.65,0,.35,1),transform 1.3s cubic-bezier(.2,.8,.2,1)}
-/* Klippet går utanför rubrikens ruta så att å/ä/ö upptill och g/j/p/y nedtill syns helt */
-.anim-v2 main :is(h1,h2).in{clip-path:inset(-.3em -.15em -.4em -.15em);transform:none}
-.anim-v2 main :is(h3,.lead,.advisor-role,.card-role):not(form *){opacity:0;filter:blur(12px);transition:opacity 1s ease,filter 1.1s ease;transition-delay:.15s}
-.anim-v2 main :is(p,li):not(.lead):not(.advisor-role):not(form *){opacity:0;transition:opacity 1.1s ease;transition-delay:.2s}
-.anim-v2 main img:not(form *){opacity:0;transform:scale(.96);transition:opacity 1s ease,transform 1.6s cubic-bezier(.2,.8,.2,1)}
-.anim-v2 main :is(.btn,.card-cta,.tlink):not(form *){opacity:0;transition:opacity .9s ease;transition-delay:.5s}
-.anim-v2 main :is(h3,.lead,.advisor-role,.card-role,p,li,img,.btn,.card-cta,.tlink).in.in{opacity:1;filter:none;transform:none}
+/* Undersidorna (html.anim-v2, inte startsidan): allt tonar mjukt in och glider upp en liten bit när det kommer
+   in i bild, rubriker först och knappar strax efter texten. Samma urval som V2SEL i pages.js. */
+.anim-v2 main :is(h1,h2,h3,.lead,.advisor-role,.card-role,p,li,img,.btn,.card-cta,.tlink):not(form *){opacity:0;transform:translateY(16px);transition:opacity .9s cubic-bezier(.25,.1,.25,1),transform 1s cubic-bezier(.22,1,.36,1)}
+.anim-v2 main :is(.lead,h3,.advisor-role,.card-role):not(form *){transition-delay:.08s}
+.anim-v2 main :is(p,li,img):not(.lead):not(.advisor-role):not(form *){transition-delay:.12s}
+.anim-v2 main :is(.btn,.card-cta,.tlink):not(form *){transition-delay:.2s}
+.anim-v2 main :is(h1,h2,h3,.lead,.advisor-role,.card-role,p,li,img,.btn,.card-cta,.tlink).in.in{opacity:1;transform:none}

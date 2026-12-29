@@ -9,8 +9,8 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-  // Undersidorna (html.anim-v2, satt i sidhuvudet; inte startsidan): rubriker maskas fram, underrubriker tonar in ur
-  // oskärpa, brödtext tonar in, bilder skalar mjukt och knappar tonar in lite senare (stilar i pages.css)
+  // Undersidorna (html.anim-v2, satt i sidhuvudet; inte startsidan): allt tonar mjukt in och glider upp lite
+  // när det kommer in i bild (stilar i pages.css)
   const V2SEL = 'main :is(h1, h2, h3, .lead, .advisor-role, .card-role, p, li, img, .btn, .card-cta, .tlink):not(form *)';
   const V2 = document.documentElement.classList.contains('anim-v2');
   if (V2) {
@@ -133,20 +133,8 @@
     en.target.dispatchEvent(new CustomEvent('reveal'));
   }), { rootMargin: '0px 0px -10% 0px', threshold: .1 });
   $$('[data-reveal], .split').forEach(el => io.observe(el));
-  if (V2 && !reduce) {
-    // Rubrikerna är helt bortklippta innan de visas, och ett bortklippt element räknas aldrig som synligt.
-    // Därför bevakas rubrikens förälder i stället.
-    const heads = new IntersectionObserver(es => es.forEach(en => {
-      if (!en.isIntersecting) return;
-      en.target.__heads.forEach(h => h.classList.add('in')); heads.unobserve(en.target);
-    }), { rootMargin: '0px 0px -10% 0px', threshold: 0 });
-    $$(V2SEL).forEach(el => {
-      if (!/^H[12]$/.test(el.tagName)) { io.observe(el); return; }
-      const box = el.parentElement;
-      (box.__heads = box.__heads || []).push(el);
-      heads.observe(box);
-    });
-  }
+  if (V2 && !reduce) $$(V2SEL).forEach(el => io.observe(el));
+
   $$('[data-stagger]').forEach(g => [...g.children].forEach((c, i) => { c.setAttribute('data-reveal', ''); c.style.setProperty('--i', i); io.observe(c); }));
 
   // Kort: ljus som följer pekaren
