@@ -47,9 +47,11 @@ phone?, timing?, message?)` saves into the same `demo_requests` table with `kind
 Both forms are short step-by-step questions (`stitch-assets/landing/demo-quiz.js`, markup from `qz_*` helpers in `_tools/gen-pages.py`):
 teachers answer subject → school → name/e-mail (subject goes in `role`); schools answer role → teachers → format → school/name/e-mail.
 Choices advance by themselves; the confirmation has a "Till startsidan" button. Phone, city, timing and message are no longer asked.
+The volunteer form on `engagera-dig.html` uses the same script (`data-quiz="engagera"`): areas (several) → time → events → name/age/e-mail;
+experience and message are no longer asked.
 
 Admin panel → Intresseanmälningar (`initVolunteerApplications`): the form on `engagera-dig.html#anmalan` (replaced the Google
-Form; `stitch-assets/landing/volunteer.js`) calls RPC `apply_volunteer(areas[], time, events, name, age, email, experience?, message?)`
+Form) calls RPC `apply_volunteer(areas[], time, events, name, age, email, experience?, message?)`
 (areas filtered against a fixed list, age 13–99, max 3 per e-mail per day, 30 per hour in total). Table `volunteer_applications` has RLS
 and no grants; admins read/update/delete through the `admin` function (`volunteer_applications`, `set_volunteer_status`,
 `delete_volunteer_application`, sharing the FORMS block with the demo actions). Daily pg_cron job `purge-volunteer-applications`
