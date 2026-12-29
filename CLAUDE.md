@@ -71,7 +71,7 @@ deletes rows older than 12 months (`integritetspolicy.html#engagera`).
 - Tables `schools`, `school_teachers` (admin links an approved teacher to a school),
   `classes` (teacher-owned, unique `join_code`), `class_members`, `lesson_packages`;
   `lessons.package_id` marks a package's student lessons (first package:
-  `test-lektion`, titled "Kom igång med privatekonomi", with lessons `klass-vardagsekonomi`, `klass-lan` and `klass-fonder`). See `supabase/migrations/`.
+  `test-lektion`, titled "Kom igång med privatekonomi", with lessons `klass-vardagsekonomi`, `klass-lan`, `klass-fonder` and `klass-faktura`). See `supabase/migrations/`.
 - Teachers create classes via RPC `create_class(name, code?, max_students=30, logo)` (code empty =
   random `PREFIX-XXXXXX`; own codes 6–16 chars A–Z/0–9/-) and change them later with
   `update_class(...)` ("Inställningar" on the class). Students join via `join_class(code)`, which
@@ -118,7 +118,7 @@ deletes rows older than 12 months (`integritetspolicy.html#engagera`).
   not started, lessons at least half the class has done, inactive. The last three apply from 7 days after joining. Nothing is sent to students.
 - XP per lesson (`lessons.xp_reward`) = 5 per minute (`estimated_minutes`) + 0/10/20 for `lessons.difficulty` 1–3 (Lätt/Medel/Svår);
   set all three on a new lesson. `complete_lesson` awards `xp_reward`.
-- The package has 3 lessons. The dashboard's "Fler lektioner" is a separate list: the first lesson of each
+- The package has 4 lessons. The dashboard's "Fler lektioner" is a separate list: the first lesson of each
   subject (`OPEN_LESSONS_PER_CATEGORY`), open to every student, also without a class. Teachers can read students' progress only
   for package lessons (RLS).
 
