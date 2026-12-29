@@ -536,6 +536,33 @@ def field(name, label, typ='text', req=True, auto='', ph='', hint='', extra=''):
             {h}<small class="err" id="{name}-err" role="alert"></small>
           </div>'''
 
+# ---------------- Demoformulären: korta frågor steg för steg ----------------
+def qz_top(n):
+    return f"""          <div class="qz-top"><span class="qz-count" data-qz-count aria-live="polite">Fråga 1 av {n}</span><span class="qz-bar" aria-hidden="true"><i data-qz-bar style="width:{100 / n:.0f}%"></i></span></div>"""
+def qz_opts(name, opts, typ='radio'):
+    def one(o):
+        ic, v = o if isinstance(o, tuple) else ('', o)
+        i = f'<span class="icon" aria-hidden="true">{ic}</span>' if ic else ''
+        return f'              <label class="opt-box"><input type="{typ}" name="{name}" value="{v}"/><span>{i}{v}</span></label>'
+    return f"""            <div class="opts qz-opts">
+{NL.join(one(o) for o in opts)}
+            </div>"""
+def qz_end(consent, label='Skicka förfrågan'):
+    return f"""            <label class="consent"><input type="checkbox" name="consent" required aria-describedby="consent-err"/><span>{consent}</span></label>
+            <small class="err" id="consent-err" role="alert"></small>
+            <p class="form-error" data-form-error role="alert" hidden></p>
+            <button type="submit" class="btn btn-primary submit" data-submit><span class="icon" aria-hidden="true">send</span><span data-submit-label>{label}</span></button>"""
+QZ_END = qz_end('Jag godkänner att UngEkonom sparar uppgifterna för att kontakta mig om en demo. Läs mer i vår <a href="integritetspolicy.html#demo">integritetspolicy</a>.')
+QZ_NAV = """          <div class="qz-nav"><button type="button" class="qz-back" data-qz-back hidden><span class="icon" aria-hidden="true">arrow_back</span>Tillbaka</button><button type="button" class="btn btn-primary qz-next" data-qz-next>Nästa<span class="icon" aria-hidden="true">arrow_forward</span></button></div>"""
+def qz_done(title, text):
+    return f"""        <div class="demo-done" data-form-done hidden tabindex="-1">
+          <span class="done-ic" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="dc" cx="26" cy="26" r="24"/><path class="dk" d="M15.5 27.5l7 7 14-15"/></svg></span>
+          <h2 class="h3">{title}</h2>
+          <p>{text}</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="index.html"><span class="icon" aria-hidden="true">home</span>Till startsidan</a></div>
+        </div>"""
+ROLES = ['Rektor', 'Biträdande rektor', 'Studie- och yrkesvägledare', 'Ämnesansvarig', 'Lärare', 'Annat']
+
 # ---------------- Engagera dig ----------------
 FORM = 'https://forms.gle/PecENPRKvtCQTkHX7'
 areas = [('account_balance', 'Ekonomi och finans'), ('campaign', 'Kommunikation och sociala medier'), ('insights', 'Marknadsföring'), ('handshake', 'Försäljning och partnerskap'), ('event', 'Event och projektledning'), ('code', 'Webb och utveckling'), ('palette', 'UX/UI och design'), ('photo_camera', 'Foto och video'), ('menu_book', 'Innehåll och utbildningsmaterial'), ('query_stats', 'Research och analys'), ('rocket_launch', 'Entreprenörskap och affärsutveckling'), ('sports_esports', 'Spelutveckling'), ('lightbulb', 'Annat, din egen idé')]
@@ -562,28 +589,37 @@ def area(name, label, ph=''):
 VOL_FORM = f'''  <section class="section tight" id="anmalan" aria-labelledby="anm-title">
     <div class="wrap vol-wrap">
 {head('Intresseanmälan', 'Berätta lite om dig', 'Det tar några minuter. Vi går igenom ditt svar och hör av oss om vi ser en möjlighet att matcha dina intressen och erfarenheter med något inom UngEkonom', True, 'anm-title')}
-      <form class="demo-form vol-form" data-vol-form novalidate data-reveal>
+      <form class="demo-form vol-form qz" data-vol-form data-quiz="engagera" novalidate data-reveal>
         <div data-form-body>
-{qset('areas', 'Vad skulle du helst vilja arbeta med? <span class="opt">Välj ett eller flera</span>', [optbox('checkbox', 'areas', t, i) for i, t in VOL_AREAS])}
-{area('experience', 'Har du tidigare erfarenhet av något som kan vara relevant?', 'Till exempel skolprojekt, jobb, föreningar eller något du har byggt')}
-{qset('time', 'Hur mycket tid skulle du ungefär vilja lägga på UngEkonom?', [optbox('radio', 'time', t) for t in TIMES], ' two')}
-{qset('events', 'Skulle du vara intresserad av att delta i framtida events och aktiviteter?', [optbox('radio', 'events', t) for t in ['Ja', 'Nej', 'Kanske']], ' three')}
-{area('message', 'Är det något annat du vill berätta för oss?')}
+{qz_top(4)}
+          <fieldset class="qz-step" data-step aria-describedby="areas-err">
+            <legend class="qz-q">Vad skulle du helst vilja arbeta med?</legend>
+            <p class="small qz-hint">Välj ett eller flera.</p>
+{qz_opts('areas', VOL_AREAS, 'checkbox')}
+            <small class="err" id="areas-err" role="alert"></small>
+          </fieldset>
+          <fieldset class="qz-step" data-step hidden aria-describedby="time-err">
+            <legend class="qz-q">Hur mycket tid skulle du ungefär vilja lägga på UngEkonom?</legend>
+{qz_opts('time', TIMES)}
+            <small class="err" id="time-err" role="alert"></small>
+          </fieldset>
+          <fieldset class="qz-step" data-step hidden aria-describedby="events-err">
+            <legend class="qz-q">Skulle du vara intresserad av att delta i framtida events och aktiviteter?</legend>
+{qz_opts('events', ['Ja', 'Nej', 'Kanske'])}
+            <small class="err" id="events-err" role="alert"></small>
+          </fieldset>
+          <fieldset class="qz-step" data-step hidden>
+            <legend class="qz-q">Vem är du och vart ska vi höra av oss?</legend>
           <div class="row3">
 {field('name', 'Vad heter du?', auto='name', ph='Förnamn Efternamn')}
 {field('age', 'Hur gammal är du?', 'number', ph='17', extra=' inputmode="numeric" min="13" max="99"')}
           </div>
 {field('email', 'E-post', 'email', auto='email', ph='namn@exempel.se')}
-          <label class="consent"><input type="checkbox" name="consent" required aria-describedby="consent-err"/><span>Jag godkänner att UngEkonom sparar mina svar för att kunna kontakta mig om att engagera mig. Läs mer i vår <a href="integritetspolicy.html#engagera">integritetspolicy</a>.</span></label>
-          <small class="err" id="consent-err" role="alert"></small>
-          <p class="form-error" data-form-error role="alert" hidden></p>
-          <button type="submit" class="btn btn-primary submit" data-submit><span class="icon" aria-hidden="true">send</span><span data-submit-label>Skicka anmälan</span></button>
+{qz_end('Jag godkänner att UngEkonom sparar mina svar för att kunna kontakta mig om att engagera mig. Läs mer i vår <a href="integritetspolicy.html#engagera">integritetspolicy</a>.', 'Skicka anmälan')}
+          </fieldset>
+{QZ_NAV}
         </div>
-        <div class="demo-done" data-form-done hidden tabindex="-1">
-          <span class="done-ic" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="dc" cx="26" cy="26" r="24"/><path class="dk" d="M15.5 27.5l7 7 14-15"/></svg></span>
-          <h2 class="h3">Tack för att du vill engagera dig i UngEkonom</h2>
-          <p>Vi går igenom ditt svar och återkommer till <b data-done-email></b> om vi ser en möjlighet att matcha dina intressen och erfarenheter med något inom UngEkonom.</p>
-        </div>
+{qz_done('Tack för att du vill engagera dig i UngEkonom', 'Vi går igenom ditt svar och återkommer till <b data-done-email></b> om vi ser en möjlighet att matcha dina intressen och erfarenheter med något inom UngEkonom.')}
       </form>
     </div>
   </section>'''
@@ -650,30 +686,9 @@ page('integritetspolicy.html', 'Integritetspolicy – UngEkonom',
   </section>
 ''')
 s2 = open('engagera-dig.html').read()
-s2 = s2.replace('<script defer src="stitch-assets/landing/pages.js', '<script defer src="stitch-assets/vendor/supabase-js-2.45.4/supabase.min.js"></script>\n<script defer src="stitch-assets/landing/volunteer.js?v=3"></script>\n<script defer src="stitch-assets/landing/pages.js', 1)
+s2 = s2.replace('<script defer src="stitch-assets/landing/pages.js', '<script defer src="stitch-assets/vendor/supabase-js-2.45.4/supabase.min.js"></script>\n<script defer src="stitch-assets/landing/demo-quiz.js?v=3"></script>\n<script defer src="stitch-assets/landing/pages.js', 1)
 open('engagera-dig.html', 'w').write(s2)
 print('ok2')
-
-# ---------------- Demoformulären: korta frågor steg för steg ----------------
-def qz_top(n):
-    return f"""          <div class="qz-top"><span class="qz-count" data-qz-count aria-live="polite">Fråga 1 av {n}</span><span class="qz-bar" aria-hidden="true"><i data-qz-bar style="width:{100 / n:.0f}%"></i></span></div>"""
-def qz_opts(name, opts):
-    return f"""            <div class="opts qz-opts">
-{NL.join(f'              <label class="opt-box"><input type="radio" name="{name}" value="{v}"/><span>{v}</span></label>' for v in opts)}
-            </div>"""
-QZ_END = """            <label class="consent"><input type="checkbox" name="consent" required aria-describedby="consent-err"/><span>Jag godkänner att UngEkonom sparar uppgifterna för att kontakta mig om en demo. Läs mer i vår <a href="integritetspolicy.html#demo">integritetspolicy</a>.</span></label>
-            <small class="err" id="consent-err" role="alert"></small>
-            <p class="form-error" data-form-error role="alert" hidden></p>
-            <button type="submit" class="btn btn-primary submit" data-submit><span class="icon" aria-hidden="true">send</span><span data-submit-label>Skicka förfrågan</span></button>"""
-QZ_NAV = """          <div class="qz-nav"><button type="button" class="qz-back" data-qz-back hidden><span class="icon" aria-hidden="true">arrow_back</span>Tillbaka</button><button type="button" class="btn btn-primary qz-next" data-qz-next>Nästa<span class="icon" aria-hidden="true">arrow_forward</span></button></div>"""
-def qz_done(title, text):
-    return f"""        <div class="demo-done" data-form-done hidden tabindex="-1">
-          <span class="done-ic" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="dc" cx="26" cy="26" r="24"/><path class="dk" d="M15.5 27.5l7 7 14-15"/></svg></span>
-          <h2 class="h3">{title}</h2>
-          <p>{text}</p>
-          <div class="hero-actions"><a class="btn btn-primary" href="index.html"><span class="icon" aria-hidden="true">home</span>Till startsidan</a></div>
-        </div>"""
-ROLES = ['Rektor', 'Biträdande rektor', 'Studie- och yrkesvägledare', 'Ämnesansvarig', 'Lärare', 'Annat']
 
 # ---------------- Begär demo ----------------
 page('demo.html', 'Begär demo – UngEkonom',
@@ -719,7 +734,7 @@ page('demo.html', 'Begär demo – UngEkonom',
 '''.replace('<script defer src="stitch-assets/landing/pages.js', '<script defer src="stitch-assets/landing/pages.js'))
 # Supabase-skript bara på demosidan
 s = open('demo.html').read()
-s = s.replace('<script defer src="stitch-assets/landing/pages.js', '<script defer src="stitch-assets/vendor/supabase-js-2.45.4/supabase.min.js"></script>\n<script defer src="stitch-assets/landing/demo-quiz.js?v=2"></script>\n<script defer src="stitch-assets/landing/pages.js', 1)
+s = s.replace('<script defer src="stitch-assets/landing/pages.js', '<script defer src="stitch-assets/vendor/supabase-js-2.45.4/supabase.min.js"></script>\n<script defer src="stitch-assets/landing/demo-quiz.js?v=3"></script>\n<script defer src="stitch-assets/landing/pages.js', 1)
 open('demo.html', 'w').write(s)
 
 # ---------------- Demo för gymnasiet ----------------
@@ -785,6 +800,6 @@ page('demo-gymnasiet.html', 'Demo för gymnasiet – UngEkonom',
   </section>
 """)
 s = open('demo-gymnasiet.html').read()
-s = s.replace('<script defer src="stitch-assets/landing/pages.js', '<script defer src="stitch-assets/vendor/supabase-js-2.45.4/supabase.min.js"></script>\n<script defer src="stitch-assets/landing/demo-quiz.js?v=2"></script>\n<script defer src="stitch-assets/landing/pages.js', 1)
+s = s.replace('<script defer src="stitch-assets/landing/pages.js', '<script defer src="stitch-assets/vendor/supabase-js-2.45.4/supabase.min.js"></script>\n<script defer src="stitch-assets/landing/demo-quiz.js?v=3"></script>\n<script defer src="stitch-assets/landing/pages.js', 1)
 open('demo-gymnasiet.html', 'w').write(s)
 print('ok3')
