@@ -114,6 +114,8 @@ deletes rows older than 12 months (`integritetspolicy.html#engagera`).
 - Quiz results per student (`larare.html`, click a name; `openQuizResults` in `app.js`, styles in `stitch-assets/larare.css`): every finished
   quiz run in a package lesson is saved by RPC `record_quiz_attempt(lesson_id, answers[])` in `quiz_attempts` (right/wrong per question, not
   the chosen answer) until the lesson is completed. `user_lesson_progress.quiz_score` is always 100 there (90 % of 5 questions), so use the first attempt.
+- "Behöver komma ikapp" on `larare.html` (`needsCatchUp` in `app.js`): one reason per student, in this order: 2+ quiz attempts without passing,
+  not started, lessons at least half the class has done, inactive. The last three apply from 7 days after joining. Nothing is sent to students.
 - XP per lesson (`lessons.xp_reward`) = 5 per minute (`estimated_minutes`) + 0/10/20 for `lessons.difficulty` 1–3 (Lätt/Medel/Svår);
   set all three on a new lesson. `complete_lesson` awards `xp_reward`.
 - The package has 3 lessons. The dashboard's "Fler lektioner" is a separate list: the first lesson of each
