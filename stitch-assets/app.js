@@ -2404,6 +2404,58 @@ async function initTeacherPage(ctx) {
     if (overlay.isConnected) overlay.querySelector('[data-qr-body]').innerHTML = body(!!error);
   }
 
+  // Students who need to catch up, with one reason each (the most urgent first):
+  // stuck on a quiz (2+ attempts), not started, behind (lessons at least half the class has done)
+  // or inactive. New students get CATCH_UP_DAYS days before the last three apply.
+  const CATCH_UP_DAYS = 7;
+  const CATCH_UP_SHOWN = 5;
+  function needsCatchUp(lessons, students) {
+    const half = lessons.map((_, j) => students.filter(s => s.status[j] === 'completed').length * 2 >= students.length);
+    return students.map(s => {
+      if (s.completed === lessons.length) return null;
+      const stuck = lessons.map((l, j) => j).filter(j => s.status[j] !== 'completed' && s.attempts[j].length >= 2)
+        .sort((a, b) => s.attempts[b].length - s.attempts[a].length)[0];
+      if (stuck !== undefined) {
+        const tries = s.attempts[stuck];
+        return { s, rank: 0, weight: tries.length, kind: 'is-stuck', label: 'Fastnat på quiz', text: `${lessons[stuck].title}: ${tries.length} försök, bäst ${Math.max(...tries.map(rightCount))} av ${tries[0].correct.length} rätt` };
+      }
+      const joined = daysSince(s.joined);
+      if (joined < CATCH_UP_DAYS) return null;
+      if (!s.completed && s.status.every(x => !x) && s.attempts.every(a => !a.length)) {
+        return { s, rank: 1, weight: joined, kind: 'is-late', label: 'Inte börjat', text: `Gick med i klassen för ${joined} dagar sedan` };
+      }
+      const behind = lessons.filter((l, j) => half[j] && s.status[j] !== 'completed');
+      if (behind.length) {
+        return { s, rank: 2, weight: behind.length, kind: 'is-late', label: 'Ligger efter', text: `Har kvar: ${behind.map(l => l.title).join(', ')}` };
+      }
+      if (s.lastActiveDays !== null && s.lastActiveDays >= CATCH_UP_DAYS) {
+        return { s, rank: 3, weight: s.lastActiveDays, kind: '', label: 'Inte aktiv', text: `Har gjort ${s.completed} av ${lessons.length} lektioner` };
+      }
+      return null;
+    }).filter(Boolean).sort((a, b) => a.rank - b.rank || b.weight - a.weight || a.s.name.localeCompare(b.s.name, 'sv'));
+  }
+
+  function catchUpSection(lessons, students) {
+    if (!students.length || !lessons.length) return '';
+    const list = needsCatchUp(lessons, students);
+    const row = (x, i) => `
+      <li class="cu-row" ${i >= CATCH_UP_SHOWN ? 'hidden' : ''}>
+        <span class="cu-av" aria-hidden="true">${escapeHtml(initialsFromName(x.s.name))}</span>
+        <div class="cu-main">
+          <button type="button" class="qr-open" data-quiz-student="${x.s.id}" aria-label="Visa quizresultat för ${escapeHtml(x.s.name)}">${escapeHtml(x.s.name)}</button>
+          <p>${escapeHtml(x.text)}</p>
+        </div>
+        <div class="cu-side"><span class="cu-pill ${x.kind}">${x.label}</span><span>Senast aktiv: ${lastActive(x.s.lastActiveDays).toLowerCase()}</span></div>
+      </li>`;
+    return `
+      <section class="cu" aria-labelledby="cu-title">
+        <h2 id="cu-title">Behöver komma ikapp</h2>
+        <p class="cu-lead">${list.length ? `${list.length} av ${students.length} elever kan behöva extra stöd` : 'Inga elever ligger efter just nu'}</p>
+        ${list.length ? `<div class="cu-card"><ul>${list.map(row).join('')}</ul>
+          ${list.length > CATCH_UP_SHOWN ? `<button type="button" class="cu-more" data-catch-up-more>Visa alla ${list.length}</button>` : ''}</div>` : ''}
+      </section>`;
+  }
+
   function classView(data, cls) {
     const { lessons, students } = studentsOf(data, cls);
     const n = students.length;
@@ -2476,6 +2528,7 @@ async function initTeacherPage(ctx) {
         ${stat('donut_large', `${avg}%`, 'Snittprogress', 'av paketets lektioner')}
         ${stat('task_alt', allDone, 'Klara med allt', `alla ${lessons.length} lektioner`)}
       </div>
+      ${catchUpSection(lessons, students)}
       <div class="mt-12">
         <h2 class="font-headline-2 text-headline-2 text-text-primary mb-space-md">Lektioner</h2>
         <div class="flex flex-col gap-3">${lessonRows || '<p class="font-body-regular text-[14px] text-text-tertiary">Paketet har inga elevlektioner än.</p>'}</div>
@@ -2586,6 +2639,12 @@ async function initTeacherPage(ctx) {
       const cls = state.loaded.classes.find(c => c.id === b.dataset.editClass);
       if (cls) openClassSettings(cls);
     }));
+    root.querySelector('[data-catch-up-more]')?.addEventListener('click', e => {
+      const hidden = [...root.querySelectorAll('.cu-row[hidden]')];
+      hidden.forEach(li => { li.hidden = false; });
+      e.currentTarget.remove();
+      hidden[0]?.querySelector('button').focus();
+    });
     root.querySelectorAll('[data-quiz-student]').forEach(b => b.addEventListener('click', () => {
       const cls = state.loaded.classes.find(c => c.id === state.classId);
       if (cls) openQuizResults(cls, b.dataset.quizStudent, b);

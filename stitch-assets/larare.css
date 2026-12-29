@@ -1,4 +1,4 @@
-/* Lärarvyn: quizresultat per elev (dialogen från elevlistan) */
+/* Lärarvyn: quizresultat per elev (dialogen från elevlistan) och "Behöver komma ikapp" */
 .qr-open{color:#0F172A;text-align:left;min-height:32px;border-radius:8px;text-decoration:underline;text-decoration-color:#B4C5FF;text-underline-offset:4px;transition:color .15s}
 .qr-open:hover{color:#004AC6;text-decoration-color:currentColor}
 .qr-open:focus-visible,.qr-top button:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
@@ -24,3 +24,23 @@
 .qr-note{margin-top:8px}
 .qr-note.is-good{color:#006C4A;font-weight:500}
 @media(max-width:479px){.qr-card{padding:20px}.qr-nums{grid-template-columns:1fr;gap:4px}.qr-nums>div{display:flex;justify-content:space-between}}
+
+.cu{margin-top:48px}
+.cu h2{font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.02em;color:#0F172A}
+.cu-lead{margin:4px 0 16px;font-size:14px;line-height:1.5;color:#475569}
+.cu-card{background:#fff;border-radius:16px;padding:4px 24px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.cu-card ul{list-style:none;margin:0;padding:0}
+.cu-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #E2E8F0}
+.cu-row[hidden]{display:none}
+.cu-row:first-child{border-top:0}
+.cu-av{flex:none;width:32px;height:32px;border-radius:999px;background:#F3F4F6;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#0F172A}
+.cu-main{flex:1;min-width:0;font-size:14px;line-height:1.5;color:#475569}
+.cu-main .qr-open{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.cu-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:12px;line-height:16px;color:#64748B}
+.cu-pill{padding:4px 10px;border-radius:999px;background:#F3F4F6;color:#475569;font-weight:600}
+.cu-pill.is-stuck{background:#FEF3C7;color:#92400E}
+.cu-pill.is-late{background:#EFF6FF;color:#004AC6}
+.cu-more{display:block;width:100%;min-height:44px;border-top:1px solid #E2E8F0;font-size:13px;font-weight:600;color:#004AC6}
+.cu-more:hover{text-decoration:underline}
+.cu-more:focus-visible{outline:2px solid #2563EB;outline-offset:-2px}
+@media(max-width:599px){.cu-card{padding:4px 16px}.cu-row{flex-wrap:wrap;align-items:flex-start}.cu-side{width:100%;padding-left:44px;flex-direction:row;align-items:center;justify-content:space-between}}
