@@ -1,0 +1,26 @@
+/* Lärarvyn: quizresultat per elev (dialogen från elevlistan) */
+.qr-open{color:#0F172A;text-align:left;min-height:32px;border-radius:8px;text-decoration:underline;text-decoration-color:#B4C5FF;text-underline-offset:4px;transition:color .15s}
+.qr-open:hover{color:#004AC6;text-decoration-color:currentColor}
+.qr-open:focus-visible,.qr-top button:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+.qr-overlay{position:fixed;inset:0;z-index:70;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.qr-card{width:100%;max-width:560px;max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:16px;padding:24px;box-shadow:0 20px 40px rgba(15,23,42,.18);font-size:14px;line-height:1.5;color:#475569}
+.qr-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px}
+.qr-top h2{font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.02em;color:#0F172A;overflow-wrap:anywhere}
+.qr-top button{flex:none;width:44px;height:44px;margin:-8px -8px 0 0;border-radius:999px;display:flex;align-items:center;justify-content:center}
+.qr-top button:hover{background:#F3F4F6}
+.qr-lesson{padding:16px 0;border-top:1px solid #E2E8F0}
+.qr-lesson:last-child{padding-bottom:0}
+.qr-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.qr-head h3{font-size:15px;font-weight:600;color:#0F172A}
+.qr-pill{flex:none;padding:4px 10px;border-radius:999px;background:#F3F4F6;color:#475569;font-size:12px;line-height:16px;font-weight:600}
+.qr-pill.is-done{background:#ECFDF5;color:#006C4A}
+.qr-pill.is-started{background:#EFF6FF;color:#004AC6}
+.qr-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 0}
+.qr-nums dt{font-size:12px;color:#64748B}
+.qr-nums dd{margin:0;font-weight:600;color:#0F172A}
+.qr-sub{margin-top:12px;font-size:12px;color:#64748B}
+.qr-wrong{margin:4px 0 0;padding-left:18px;list-style:disc;color:#0F172A}
+.qr-wrong li::marker{color:#B45309}
+.qr-note{margin-top:8px}
+.qr-note.is-good{color:#006C4A;font-weight:500}
+@media(max-width:479px){.qr-card{padding:20px}.qr-nums{grid-template-columns:1fr;gap:4px}.qr-nums>div{display:flex;justify-content:space-between}}
